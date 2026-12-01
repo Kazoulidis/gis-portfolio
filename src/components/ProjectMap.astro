@@ -89,7 +89,8 @@ const { layers, center = [37.98, 23.73], zoom = 6, caption, fit = true } = Astro
 
   function popupHtml(props: Record<string, unknown> | null): string {
     if (!props) return '';
-    const { name, title, description, color, ...rest } = props;
+    // color, radius and weight are styling, not facts for the reader.
+    const { name, title, description, color, radius, weight, ...rest } = props;
     const heading = name ?? title;
     let html = '';
     if (heading) html += `<strong>${escapeHtml(heading)}</strong><br />`;
@@ -113,15 +114,16 @@ const { layers, center = [37.98, 23.73], zoom = 6, caption, fit = true } = Astro
         // Circle markers rather than pin icons: no image assets to break, and
         // they read better when several points cluster together.
         L.circleMarker(latlng, {
-          radius: 6,
+          // A feature may set its own size (`radius`, `weight`); otherwise the defaults.
+          radius: Number(feature.properties?.radius) || 6,
           color: feature.properties?.color || fallbackColor,
-          weight: 2,
+          weight: Number(feature.properties?.weight) || 2,
           fillColor: feature.properties?.color || fallbackColor,
           fillOpacity: 0.45,
         }),
       style: (feature) => ({
         color: feature?.properties?.color || fallbackColor,
-        weight: 2,
+        weight: Number(feature?.properties?.weight) || 2,
         fillOpacity: 0.15,
       }),
       onEachFeature: (feature, lyr) => {
@@ -136,7 +138,7 @@ const { layers, center = [37.98, 23.73], zoom = 6, caption, fit = true } = Astro
   // off. Standard Leaflet has a layers control, but it hides the colours; a
   // reader needs the swatch to know what each colour means, so this does both.
   function makeLegend(
-    entries: { name: string; color: string; layer: L.Layer; visible: boolean; error?: boolean }[],
+    entries: { name: string; color: string; layer: L.Layer; visible: boolean; error?: boolean; point?: boolean }[],
     map: L.Map,
   ) {
     const control = new L.Control({ position: 'bottomright' });
@@ -153,7 +155,8 @@ const { layers, center = [37.98, 23.73], zoom = 6, caption, fit = true } = Astro
         input.checked = entry.visible;
         input.disabled = !!entry.error;
 
-        const swatch = L.DomUtil.create('span', 'map-legend__swatch', row);
+        // A layer of points gets a round swatch, like the circle markers it draws.
+        const swatch = L.DomUtil.create('span', entry.point ? 'map-legend__swatch map-legend__swatch--point' : 'map-legend__swatch', row);
         swatch.style.background = entry.color;
 
         const label = L.DomUtil.create('span', 'map-legend__name', row);
@@ -217,6 +220,7 @@ const { layers, center = [37.98, 23.73], zoom = 6, caption, fit = true } = Astro
       layer: L.Layer;
       visible: boolean;
       error?: boolean;
+      point?: boolean;
     }[] = [];
 
     for (const { spec, geojson } of results) {
@@ -235,7 +239,8 @@ const { layers, center = [37.98, 23.73], zoom = 6, caption, fit = true } = Astro
       const b = layer.getBounds();
       if (b.isValid()) bounds.extend(b);
 
-      legendEntries.push({ name: spec.name, color, layer, visible });
+      const point = geojson.features.length > 0 && geojson.features.every((f) => /Point$/.test(f.geometry?.type ?? ''));
+      legendEntries.push({ name: spec.name, color, layer, visible, point });
     }
 
     if (legendEntries.every((e) => e.error)) {
@@ -314,6 +319,14 @@ const { layers, center = [37.98, 23.73], zoom = 6, caption, fit = true } = Astro
     height: 0.85rem;
     border-radius: 2px;
     border: 1px solid rgba(0, 0, 0, 0.25);
+  }
+  /* Two classes: other maps declare a site-wide .map-legend__swatch sized as a
+     wider box, and at equal weight the later one would stretch this into an oval. */
+  .map-legend__swatch.map-legend__swatch--point {
+    width: 0.7rem;
+    height: 0.7rem;
+    margin: 0 0.075rem;
+    border-radius: 50%;
   }
   .map-legend__name {
     color: var(--text);
