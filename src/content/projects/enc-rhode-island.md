@@ -27,7 +27,7 @@ downloads:
     note: 'JPEG · 7016 × 4961 · 2.7 MB'
   - label: 'Square map'
     href: '/downloads/enc-rhode-island-map-square.jpg'
-    note: 'JPEG · 4724 × 4724 · 1.0 MB'
+    note: 'JPEG · 4724 × 4724 · 1.2 MB'
   - label: 'The survey as S-102 (not for navigation)'
     href: '/downloads/102TESTH13485SKN.h5'
     note: 'HDF5 · S-102 3.0.0 · 3.1 MB'
@@ -270,6 +270,10 @@ S-101 conversion guidance (S-65 Annex B) give them:
   change the counts, not the pattern.
 - **The S-102 checks** are of the kind an S-102 validator makes, not the IHO's own test
   set. S4 tests a sample of 5,000 nodes per file.
+- **The sheet's depth tints come from the harbor cells,** dredged channels included. A
+  strip along its top edge, outside them, is left untinted: the approach cell there,
+  US4RI1EB, has one 192 km² depth area of 0-1.8 m with no soundings in it, where the
+  harbor cell next to it has 5-20 m.
 - **Not for navigation.** The charts and the S-102 file here are copies and derivatives,
   not official NOAA products.
 
