@@ -1,5 +1,5 @@
 ---
-title: "Day 7 - 10 minute map: Time's Up"
+title: "Day 7 - 10 Minute Map: Time's Up"
 summary: 'A different take on the prompt: a map about running out of time. Greece is drawn from west to east against a clock, and each minute takes something away, until only a pen is left and Rhodes is never drawn. For clarity, this took well over 10 minutes. The hurry is the theme.'
 date: 2026-11-07
 created: 2026-11-04

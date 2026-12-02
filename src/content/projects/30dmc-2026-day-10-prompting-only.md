@@ -1,5 +1,5 @@
 ---
-title: 'Day 10 - Prompting only: Lethousa'
+title: 'Day 10 - Prompting Only: Lethousa'
 summary: "A Greek island that does not exist. AI came up with its specifications, but having AI make 100% of the map seemed a bit lazy, so the layout and symbology use my own templates. Some of it is plainly wrong, starting with a completely unrealistic 6,000 m peak."
 date: 2026-11-10
 created: 2026-11-05

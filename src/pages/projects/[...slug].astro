@@ -41,7 +41,7 @@ import FloodMap from '../../components/FloodMap.astro';
 import ShakingMap from '../../components/ShakingMap.astro';
 import { projectCategories } from '../../site';
 import { isPublic } from '../../projects';
-import { plainTitle } from '../../cv';
+import { challengePrompt, plainTitle } from '../../cv';
 import { cardSource } from '../../og';
 
 // Bespoke map components a project can select via `mapComponent:` in
@@ -138,6 +138,11 @@ const category = projectCategories.find((c) => c.slug === project.data.category)
 // UTC for the same reason as fullDate on the About page: the frontmatter date
 // is UTC midnight, and a 1 November date would read as October when built west
 // of Greenwich.
+// A challenge title carries its day and prompt ("Day 3 - Polygons: Polygons of
+// Greece"). The heading keeps only the map's own name; the prompt joins the line
+// above it, after the context's "Day 3".
+const prompt = challengePrompt(title);
+
 const formattedDate = date.toLocaleDateString('en-GB', {
   year: 'numeric',
   month: 'long',
@@ -157,13 +162,14 @@ const formattedDate = date.toLocaleDateString('en-GB', {
     <p class="eyebrow">
       {formattedDate}
       {context && <> &middot; {context}</>}
+      {prompt && <> &middot; {prompt.prompt}</>}
       {/* Marked on the dev server only; on the live site a draft reads as a
           finished page to anyone given its link. */}
       {import.meta.env.DEV && !isPublic(project) && (
         <span class="draft-flag">Draft - unlisted on the live site</span>
       )}
     </p>
-    <h1>{title}</h1>
+    <h1>{plainTitle(title)}</h1>
     <p class="lede">{summary}</p>
 
     {

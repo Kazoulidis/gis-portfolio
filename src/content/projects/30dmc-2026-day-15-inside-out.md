@@ -1,5 +1,5 @@
 ---
-title: 'Day 15 - Inside out: Every Height Correct, Every Place Wrong'
+title: 'Day 15 - Inside Out: Every Height Correct, Every Place Wrong'
 summary: 'A relief map of Greece where something is not quite right: its plains and mountains have swapped places. Olympus lies in a basin at 649 m, while the plain of Thessaly rises to an upland. Slide between the real relief and the swapped one.'
 date: 2026-11-15
 created: 2026-11-10

@@ -145,3 +145,13 @@ export const skills = [
  * the challenge pages and nothing on a CV. Strip it for the summary listings.
  */
 export const plainTitle = (title: string) => title.replace(/^Day \d+ - (?:Senses: )?[^:]+:\s*/, '');
+
+/**
+ * The challenge day and prompt from the same lead, for a label beside the title:
+ * "Day 5 - Senses: Sight: Seeing Olympus" gives { day: 5, prompt: 'Senses: Sight' }.
+ * Undefined for a title without the lead.
+ */
+export const challengePrompt = (title: string) => {
+  const m = title.match(/^Day (\d+) - ((?:Senses: )?[^:]+):\s*/);
+  return m ? { day: Number(m[1]), prompt: m[2] } : undefined;
+};

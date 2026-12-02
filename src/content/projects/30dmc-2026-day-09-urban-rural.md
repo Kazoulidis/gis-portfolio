@@ -1,5 +1,5 @@
 ---
-title: 'Day 9 - Urban-rural: The Veins of Greece'
+title: 'Day 9 - Urban-Rural: The Veins of Greece'
 summary: "All 13,584 settlements in Greece, each joined to a neighbour on the easiest way to Athens or Thessaloniki. A line thickens with the 2021 residents it carries, so villages become veins and cities become hearts. Click any village to light up its way to the city."
 date: 2026-11-09
 created: 2026-11-05

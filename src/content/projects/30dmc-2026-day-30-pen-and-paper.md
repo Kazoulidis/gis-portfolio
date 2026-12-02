@@ -1,5 +1,5 @@
 ---
-title: 'Day 30 - Pen & paper: The Thessaloniki Metro, by Hand'
+title: 'Day 30 - Pen & Paper: The Thessaloniki Metro, by Hand'
 summary: 'The last day of the challenge, drawn by hand: the Thessaloniki metro as it runs today and as the 2040 plan would grow it. Today 19% of the buildings in the eight municipalities it would serve are within 800 m of a station; with the plan, 47%. Click any line or station on the web version.'
 date: 2026-11-30
 category: '30-day-map-challenge'

@@ -1,5 +1,5 @@
 ---
-title: 'Day 16 - Collaborative map: Twelve Years in One Tower'
+title: 'Day 16 - Collaborative Map: Twelve Years in One Tower'
 summary: 'Twelve years of a friend''s location history, shared for this map, as a tower over Greece. Time rises upward, so staying home draws a trunk and every trip a branch: 55,011 hours, 28 trips, two of them abroad.'
 date: 2026-11-16
 created: 2026-11-11

@@ -1,5 +1,5 @@
 ---
-title: 'Day 17 - Light & dark: The Shadow Calendar'
+title: 'Day 17 - Light & Dark: The Shadow Calendar'
 summary: 'Every total eclipse of the Sun over Greece from 500 BC to AD 2500, one small map for each century: 50 paths of totality over Greek land, from none in three centuries to four in the 17th. Pick any of them and watch its shadow cross the map.'
 date: 2026-11-17
 created: 2026-11-12

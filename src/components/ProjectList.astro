@@ -5,13 +5,17 @@
  */
 import type { CollectionEntry } from 'astro:content';
 import { untilPublic } from '../projects';
-import { plainTitle } from '../cv';
+import { challengePrompt, plainTitle } from '../cv';
 
 interface Props {
   projects: CollectionEntry<'projects'>[];
   /** Shown when the list is empty - e.g. a category with nothing in it yet. */
   emptyMessage?: string;
-  /** Drop the "Day 22 - Projections: " lead from challenge titles; off only on the challenge's own tab. */
+  /**
+   * Off only on the challenge's own tab, where each entry's line under the title gives its
+   * day and prompt ("Day 22 · Projections") instead of the collection. Titles are always
+   * the map's own name, without the "Day 22 - Projections: " lead.
+   */
   plain?: boolean;
 }
 
@@ -43,7 +47,7 @@ const { projects, emptyMessage = 'No projects published yet.', plain = false } =
           </div>
           <div>
             <h2 class="project-item__title">
-              <a href={`/projects/${project.id}`}>{plain ? plainTitle(project.data.title) : project.data.title}</a>
+              <a href={`/projects/${project.id}`}>{plainTitle(project.data.title)}</a>
             </h2>
             <p class="project-item__meta">
               {/* The full publication date. UTC: frontmatter dates parse as UTC midnight,
@@ -52,7 +56,11 @@ const { projects, emptyMessage = 'No projects published yet.', plain = false } =
                 {project.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}
               </time>
               {/* The challenge's "· Day 27" is left off here: the date above already places it. */}
-              {project.data.context && <> &middot; {project.data.context.replace(/\s*·\s*Day \d+$/, '')}</>}
+              {(() => {
+                const p = challengePrompt(project.data.title);
+                if (!plain && p) return <> &middot; Day {p.day} &middot; {p.prompt}</>;
+                return project.data.context && <> &middot; {project.data.context.replace(/\s*·\s*Day \d+$/, '')}</>;
+              })()}
             </p>
             <p>{project.data.summary}</p>
             {project.data.tags.length > 0 && (
