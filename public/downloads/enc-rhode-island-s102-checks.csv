@@ -1,0 +1,21 @@
+file,cell,check,ok,note
+102US005MA1FC262277.h5,US5MA1FC,S1 specification,True,INT.IHO.S-102.3.0.0
+102US005MA1FC262277.h5,US5MA1FC,S2 CRS and grid,True,"EPSG:32619, 1018 x 2095 nodes of 4 m"
+102US005MA1FC262277.h5,US5MA1FC,S3 vertical datum,True,verticalDatum 12 (12 = MLLW)
+102US005MA1FC262277.h5,US5MA1FC,S4 matches a live ENC cell,True,"US5MA1FC, every sampled data node inside its coverage"
+102US005MA1FC262277.h5,US5MA1FC,S5 values and ranges,True,"depth -0.65 to 29.01 m, uncertainty 0.01 to 53.25 m; 1,283,909 of 2,132,710 nodes with data; ok,ok,ok,ok,ok,ok,ok"
+102US005MA1FC262277.h5,US5MA1FC,S6 quality ids,True,"13 used, 13 listed"
+102US005MA1FC262277.h5,US5MA1FC,S7 above datum (reported),True,"0 nodes more than 3 m above MLLW, highest 0.6 m above"
+102US005PVDDF262267.h5,US5PVDDF,S1 specification,True,INT.IHO.S-102.3.0.0
+102US005PVDDF262267.h5,US5PVDDF,S2 CRS and grid,True,"EPSG:32619, 1291 x 2106 nodes of 4 m"
+102US005PVDDF262267.h5,US5PVDDF,S3 vertical datum,True,verticalDatum 12 (12 = MLLW)
+102US005PVDDF262267.h5,US5PVDDF,S4 matches a live ENC cell,True,"US5PVDDF, every sampled data node inside its coverage"
+102US005PVDDF262267.h5,US5PVDDF,S5 values and ranges,False,"depth -33.91 to 15.95 m, uncertainty 0.17 to 77.24 m; 1,689,519 of 2,718,846 nodes with data; NO,ok,ok,ok,ok,ok,ok"
+102US005PVDDF262267.h5,US5PVDDF,S6 quality ids,True,"11 used, 11 listed"
+102US005PVDDF262267.h5,US5PVDDF,S7 above datum (reported),True,"110,655 nodes more than 3 m above MLLW, highest 33.9 m above; 18,736 below the range (from {'rhodeisland_blk2_mllw_dem_1m': 18736}; 100% on the ENC's own land); 110,655 over 3 m above MLLW (from {'Generalization': 768, 'rhodeisland_blk2_mllw_dem_1m': 103488, 'Job522410_2015_USACE_RI_DEM_001_001': 6399}; 99% on the ENC's own land)"
+102TESTH13485SKN.h5,,S1 specification,True,INT.IHO.S-102.3.0.0
+102TESTH13485SKN.h5,,S2 CRS and grid,True,"EPSG:32619, 2108 x 3017 nodes of 5 m"
+102TESTH13485SKN.h5,,S3 vertical datum,True,verticalDatum 12 (12 = MLLW)
+102TESTH13485SKN.h5,,S5 values and ranges,True,"depth 0.02 to 9.89 m, uncertainty 0.17 to 0.75 m; 413,742 of 6,359,836 nodes with data; ok,ok,ok,ok,ok,ok,ok"
+102TESTH13485SKN.h5,,S6 quality ids,True,"1 used, 1 listed"
+102TESTH13485SKN.h5,,S7 above datum (reported),True,"0 nodes more than 3 m above MLLW, highest -0.0 m above"

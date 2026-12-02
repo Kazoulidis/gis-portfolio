@@ -11,6 +11,10 @@
  *     { name: 'Field validation', src: '/data/points.geojson',  color: '#1c5d5d', visible: false },
  *   ]} caption="Toggle field validation over the modelled severity." />
  *
+ * A layer with `bounds` is an image overlay instead: `src` is a PNG or WebP in
+ * Web Mercator, drawn under the vector layers, and its `color` (a CSS colour
+ * or gradient) is only the legend swatch.
+ *
  * A layer's colour sets its legend swatch and its features. A feature may still
  * override with its own `color` property. Popups are built from feature
  * properties: `name`/`title` becomes the heading, `description` the body, and
@@ -24,6 +28,7 @@ interface Layer {
   src: string;
   color?: string;
   visible?: boolean;
+  bounds?: [[number, number], [number, number]];
 }
 
 interface Props {
@@ -66,6 +71,7 @@ const { layers, center = [37.98, 23.73], zoom = 6, caption, fit = true } = Astro
     src: string;
     color?: string;
     visible?: boolean;
+    bounds?: [[number, number], [number, number]];
   }
 
   // CARTO Positron: muted enough that your data stays the loudest thing on the
@@ -89,8 +95,8 @@ const { layers, center = [37.98, 23.73], zoom = 6, caption, fit = true } = Astro
 
   function popupHtml(props: Record<string, unknown> | null): string {
     if (!props) return '';
-    // color, radius and weight are styling, not facts for the reader.
-    const { name, title, description, color, radius, weight, ...rest } = props;
+    // color, radius, weight and fillOpacity are styling, not facts for the reader.
+    const { name, title, description, color, radius, weight, fillOpacity, ...rest } = props;
     const heading = name ?? title;
     let html = '';
     if (heading) html += `<strong>${escapeHtml(heading)}</strong><br />`;
@@ -114,12 +120,12 @@ const { layers, center = [37.98, 23.73], zoom = 6, caption, fit = true } = Astro
         // Circle markers rather than pin icons: no image assets to break, and
         // they read better when several points cluster together.
         L.circleMarker(latlng, {
-          // A feature may set its own size (`radius`, `weight`); otherwise the defaults.
+          // A feature may set its own size (`radius`, `weight`) and fill (`fillOpacity`, 0 for a ring); otherwise the defaults.
           radius: Number(feature.properties?.radius) || 6,
           color: feature.properties?.color || fallbackColor,
           weight: Number(feature.properties?.weight) || 2,
           fillColor: feature.properties?.color || fallbackColor,
-          fillOpacity: 0.45,
+          fillOpacity: feature.properties?.fillOpacity ?? 0.45,
         }),
       style: (feature) => ({
         color: feature?.properties?.color || fallbackColor,
@@ -200,8 +206,13 @@ const { layers, center = [37.98, 23.73], zoom = 6, caption, fit = true } = Astro
 
     // Load every layer in parallel. A layer that fails to load does not sink
     // the others - it just shows as unavailable in the legend.
+    // Image overlays get their own pane under the vectors (overlayPane is at
+    // z-index 400), so switching one back on never covers the points.
+    map.createPane('images').style.zIndex = '350';
+
     const results = await Promise.all(
       specs.map(async (spec) => {
+        if (spec.bounds) return { spec, geojson: null };
         try {
           const res = await fetch(spec.src);
           if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
@@ -226,6 +237,13 @@ const { layers, center = [37.98, 23.73], zoom = 6, caption, fit = true } = Astro
     for (const { spec, geojson } of results) {
       const color = spec.color || accent();
       const visible = spec.visible !== false;
+
+      if (spec.bounds) {
+        const image = L.imageOverlay(spec.src, spec.bounds, { pane: 'images' });
+        if (visible) image.addTo(map);
+        legendEntries.push({ name: spec.name, color, layer: image, visible });
+        continue;
+      }
 
       if (!geojson) {
         legendEntries.push({ name: spec.name, color, layer: L.layerGroup(), visible: false, error: true });

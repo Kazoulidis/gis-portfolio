@@ -1,0 +1,307 @@
+cell,check,tested,failed,detail
+US3RI1AA,C1 geometry,287,0,
+US3RI1AA,C2 skin gaps,176,0,0 m2
+US3RI1AA,C2 skin overlaps,176,0,0 m2
+US3RI1AA,C3 depth range,107,0,
+US3RI1AA,C4 soundings,480,0,"0 shoaler; 1 deeper, 0 by more than 1 ft"
+US3RI1AA,C5 contours,107,0,
+US3RI1AA,"C6 dangers, depth unknown",90,0,9 of 90 charted without a depth
+US4RI1CB,C1 geometry,35,0,
+US4RI1CB,C2 skin gaps,13,0,0 m2
+US4RI1CB,C2 skin overlaps,13,0,0 m2
+US4RI1CB,C3 depth range,13,0,
+US4RI1CB,C4 soundings,116,0,"0 shoaler; 0 deeper, 0 by more than 1 ft"
+US4RI1CB,C5 contours,12,0,
+US4RI1CB,"C6 dangers, depth unknown",5,0,2 of 5 charted without a depth
+US4RI1DB,C1 geometry,126,0,
+US4RI1DB,C2 skin gaps,67,0,0 m2
+US4RI1DB,C2 skin overlaps,67,0,0 m2
+US4RI1DB,C3 depth range,67,0,
+US4RI1DB,C4 soundings,667,0,"0 shoaler; 1 deeper, 0 by more than 1 ft"
+US4RI1DB,C5 contours,70,0,
+US4RI1DB,"C6 dangers, depth unknown",39,0,0 of 39 charted without a depth
+US4RI1EA,C1 geometry,272,0,
+US4RI1EA,C2 skin gaps,98,0,0 m2
+US4RI1EA,C2 skin overlaps,98,0,0 m2
+US4RI1EA,C3 depth range,71,0,
+US4RI1EA,C4 soundings,107,0,"0 shoaler; 0 deeper, 0 by more than 1 ft"
+US4RI1EA,C5 contours,71,0,
+US4RI1EA,"C6 dangers, depth unknown",97,0,45 of 97 charted without a depth
+US4RI1EB,C1 geometry,767,0,
+US4RI1EB,C2 skin gaps,308,0,0 m2
+US4RI1EB,C2 skin overlaps,308,0,0 m2
+US4RI1EB,C3 depth range,260,0,
+US4RI1EB,C4 soundings,624,13,"0 shoaler; 16 deeper, 13 by more than 1 ft"
+US4RI1EB,C5 contours,284,0,
+US4RI1EB,"C6 dangers, depth unknown",521,0,195 of 521 charted without a depth
+US4RI1FA,C1 geometry,119,0,
+US4RI1FA,C2 skin gaps,5,0,0 m2
+US4RI1FA,C2 skin overlaps,5,0,0 m2
+US4RI1FA,C3 depth range,3,0,
+US4RI1FB,C1 geometry,655,0,
+US4RI1FB,C2 skin gaps,52,0,0 m2
+US4RI1FB,C2 skin overlaps,52,0,0 m2
+US4RI1FB,C3 depth range,3,0,
+US5MA1FC,C1 geometry,149,0,
+US5MA1FC,C2 skin gaps,68,0,0 m2
+US5MA1FC,C2 skin overlaps,68,0,0 m2
+US5MA1FC,C3 depth range,65,0,
+US5MA1FC,C4 soundings,495,6,"0 shoaler; 7 deeper, 6 by more than 1 ft"
+US5MA1FC,C5 contours,63,0,
+US5MA1FC,"C6 dangers, depth unknown",61,0,8 of 61 charted without a depth
+US5PVDAA,C1 geometry,39,0,
+US5PVDAA,C2 skin gaps,20,0,0 m2
+US5PVDAA,C2 skin overlaps,20,0,0 m2
+US5PVDAA,C3 depth range,20,0,
+US5PVDAA,C4 soundings,295,0,"0 shoaler; 0 deeper, 0 by more than 1 ft"
+US5PVDAA,C5 contours,19,0,
+US5PVDAA,"C6 dangers, depth unknown",3,0,0 of 3 charted without a depth
+US5PVDAB,C1 geometry,36,0,
+US5PVDAB,C2 skin gaps,17,0,0 m2
+US5PVDAB,C2 skin overlaps,17,0,0 m2
+US5PVDAB,C3 depth range,17,0,
+US5PVDAB,C4 soundings,296,0,"0 shoaler; 1 deeper, 0 by more than 1 ft"
+US5PVDAB,C5 contours,16,0,
+US5PVDAB,"C6 dangers, depth unknown",3,0,0 of 3 charted without a depth
+US5PVDBA,C1 geometry,88,0,
+US5PVDBA,C2 skin gaps,41,0,0 m2
+US5PVDBA,C2 skin overlaps,41,0,0 m2
+US5PVDBA,C3 depth range,40,0,
+US5PVDBA,C4 soundings,391,0,"0 shoaler; 0 deeper, 0 by more than 1 ft"
+US5PVDBA,C5 contours,41,0,
+US5PVDBA,"C6 dangers, depth unknown",9,0,4 of 9 charted without a depth
+US5PVDBB,C1 geometry,495,0,
+US5PVDBB,C2 skin gaps,194,0,0 m2
+US5PVDBB,C2 skin overlaps,194,0,0 m2
+US5PVDBB,C3 depth range,147,0,
+US5PVDBB,C4 soundings,1096,0,"0 shoaler; 0 deeper, 0 by more than 1 ft"
+US5PVDBB,C5 contours,151,0,
+US5PVDBB,"C6 dangers, depth unknown",236,0,87 of 236 charted without a depth
+US5PVDBC,C1 geometry,92,0,
+US5PVDBC,C2 skin gaps,45,0,0 m2
+US5PVDBC,C2 skin overlaps,45,0,0 m2
+US5PVDBC,C3 depth range,44,0,
+US5PVDBC,C4 soundings,343,0,"0 shoaler; 0 deeper, 0 by more than 1 ft"
+US5PVDBC,C5 contours,43,0,
+US5PVDBC,"C6 dangers, depth unknown",62,0,36 of 62 charted without a depth
+US5PVDCB,C1 geometry,191,0,
+US5PVDCB,C2 skin gaps,47,0,0 m2
+US5PVDCB,C2 skin overlaps,47,0,0 m2
+US5PVDCB,C3 depth range,29,0,
+US5PVDCB,C4 soundings,203,0,"0 shoaler; 0 deeper, 0 by more than 1 ft"
+US5PVDCB,C5 contours,30,0,
+US5PVDCB,"C6 dangers, depth unknown",33,0,5 of 33 charted without a depth
+US5PVDCC,C1 geometry,213,0,
+US5PVDCC,C2 skin gaps,54,0,0 m2
+US5PVDCC,C2 skin overlaps,54,0,0 m2
+US5PVDCC,C3 depth range,48,0,
+US5PVDCC,C4 soundings,259,7,"0 shoaler; 16 deeper, 7 by more than 1 ft"
+US5PVDCC,C5 contours,48,0,
+US5PVDCC,"C6 dangers, depth unknown",209,0,76 of 209 charted without a depth
+US5PVDCD,C1 geometry,340,0,
+US5PVDCD,C2 skin gaps,158,0,0 m2
+US5PVDCD,C2 skin overlaps,158,0,0 m2
+US5PVDCD,C3 depth range,147,0,
+US5PVDCD,C4 soundings,388,12,"0 shoaler; 24 deeper, 12 by more than 1 ft"
+US5PVDCD,C5 contours,144,0,
+US5PVDCD,"C6 dangers, depth unknown",294,0,101 of 294 charted without a depth
+US5PVDDC,C1 geometry,128,0,
+US5PVDDC,C2 skin gaps,45,0,0 m2
+US5PVDDC,C2 skin overlaps,45,0,0 m2
+US5PVDDC,C3 depth range,37,0,
+US5PVDDC,C4 soundings,335,3,"0 shoaler; 11 deeper, 3 by more than 1 ft"
+US5PVDDC,C5 contours,37,0,
+US5PVDDC,"C6 dangers, depth unknown",148,0,50 of 148 charted without a depth
+US5PVDDD,C1 geometry,385,0,
+US5PVDDD,C2 skin gaps,150,0,0 m2
+US5PVDDD,C2 skin overlaps,150,0,0 m2
+US5PVDDD,C3 depth range,120,0,
+US5PVDDD,C4 soundings,650,18,"0 shoaler; 43 deeper, 18 by more than 1 ft"
+US5PVDDD,C5 contours,115,0,
+US5PVDDD,"C6 dangers, depth unknown",469,0,145 of 469 charted without a depth
+US5PVDDF,C1 geometry,148,0,
+US5PVDDF,C2 skin gaps,53,0,0 m2
+US5PVDDF,C2 skin overlaps,53,0,0 m2
+US5PVDDF,C3 depth range,44,0,
+US5PVDDF,C4 soundings,428,2,"0 shoaler; 2 deeper, 2 by more than 1 ft"
+US5PVDDF,C5 contours,42,0,
+US5PVDDF,"C6 dangers, depth unknown",199,0,64 of 199 charted without a depth
+US5PVDEC,C1 geometry,287,0,
+US5PVDEC,C2 skin gaps,138,0,0 m2
+US5PVDEC,C2 skin overlaps,138,0,0 m2
+US5PVDEC,C3 depth range,113,0,
+US5PVDEC,C4 soundings,299,0,"0 shoaler; 0 deeper, 0 by more than 1 ft"
+US5PVDEC,C5 contours,118,0,
+US5PVDEC,"C6 dangers, depth unknown",159,0,25 of 159 charted without a depth
+US5PVDED,C1 geometry,175,0,
+US5PVDED,C2 skin gaps,85,0,0 m2
+US5PVDED,C2 skin overlaps,85,0,0 m2
+US5PVDED,C3 depth range,76,0,
+US5PVDED,C4 soundings,668,2,"0 shoaler; 5 deeper, 2 by more than 1 ft"
+US5PVDED,C5 contours,78,0,
+US5PVDED,"C6 dangers, depth unknown",96,0,8 of 96 charted without a depth
+US5PVDEE,C1 geometry,196,0,
+US5PVDEE,C2 skin gaps,80,0,0 m2
+US5PVDEE,C2 skin overlaps,80,0,0 m2
+US5PVDEE,C3 depth range,68,0,
+US5PVDEE,C4 soundings,298,9,"0 shoaler; 12 deeper, 9 by more than 1 ft"
+US5PVDEE,C5 contours,69,0,
+US5PVDEE,"C6 dangers, depth unknown",193,0,15 of 193 charted without a depth
+US5PVDFC,C1 geometry,148,0,
+US5PVDFC,C2 skin gaps,45,0,0 m2
+US5PVDFC,C2 skin overlaps,45,0,0 m2
+US5PVDFC,C3 depth range,37,0,
+US5PVDFC,C4 soundings,251,5,"0 shoaler; 22 deeper, 5 by more than 1 ft"
+US5PVDFC,C5 contours,35,0,
+US5PVDFC,"C6 dangers, depth unknown",69,0,8 of 69 charted without a depth
+US5PVDFD,C1 geometry,242,0,
+US5PVDFD,C2 skin gaps,114,0,0 m2
+US5PVDFD,C2 skin overlaps,114,0,0 m2
+US5PVDFD,C3 depth range,97,0,
+US5PVDFD,C4 soundings,696,0,"0 shoaler; 18 deeper, 0 by more than 1 ft"
+US5PVDFD,C5 contours,99,0,
+US5PVDFD,"C6 dangers, depth unknown",256,0,16 of 256 charted without a depth
+US5PVDGC,C1 geometry,45,0,
+US5PVDGC,C2 skin gaps,2,0,0 m2
+US5PVDGC,C2 skin overlaps,2,0,0 m2
+US5PVDGC,C3 depth range,1,0,
+US5PVDGD,C1 geometry,314,0,
+US5PVDGD,C2 skin gaps,136,0,0 m2
+US5PVDGD,C2 skin overlaps,136,0,0 m2
+US5PVDGD,C3 depth range,93,0,
+US5PVDGD,C4 soundings,907,18,"0 shoaler; 96 deeper, 18 by more than 1 ft"
+US5PVDGD,C5 contours,96,0,
+US5PVDGD,"C6 dangers, depth unknown",109,0,23 of 109 charted without a depth
+US5PVDHC,C1 geometry,152,0,
+US5PVDHC,C2 skin gaps,44,0,0 m2
+US5PVDHC,C2 skin overlaps,44,0,0 m2
+US5PVDHC,C3 depth range,36,0,
+US5PVDHC,C4 soundings,28,1,"0 shoaler; 2 deeper, 1 by more than 1 ft"
+US5PVDHC,C5 contours,35,0,
+US5PVDHC,"C6 dangers, depth unknown",6,0,6 of 6 charted without a depth
+US5PVDHD,C1 geometry,486,0,
+US5PVDHD,C2 skin gaps,209,0,0 m2
+US5PVDHD,C2 skin overlaps,209,0,0 m2
+US5PVDHD,C3 depth range,152,0,
+US5PVDHD,C4 soundings,382,9,"0 shoaler; 16 deeper, 9 by more than 1 ft"
+US5PVDHD,C5 contours,156,0,
+US5PVDHD,"C6 dangers, depth unknown",70,0,46 of 70 charted without a depth
+US5PVDID,C1 geometry,110,0,
+US5PVDID,C2 skin gaps,19,0,0 m2
+US5PVDID,C2 skin overlaps,19,0,0 m2
+US5PVDID,C3 depth range,9,0,
+US5PVDID,C4 soundings,43,0,"0 shoaler; 1 deeper, 0 by more than 1 ft"
+US5PVDID,C5 contours,6,0,
+US5PVDID,"C6 dangers, depth unknown",13,0,1 of 13 charted without a depth
+US5RI1AB,C1 geometry,33,0,
+US5RI1AB,C2 skin gaps,21,0,0 m2
+US5RI1AB,C2 skin overlaps,21,0,0 m2
+US5RI1AB,C3 depth range,21,0,
+US5RI1AB,C4 soundings,299,0,"0 shoaler; 0 deeper, 0 by more than 1 ft"
+US5RI1AB,C5 contours,20,0,
+US5RI1AB,"C6 dangers, depth unknown",4,0,0 of 4 charted without a depth
+US5RI1AC,C1 geometry,19,0,
+US5RI1AC,C2 skin gaps,8,0,0 m2
+US5RI1AC,C2 skin overlaps,8,0,0 m2
+US5RI1AC,C3 depth range,8,0,
+US5RI1AC,C4 soundings,283,0,"0 shoaler; 0 deeper, 0 by more than 1 ft"
+US5RI1AC,C5 contours,7,0,
+US5RI1AD,C1 geometry,12,0,
+US5RI1AD,C2 skin gaps,2,0,0 m2
+US5RI1AD,C2 skin overlaps,2,0,0 m2
+US5RI1AD,C3 depth range,2,0,
+US5RI1AD,C4 soundings,261,0,"0 shoaler; 0 deeper, 0 by more than 1 ft"
+US5RI1AD,C5 contours,1,0,
+US5RI1AE,C1 geometry,43,0,
+US5RI1AE,C2 skin gaps,33,0,0 m2
+US5RI1AE,C2 skin overlaps,33,0,0 m2
+US5RI1AE,C3 depth range,33,0,
+US5RI1AE,C4 soundings,288,0,"0 shoaler; 0 deeper, 0 by more than 1 ft"
+US5RI1AE,C5 contours,32,0,
+US5RI1AE,"C6 dangers, depth unknown",3,0,0 of 3 charted without a depth
+US5RI1BB,C1 geometry,101,0,
+US5RI1BB,C2 skin gaps,88,0,0 m2
+US5RI1BB,C2 skin overlaps,88,0,0 m2
+US5RI1BB,C3 depth range,88,0,
+US5RI1BB,C4 soundings,317,0,"0 shoaler; 0 deeper, 0 by more than 1 ft"
+US5RI1BB,C5 contours,87,0,
+US5RI1BB,"C6 dangers, depth unknown",6,0,0 of 6 charted without a depth
+US5RI1BC,C1 geometry,98,0,
+US5RI1BC,C2 skin gaps,80,0,0 m2
+US5RI1BC,C2 skin overlaps,80,0,0 m2
+US5RI1BC,C3 depth range,80,0,
+US5RI1BC,C4 soundings,476,2,"0 shoaler; 4 deeper, 2 by more than 1 ft"
+US5RI1BC,C5 contours,79,0,
+US5RI1BC,"C6 dangers, depth unknown",13,0,1 of 13 charted without a depth
+US5RI1BD,C1 geometry,162,0,
+US5RI1BD,C2 skin gaps,88,0,0 m2
+US5RI1BD,C2 skin overlaps,88,0,0 m2
+US5RI1BD,C3 depth range,82,0,
+US5RI1BD,C4 soundings,805,5,"0 shoaler; 12 deeper, 5 by more than 1 ft"
+US5RI1BD,C5 contours,76,0,
+US5RI1BD,"C6 dangers, depth unknown",406,0,76 of 406 charted without a depth
+US5RI1BE,C1 geometry,69,0,
+US5RI1BE,C2 skin gaps,43,0,0 m2
+US5RI1BE,C2 skin overlaps,43,0,0 m2
+US5RI1BE,C3 depth range,42,0,
+US5RI1BE,C4 soundings,793,6,"0 shoaler; 6 deeper, 6 by more than 1 ft"
+US5RI1BE,C5 contours,41,0,
+US5RI1BE,"C6 dangers, depth unknown",106,0,32 of 106 charted without a depth
+US5RI1CB,C1 geometry,14,0,
+US5RI1CB,C2 skin gaps,5,0,0 m2
+US5RI1CB,C2 skin overlaps,5,0,0 m2
+US5RI1CB,C3 depth range,5,0,
+US5RI1CB,C4 soundings,268,0,"0 shoaler; 0 deeper, 0 by more than 1 ft"
+US5RI1CB,C5 contours,4,0,
+US5RI1CC,C1 geometry,20,0,
+US5RI1CC,C2 skin gaps,7,0,0 m2
+US5RI1CC,C2 skin overlaps,7,0,0 m2
+US5RI1CC,C3 depth range,7,0,
+US5RI1CC,C4 soundings,252,0,"0 shoaler; 0 deeper, 0 by more than 1 ft"
+US5RI1CC,C5 contours,6,0,
+US5RI1CC,"C6 dangers, depth unknown",2,0,0 of 2 charted without a depth
+US5RI1CD,C1 geometry,218,0,
+US5RI1CD,C2 skin gaps,133,0,0 m2
+US5RI1CD,C2 skin overlaps,133,0,0 m2
+US5RI1CD,C3 depth range,117,0,
+US5RI1CD,C4 soundings,1085,2,"0 shoaler; 4 deeper, 2 by more than 1 ft"
+US5RI1CD,C5 contours,119,0,
+US5RI1CD,"C6 dangers, depth unknown",376,0,130 of 376 charted without a depth
+US5RI1CE,C1 geometry,43,0,
+US5RI1CE,C2 skin gaps,31,0,0 m2
+US5RI1CE,C2 skin overlaps,31,0,0 m2
+US5RI1CE,C3 depth range,31,0,
+US5RI1CE,C4 soundings,510,0,"0 shoaler; 0 deeper, 0 by more than 1 ft"
+US5RI1CE,C5 contours,30,0,
+US5RI1CE,"C6 dangers, depth unknown",5,0,0 of 5 charted without a depth
+US5RI1DB,C1 geometry,38,0,
+US5RI1DB,C2 skin gaps,22,0,0 m2
+US5RI1DB,C2 skin overlaps,22,0,0 m2
+US5RI1DB,C3 depth range,22,0,
+US5RI1DB,C4 soundings,359,1,"0 shoaler; 3 deeper, 1 by more than 1 ft"
+US5RI1DB,C5 contours,21,0,
+US5RI1DB,"C6 dangers, depth unknown",10,0,3 of 10 charted without a depth
+US5RI1DC,C1 geometry,23,0,
+US5RI1DC,C2 skin gaps,7,0,0 m2
+US5RI1DC,C2 skin overlaps,7,0,0 m2
+US5RI1DC,C3 depth range,7,0,
+US5RI1DC,C4 soundings,279,0,"0 shoaler; 1 deeper, 0 by more than 1 ft"
+US5RI1DC,C5 contours,6,0,
+US5RI1DC,"C6 dangers, depth unknown",1,0,0 of 1 charted without a depth
+US5RI1EB,C1 geometry,120,0,
+US5RI1EB,C2 skin gaps,49,0,0 m2
+US5RI1EB,C2 skin overlaps,49,0,0 m2
+US5RI1EB,C3 depth range,17,0,
+US5RI1EB,C4 soundings,123,2,"0 shoaler; 5 deeper, 2 by more than 1 ft"
+US5RI1EB,C5 contours,16,0,
+US5RI1EB,"C6 dangers, depth unknown",44,0,22 of 44 charted without a depth
+US5RI1EC,C1 geometry,188,0,
+US5RI1EC,C2 skin gaps,95,0,0 m2
+US5RI1EC,C2 skin overlaps,95,0,0 m2
+US5RI1EC,C3 depth range,51,0,
+US5RI1EC,C4 soundings,328,3,"0 shoaler; 24 deeper, 3 by more than 1 ft"
+US5RI1EC,C5 contours,52,0,
+US5RI1EC,"C6 dangers, depth unknown",44,0,9 of 44 charted without a depth
+band 3,C7 same-band overlap,0,0,
+band 4,C7 same-band overlap,15,0,
+band 5,C7 same-band overlap,703,2,

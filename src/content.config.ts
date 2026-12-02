@@ -103,6 +103,10 @@ const projects = defineCollection({
           color: z.string().optional(),
           // Whether the layer starts switched on. Default true.
           visible: z.boolean().default(true),
+          // Set for an image overlay instead of GeoJSON: `src` is then a
+          // PNG/WebP in Web Mercator and this its [[south, west], [north, east]]
+          // corners. `color` may be a CSS gradient for the legend swatch.
+          bounds: z.tuple([z.tuple([z.number(), z.number()]), z.tuple([z.number(), z.number()])]).optional(),
         }),
       )
       .min(1)
