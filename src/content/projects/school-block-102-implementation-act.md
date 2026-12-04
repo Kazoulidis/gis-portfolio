@@ -49,7 +49,7 @@ small corner lot, Ν01, took the 444 m² left over.
 
 <figure>
   <img src="/images/block102-act-lots.webp" width="1600" height="911" loading="lazy" alt="Two drawings of the same block, north up, at one scale with 20 m scale bars. Left, before: three properties in orange (lot 4, 5,159 m²), blue (lot 16, 2,100 m²) and green (lot 17, 1,861 m²), with a dashed red rectangle inside them for the new block boundary; the strips outside it are hatched. Lot 4 fills the northeast half, lots 16 and 17 share the southwest half. Right, after: the block alone, a rectangle tilted 45 degrees with corners labeled A, Λ, Κ and Η. Lot 4 is 3,764 m² (entitled 3,761), lot 16 is 1,623 m² (entitled 1,620), lot 17 is 1,453 m² (entitled 1,453), and a gray corner lot Ν01 of 444 m² sits at the east corner between Β, Γ, Δ and Λ." />
-  <figcaption>Block 102 before and after. The new lots are drawn from the submitted coordinate table; the original property lines are traced from a screenshot in the report.</figcaption>
+  <figcaption>Block 102 before and after. The new lots are drawn from the submitted coordinate table; the original property lines come from the AutoCAD drawing.</figcaption>
 </figure>
 
 ## The recheck
@@ -57,10 +57,9 @@ small corner lot, Ν01, took the 444 m² left over.
 The coordinates hold up. Computing the lot areas from the submitted
 coordinate table gives the report's figures to within 0.004 m², and the
 four lots add up to the block, 7,283.71 m², exactly as much land as the
-three properties had inside it. For the figure, I traced the original
-property lines from a screenshot in the report and tied it to the surveyed
-block corners. The fit is within 5 cm at the corners, and the traced areas
-come within 1.3% of the measured ones.
+three properties had inside it. The original property lines in the figure
+come straight from my AutoCAD drawing, and they give the three measured
+areas to within 0.01 m².
 
 The table does not hold up. The column for the surplus or shortfall of each
 property should be its land inside the block minus its entitlement. It was
