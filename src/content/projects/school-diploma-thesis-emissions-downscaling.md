@@ -15,7 +15,7 @@ draft: true
 ---
 
 Emission inventories give road-transport pollution as values per grid cell,
-often kilometres across, but street-level air-quality work needs emissions on
+often kilometers across, but street-level air-quality work needs emissions on
 the roads themselves. My diploma thesis at the Aristotle University of
 Thessaloniki developed a method to **downscale gridded road-transport
 emissions to individual road segments**, using **GPS Floating Car Data (FCD)**

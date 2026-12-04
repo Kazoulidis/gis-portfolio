@@ -10,7 +10,7 @@ image: '/images/evia-plan-wide.webp'
 imageFull: '/images/evia-plan-full.webp'
 imageAlt: 'Map sheet, Existing state and environmental problems and pressures of the regional unit of Evia, 1:275,000, A1. The long island of Evia and Skyros on shaded relief, in beige with municipal boundaries. Burned areas from 2019 to 2024 in shades of red, the largest covering most of the north of the island; Natura 2000 sites hatched in green on land and sea; areas of potentially high flood risk in yellow; wind farms in purples and pinks along the south; symbols for aquaculture, industry, the Aliveri power station, quarries and past floods. Legend in Greek on the right.'
 thumbnail: '/images/evia-plan-square.webp'
-thumbnailAlt: 'Detail of a map of northern Evia: a large red burned area, green hatched protected areas, yellow flood zones and symbols for industry and aquaculture'
+thumbnailAlt: 'Map of Evia: a large red burned area in the north, green hatched protected areas, yellow flood zones and symbols for industry and aquaculture'
 dataSource:
   - label: 'Hellenic Statistical Authority, geodata.gov.gr, Copernicus, OpenStreetMap, the Regulatory Authority for Energy, Waste and Water (RAEWW), the Ministry of Environment''s geospatial portal'
 downloads:

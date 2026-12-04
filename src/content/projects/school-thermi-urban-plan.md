@@ -10,7 +10,7 @@ image: '/images/thermi-plan-wide.webp'
 imageFull: '/images/thermi-plan-full.webp'
 imageAlt: 'Map sheet, Urban organization of the new urban unit in Nea Raidestos, 1:2,000. A new neighborhood laid out as a grid of blocks tilted to the northwest, crossed by two diagonal avenues, over an aerial basemap of fields. Blocks in yellow for purely residential use, orange for general housing and brown for the local center along the diagonals, with blue blocks for sport, cyan for schools, dark green parks and a pedestrian street in yellow. Red lines grade the streets from secondary arterial to local. Symbols mark the church, the high school, middle school, primary school and kindergarten, sports grounds, nurseries, a health center, a library and parking. A dashed black line bounds the expansion; a stream runs in green to the east. Legend in Greek on the right.'
 thumbnail: '/images/thermi-plan-square.webp'
-thumbnailAlt: 'Detail of an urban plan: yellow and orange housing blocks, brown center blocks along a diagonal avenue, blue sports and cyan school blocks, red streets'
+thumbnailAlt: 'Urban plan over a street basemap: yellow and orange hatched housing blocks, brown center blocks along a diagonal avenue, blue sports and cyan school blocks, symbols for schools and parking'
 dataSource:
   - label: 'Hellenic Statistical Authority (censuses), geodata.gov.gr, e-Poleodomia (Ministry of Environment), the General Secretariat of Industry, OpenStreetMap; aerial basemap from Esri'
 downloads:

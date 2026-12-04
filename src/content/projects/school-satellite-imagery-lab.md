@@ -31,7 +31,7 @@ where the sensor saw it, shifted by the view angle and by the terrain.
 the satellite's sensor model and a terrain model. **Pan-sharpening** merges
 a sharp one-band image with a coarser color one. This lab did both, in ERDAS
 IMAGINE, on QuickBird and IKONOS images. The course supplied the images,
-and the licence they came under allows them on the web only as plain JPEG
+and the license they came under allows them on the web only as plain JPEG
 pictures. So there are no image downloads here, only the tables.
 
 ## The scene
@@ -108,7 +108,7 @@ but lies 2.4 km from Kalampaki on a real map.
 
 The main image above is my 2023 orthophoto, north up. On the sheet it has no
 coordinates: the brief's coordinates would be wrong on a map, and the
-licence doesn't allow georeferenced copies anyway.
+license doesn't allow georeferenced copies anyway.
 
 ## What was mine
 
