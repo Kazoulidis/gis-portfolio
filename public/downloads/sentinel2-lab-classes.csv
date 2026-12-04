@@ -1,0 +1,19 @@
+area,class_id,name,color,share_pct,ndvi_mean,ndvi_p10,ndvi_p90
+"Krestona, Kilkis",1,Vegetation,#006400,9.0,0.486,0.317,0.673
+"Krestona, Kilkis",2,Road 1,#40e0d0,1.2,0.134,0.07,0.201
+"Krestona, Kilkis",3,Road 2,#7fffd4,18.8,0.239,0.122,0.371
+"Krestona, Kilkis",4,Farmland 1,#ffa500,14.4,0.296,0.244,0.357
+"Krestona, Kilkis",5,Farmland 2,#ffd700,10.2,0.191,0.145,0.244
+"Krestona, Kilkis",6,Farmland 3,#ffff00,25.2,0.226,0.176,0.272
+"Krestona, Kilkis",7,Farmland 4,#ffffe0,12.6,0.186,0.143,0.233
+"Krestona, Kilkis",8,Metal roofs,#a0522d,2.3,0.172,0.056,0.31
+"Krestona, Kilkis",9,Railway,#c0c0c0,6.3,0.305,0.174,0.421
+"Karpochori, Karditsa",1,Vegetation,#006400,11.8,0.771,0.718,0.828
+"Karpochori, Karditsa",2,Road 1,#40e0d0,15.5,0.373,0.195,0.651
+"Karpochori, Karditsa",3,Road 2,#7fffd4,33.9,0.567,0.438,0.687
+"Karpochori, Karditsa",4,Farmland 1,#ffa500,13.8,0.758,0.644,0.855
+"Karpochori, Karditsa",5,Farmland 2,#ffd700,1.7,0.215,0.192,0.242
+"Karpochori, Karditsa",6,Farmland 3,#ffff00,3.1,0.356,0.304,0.423
+"Karpochori, Karditsa",7,Farmland 4,#f5f5dc,15.7,0.572,0.4,0.745
+"Karpochori, Karditsa",8,Solar panels,#0000ff,0.5,0.378,0.207,0.599
+"Karpochori, Karditsa",9,Roof tiles,#a0522d,4.1,0.294,0.209,0.386
