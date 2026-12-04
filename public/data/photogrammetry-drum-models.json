@@ -1,0 +1,29 @@
+{
+ "alt": "A 3D model you can turn and zoom: a phone scan of a djembe drum, with a dark red leather head, rope lacing and a carved base",
+ "models": [
+  {
+   "id": "polycam-photo",
+   "label": "Polycam, photo",
+   "src": "/data/photogrammetry-drum-polycam-photo.glb",
+   "mb": 2.6,
+   "metric": false,
+   "note": "180 photos, about 10 minutes. 52,923 triangles."
+  },
+  {
+   "id": "polycam-lidar",
+   "label": "Polycam, LiDAR",
+   "src": "/data/photogrammetry-drum-polycam-lidar.glb",
+   "mb": 0.6,
+   "metric": true,
+   "note": "The phone's depth sensor, about 2 minutes. 16,776 triangles."
+  },
+  {
+   "id": "magiscan",
+   "label": "MagiScan",
+   "src": "/data/photogrammetry-drum-magiscan.glb",
+   "mb": 1.1,
+   "metric": false,
+   "note": "45 photos, about 3 hours. 24,999 triangles."
+  }
+ ]
+}

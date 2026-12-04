@@ -1,0 +1,135 @@
+{
+ "alt": "A 3D model you can turn and zoom: the front of a two-storey house, with two doors and two windows on the ground floor and two windows above, and red lines for the taped distances",
+ "models": [
+  {
+   "id": "facade",
+   "label": "Facade",
+   "src": "/data/photogrammetry-facade.glb",
+   "mb": 6.0,
+   "metric": true,
+   "note": "Agisoft Metashape, 6 phone photos, scaled by 8 taped distances. Shown at 107,678 of 731,078 triangles.",
+   "bars": [
+    {
+     "label": "left door bottom",
+     "tape": 1.376,
+     "model": 1.3773,
+     "a": [
+      -2.8078,
+      -0.0424,
+      -0.2235
+     ],
+     "b": [
+      -1.431,
+      -0.008,
+      -0.2088
+     ]
+    },
+    {
+     "label": "left window bottom",
+     "tape": 0.737,
+     "model": 0.7398,
+     "a": [
+      -1.0446,
+      0.8881,
+      -0.2143
+     ],
+     "b": [
+      -0.3051,
+      0.9047,
+      -0.205
+     ]
+    },
+    {
+     "label": "left window height",
+     "tape": 1.265,
+     "model": 1.266,
+     "a": [
+      -0.644,
+      0.8907,
+      -0.2225
+     ],
+     "b": [
+      -0.6603,
+      2.1565,
+      -0.2122
+     ]
+    },
+    {
+     "label": "mailbox",
+     "tape": 0.321,
+     "model": 0.3115,
+     "a": [
+      -1.5258,
+      1.7721,
+      -0.282
+     ],
+     "b": [
+      -1.5218,
+      1.4607,
+      -0.2722
+     ]
+    },
+    {
+     "label": "right door bottom",
+     "tape": 1.36,
+     "model": 1.3587,
+     "a": [
+      1.4578,
+      0.0567,
+      -0.1787
+     ],
+     "b": [
+      2.8163,
+      0.0781,
+      -0.1655
+     ]
+    },
+    {
+     "label": "right window bottom",
+     "tape": 0.752,
+     "model": 0.7613,
+     "a": [
+      0.3009,
+      0.921,
+      -0.1942
+     ],
+     "b": [
+      1.062,
+      0.9343,
+      -0.1837
+     ]
+    },
+    {
+     "label": "right window height",
+     "tape": 1.263,
+     "model": 1.2586,
+     "a": [
+      0.6631,
+      0.9277,
+      -0.1758
+     ],
+     "b": [
+      0.618,
+      2.1843,
+      -0.2319
+     ]
+    },
+    {
+     "label": "house number plate",
+     "tape": 0.119,
+     "model": 0.1215,
+     "a": [
+      2.9212,
+      2.0309,
+      -0.1703
+     ],
+     "b": [
+      3.0425,
+      2.0379,
+      -0.1713
+     ]
+    }
+   ]
+  }
+ ]
+}

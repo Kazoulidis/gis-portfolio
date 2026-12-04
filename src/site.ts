@@ -102,6 +102,7 @@ export const projectFields = [
   { slug: 'geodesy', label: 'Geodesy & GNSS', blurb: 'Positions, coordinate systems and the shape and motion of the ground.' },
   { slug: 'bathymetry', label: 'Bathymetry & Hydrography', blurb: 'The sea floor, the sea and what moves on it.' },
   { slug: 'remote-sensing', label: 'Remote Sensing', blurb: 'Satellite images and what they show over time.' },
+  { slug: 'photogrammetry', label: 'Photogrammetry', blurb: 'Measurements from photographs, from the air and from the ground.' },
   { slug: 'terrain', label: 'Terrain & Relief', blurb: 'Elevation, landforms and what the land lets you see.' },
   { slug: 'hazards', label: 'Natural Hazards', blurb: 'Earthquakes, floods and wildfires.' },
   { slug: 'transport', label: 'Transport & Networks', blurb: 'Roads, railways, shipping and the networks between places.' },

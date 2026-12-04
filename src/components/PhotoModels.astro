@@ -1,0 +1,221 @@
+---
+/**
+ * Photogrammetry coursework in 3D: the facade model, or the phone scans of a drum. Three.js; drag to turn, scroll to zoom.
+ * With more than one model, tabs swap them (each .glb loads on first view); on the facade the 8 taped control distances are drawn with their
+ * errors; "Measure" takes two clicks on the surface and gives the distance - in meters where the model has a real scale.
+ *
+ * `src`: the JSON written by Photogrammetry_Coursework/prep/page_assets.py.
+ */
+interface Props {
+  src: string;
+  caption?: string;
+}
+const { src, caption } = Astro.props;
+---
+
+<figure class="map-figure">
+  <div class="pmodels" data-pm data-src={src}>
+    <div class="pmodels__tabs" role="group" aria-label="Model shown" data-pm-tabs></div>
+    <div class="pmodels__stage" data-pm-stage role="img" aria-label="A 3D model you can turn and zoom">
+      <div class="pmodels__readout" data-pm-readout aria-live="polite">Loading the model</div>
+    </div>
+    <div class="pmodels__controls">
+      <label class="pmodels__check" data-pm-barsbox><input type="checkbox" checked data-pm-bars /> Taped distances</label>
+      <button type="button" class="pmodels__btn" aria-pressed="false" data-pm-measure>Measure</button>
+      <button type="button" class="pmodels__btn" data-pm-reset>Reset view</button>
+    </div>
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style is:global>
+  /* global: the labels and tabs are made by the script, which scoped styles do not reach */
+  .pmodels__tabs { display: flex; flex-wrap: wrap; margin-bottom: 0.5rem; }
+  .pmodels__tabs[hidden] { display: none; }
+  .pmodels__tabs button, .pmodels__btn { padding: 0.35rem 0.7rem; border: 1px solid #b9b2a3; background: #f6f4ee; color: #23282e; font: inherit; font-size: 0.85rem; cursor: pointer; }
+  .pmodels__tabs button + button { border-left: 0; }
+  .pmodels__tabs button[aria-pressed='true'], .pmodels__btn[aria-pressed='true'] { background: #2f4e89; border-color: #2f4e89; color: #fff; }
+  .pmodels__stage { position: relative; width: 100%; aspect-ratio: 16 / 10; max-height: 82vh; background: #eef0f1; border: 1px solid var(--rule, #d9d4c8); overflow: hidden; cursor: grab; touch-action: none; }
+  .pmodels__stage:active { cursor: grabbing; }
+  .pmodels__stage.is-measuring { cursor: crosshair; }
+  .pmodels__stage canvas { display: block; }
+  .pmodels__readout { position: absolute; left: 0.7rem; top: 0.7rem; z-index: 2; max-width: 21rem; padding: 0.45rem 0.6rem; background: #ffffffe6; border: 1px solid #c9ced2; color: #23282e; font-size: 0.78rem; line-height: 1.4; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .pmodels__readout b, .pmodels__readout span { display: block; }
+  .pmodels__label { padding: 0.05rem 0.3rem; background: #ffffffd9; border: 1px solid #d7301f; color: #1c2227; font-size: 0.7rem; line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: auto; cursor: pointer; }
+  .pmodels__label--measure { border-color: #2f4e89; font-weight: 700; pointer-events: none; }
+  .pmodels__controls { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin-top: 0.6rem; font-size: 0.9rem; }
+  .pmodels__check { display: flex; gap: 0.35rem; align-items: center; }
+  .pmodels__check[hidden] { display: none; }
+  @media (max-width: 640px) {
+    .pmodels__stage { aspect-ratio: 4 / 5; }
+    .pmodels__label { font-size: 0.62rem; }
+  }
+</style>
+
+<script>
+  import * as THREE from 'three';
+  import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+  import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+  import { CSS2DRenderer, CSS2DObject } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
+  import { whenNear } from '../lazy';
+
+  type Bar = { label: string; tape: number; model: number; a: [number, number, number]; b: [number, number, number] };
+  type Model = { id: string; label: string; src: string; mb: number; metric: boolean; note: string; bars?: Bar[] };
+  const box = document.querySelector<HTMLElement>('[data-pm]');
+  if (box) whenNear(box, () => { void start(box); });
+
+  async function start(root: HTMLElement) {
+    const $ = <T extends Element>(n: string) => root.querySelector<T>(`[data-pm-${n}]`)!;
+    const { models, alt }: { models: Model[]; alt?: string } = await (await fetch(root.dataset.src!)).json();
+    // The config says what its models show, for screen readers.
+    if (alt) $<HTMLElement>('stage').setAttribute('aria-label', alt);
+    const stage = $<HTMLElement>('stage'), read = $<HTMLElement>('readout');
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio)); renderer.setClearColor(0xeef0f1);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    stage.append(renderer.domElement);
+    const labelR = new CSS2DRenderer(); Object.assign(labelR.domElement.style, { position: 'absolute', inset: '0', pointerEvents: 'none', zIndex: '1' });
+    stage.append(labelR.domElement);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 200);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+
+    const loader = new GLTFLoader();
+    const loaded = new Map<string, { obj: THREE.Object3D; meshes: THREE.Mesh[]; size: THREE.Vector3; center: THREE.Vector3; bars?: THREE.Group }>();
+    let cur: Model = models[0];
+
+    function text(lines: [string, string?][]) {
+      read.replaceChildren(...lines.map(([s, tag]) => { const e = document.createElement(tag ?? 'span'); e.textContent = s; return e; }));
+    }
+    const mm = (m: number) => `${m >= 0 ? '+' : '-'}${Math.abs(m * 1000).toFixed(1)} mm`;
+    function describe(m: Model) {
+      const L = loaded.get(m.id);
+      const lines: [string, string?][] = [[m.label, 'b'], [m.note]];
+      if (L) {
+        const h = L.size.y;
+        lines.push([m.metric ? `Height of the model: ${h.toFixed(2)} m` : `Height of the model: ${h.toFixed(2)} units - this app gave it no real scale`]);
+      }
+      if (m.bars && barsOn.checked) lines.push(['Red: the 8 taped distances that scale it; click a label for its numbers']);
+      if (measuring) lines.push([pts.length ? 'Click a second point' : 'Measure: click a point on the surface']);
+      text(lines);
+    }
+
+    // the taped control distances: a line, two dots and a label with the error
+    function barGroup(bars: Bar[]) {
+      const g = new THREE.Group();
+      const lm = new THREE.LineBasicMaterial({ color: 0xd7301f, depthTest: false });
+      const dot = new THREE.SphereGeometry(0.012, 12, 8), dm = new THREE.MeshBasicMaterial({ color: 0xd7301f, depthTest: false });
+      for (const b of bars) {
+        const a = new THREE.Vector3(...b.a), c = new THREE.Vector3(...b.b);
+        const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, c]), lm); line.renderOrder = 2; g.add(line);
+        for (const p of [a, c]) { const s = new THREE.Mesh(dot, dm); s.position.copy(p); s.renderOrder = 3; g.add(s); }
+        const el = document.createElement('div'); el.className = 'pmodels__label'; el.textContent = mm(b.model - b.tape);
+        el.title = `${b.label}: taped ${b.tape.toFixed(3)} m, model ${b.model.toFixed(4)} m`;
+        el.addEventListener('click', () => text([[b.label, 'b'], [`Taped ${b.tape.toFixed(3)} m`], [`In the model ${b.model.toFixed(4)} m`], [`Error ${mm(b.model - b.tape)}`]]));
+        const o = new CSS2DObject(el); o.position.copy(a.clone().add(c).multiplyScalar(0.5)); o.center.set(0.5, 1.3); g.add(o);
+      }
+      return g;
+    }
+
+    async function load(m: Model) {
+      if (loaded.has(m.id)) return loaded.get(m.id)!;
+      text([[m.label, 'b'], [`Loading ${m.mb} MB`]]);
+      const gltf = await loader.loadAsync(m.src, (e) => { if (e.total && cur.id === m.id) text([[m.label, 'b'], [`Loading ${Math.round((100 * e.loaded) / e.total)} % of ${m.mb} MB`]]); });
+      const meshes: THREE.Mesh[] = [];
+      gltf.scene.traverse((o) => {
+        const mesh = o as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        // the colors are photographs with the light already in them: show them as they are
+        const old = mesh.material as THREE.MeshStandardMaterial;
+        mesh.material = new THREE.MeshBasicMaterial({ map: old.map ?? null, color: old.map ? 0xffffff : old.color, side: THREE.DoubleSide });
+        meshes.push(mesh);
+      });
+      const bb = new THREE.Box3().setFromObject(gltf.scene);
+      const L = { obj: gltf.scene, meshes, size: bb.getSize(new THREE.Vector3()), center: bb.getCenter(new THREE.Vector3()), bars: m.bars ? barGroup(m.bars) : undefined };
+      loaded.set(m.id, L);
+      return L;
+    }
+
+    function home() {
+      const L = loaded.get(cur.id); if (!L) return;
+      const r = Math.max(L.size.x, L.size.y, L.size.z);
+      const fit = (r / 2 / Math.tan((camera.fov * Math.PI) / 360)) * (camera.aspect < 1 ? 1.9 : 1.15);
+      controls.target.copy(L.center);
+      const dir = cur.id === 'facade' ? new THREE.Vector3(0.18, 0.08, 1) : new THREE.Vector3(0.5, 0.35, 1);
+      camera.position.copy(L.center).add(dir.normalize().multiplyScalar(fit));
+      camera.near = r / 500; camera.far = r * 50; camera.updateProjectionMatrix();
+      controls.minDistance = r / 20; controls.maxDistance = r * 6; controls.update();
+    }
+
+    const tabs = $<HTMLElement>('tabs');
+    tabs.hidden = models.length < 2;
+    for (const m of models) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = m.label; b.dataset.id = m.id;
+      b.addEventListener('click', () => void show(m)); tabs.append(b);
+    }
+    const barsOn = $<HTMLInputElement>('bars'), barsBox = $<HTMLElement>('barsbox');
+    async function show(m: Model) {
+      cur = m; clearMeasure();
+      tabs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === m.id)));
+      barsBox.hidden = !m.bars;
+      // Hide, don't remove: CSS2DRenderer only hides the labels of objects it still
+      // walks, so a group taken out of the scene would leave its labels on screen.
+      for (const L of loaded.values()) { L.obj.visible = false; if (L.bars) L.bars.visible = false; }
+      const L = await load(m);
+      if (cur.id !== m.id) return;
+      if (!L.obj.parent) { scene.add(L.obj); if (L.bars) scene.add(L.bars); }
+      L.obj.visible = true; if (L.bars) L.bars.visible = barsOn.checked;
+      home(); describe(m);
+    }
+    barsOn.addEventListener('change', () => {
+      const L = loaded.get(cur.id); if (!L?.bars) return;
+      L.bars.visible = barsOn.checked;
+      describe(cur);
+    });
+
+    // measuring: two clicks on the surface
+    let measuring = false; const pts: THREE.Vector3[] = []; const mgroup = new THREE.Group(); scene.add(mgroup);
+    const mBtn = $<HTMLButtonElement>('measure');
+    function clearMeasure() { pts.length = 0; mgroup.clear(); }
+    mBtn.addEventListener('click', () => {
+      measuring = !measuring; mBtn.setAttribute('aria-pressed', String(measuring)); stage.classList.toggle('is-measuring', measuring);
+      if (!measuring) clearMeasure(); describe(cur);
+    });
+    const ray = new THREE.Raycaster(); let down = [0, 0];
+    renderer.domElement.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      if (!measuring || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return; // a drag turns the model
+      const L = loaded.get(cur.id); if (!L) return;
+      const r = renderer.domElement.getBoundingClientRect();
+      ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2), camera);
+      const hit = ray.intersectObjects(L.meshes, false)[0]; if (!hit) return;
+      if (pts.length === 2) clearMeasure();
+      pts.push(hit.point.clone());
+      const s = Math.max(L.size.x, L.size.y, L.size.z);
+      const dot = new THREE.Mesh(new THREE.SphereGeometry(s / 300, 12, 8), new THREE.MeshBasicMaterial({ color: 0x2f4e89, depthTest: false }));
+      dot.position.copy(hit.point); dot.renderOrder = 4; mgroup.add(dot);
+      if (pts.length === 2) {
+        const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x2f4e89, depthTest: false }));
+        line.renderOrder = 4; mgroup.add(line);
+        const d = pts[0].distanceTo(pts[1]);
+        const el = document.createElement('div'); el.className = 'pmodels__label pmodels__label--measure';
+        el.textContent = cur.metric ? `${d.toFixed(3)} m` : `${d.toFixed(3)} units`;
+        const o = new CSS2DObject(el); o.position.copy(pts[0].clone().add(pts[1]).multiplyScalar(0.5)); o.center.set(0.5, -0.3); mgroup.add(o);
+        text([[cur.metric ? `Distance ${d.toFixed(3)} m` : `Distance ${d.toFixed(3)} units`, 'b'],
+          [cur.metric ? 'Click again to start a new measurement' : 'This app gave the model no real scale: the number is in its own units']]);
+      } else describe(cur);
+    });
+
+    $<HTMLButtonElement>('reset').addEventListener('click', home);
+    function resize() {
+      const w = stage.clientWidth, h = stage.clientHeight;
+      renderer.setSize(w, h, false); Object.assign(renderer.domElement.style, { width: '100%', height: '100%' });
+      labelR.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+    }
+    new ResizeObserver(resize).observe(stage); resize();
+    renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); labelR.render(scene, camera); });
+    await show(models[0]);
+  }
+</script>

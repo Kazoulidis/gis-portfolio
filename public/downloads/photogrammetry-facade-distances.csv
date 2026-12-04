@@ -1,0 +1,15 @@
+label,role,tape_m,model_m,error_m
+left_door_bottom,control,1.376,1.377306,0.001306
+left_window_bottom,control,0.737,0.73976,0.00276
+left_window_height,control,1.265,1.266001,0.001001
+mailbox,control,0.321,0.311503,-0.009497
+right_door_bottom,control,1.36,1.358744,-0.001256
+right_window_bottom,control,0.752,0.761348,0.009348
+right_window_height,control,1.263,1.258631,-0.004369
+house_number_plate,control,0.119,0.121495,0.002495
+left_window_top,check,0.746,0.75,0.004
+left_door_top,check,1.369,1.366,-0.003
+left_door_height,check,2.134,2.136,0.002
+right_window_top,check,0.754,0.756,0.002
+right_door_top,check,1.362,1.362,0.0
+right_door_height,check,2.156,2.158,0.002
