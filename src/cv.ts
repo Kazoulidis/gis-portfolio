@@ -108,7 +108,7 @@ export const skills = [
       'Raster and vector processing',
       'Viewshed and terrain analysis',
       'Network analysis',
-      'SWAN wave modelling',
+      'SWAN wave modeling',
       'Map layout and symbology',
       'Urban and regional planning, land-use surveys',
     ],
