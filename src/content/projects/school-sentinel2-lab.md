@@ -2,7 +2,6 @@
 title: 'Sentinel-2 into the Greek Grid: Two Tiles, Georeferenced and Classified'
 summary: 'Two Sentinel-2 tiles from October 2023 georeferenced to EGSA87 on 20 control points from the Hellenic Cadastre each, then two areas classified. Rechecked in 2026: the exact transformation, with no control points at all, lands the check points just as well, and the classes I called roads cover half of one village.'
 date: 2024-02-11
-created: 2026-12-04
 category: 'school'
 fields: ['remote-sensing', 'geodesy']
 context: 'Coursework · Applications of Geoinformatics · Aristotle University of Thessaloniki'

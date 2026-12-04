@@ -2,7 +2,6 @@
 title: 'Boeotia and Phocis: Age and Citizenship in Two Thematic Maps'
 summary: 'Two maps of the 2011 census for the eight municipalities of Boeotia and Phocis, which I made with 3D pie charts for a group project in thematic cartography, redrawn here as choropleths to show what the pies hid.'
 date: 2022-01-20
-created: 2026-12-04
 category: 'school'
 fields: ['society', 'cartography']
 context: 'Coursework · Thematic Cartography and Geographic Data Visualization · Aristotle University of Thessaloniki'

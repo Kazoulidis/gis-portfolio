@@ -2,7 +2,6 @@
 title: 'Thermi: An Urban Plan, from the Municipality to the Street Grid'
 summary: 'A team urban plan for the municipal unit of Thermi, on the edge of Thessaloniki: an assessment, population scenarios to 2040, land uses at 1:25,000, and a new neighborhood for 3,000 people at Nea Raidestos, drawn down to its blocks and streets. I made all six map sheets.'
 date: 2025-06-20
-created: 2026-12-04
 category: 'school'
 fields: ['society']
 context: 'Coursework · Urban Plans and Studies · Aristotle University of Thessaloniki'

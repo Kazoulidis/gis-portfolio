@@ -2,7 +2,6 @@
 title: 'Egnatia and 3is Septemvriou: A Day of Traffic at One Junction'
 summary: 'Camera counts from a central Thessaloniki junction, in five-minute steps for eleven movements: the peak hour, its peak hour factor and a flow diagram drawn to scale, which I made. Rechecked from the raw counts, the group day turned out to be a Sunday in July.'
 date: 2022-01-11
-created: 2026-12-04
 category: 'school'
 fields: ['transport']
 context: 'Coursework · Transport Network and System Design · Aristotle University of Thessaloniki'

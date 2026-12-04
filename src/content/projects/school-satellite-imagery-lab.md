@@ -2,7 +2,6 @@
 title: 'QuickBird over Kalampaki: Orthorectification and Pan-Sharpening'
 summary: 'Lab work in remote sensing on a QuickBird scene from 2003: pan-sharpening three ways, then orthorectifying the multispectral image with the satellite''s sensor model. Rechecked in 2026: the coordinates the exercise supplied put the image 3.1 km south of where it was taken, and my 2023 check of the pan-sharpening was run at the wrong pixel size.'
 date: 2023-08-31
-created: 2026-12-04
 category: 'school'
 fields: ['remote-sensing', 'geodesy']
 context: 'Coursework · Remote Sensing and Environmental Mapping · Aristotle University of Thessaloniki'

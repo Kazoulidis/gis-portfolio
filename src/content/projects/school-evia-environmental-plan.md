@@ -2,7 +2,6 @@
 title: 'Evia: Environmental Spatial Planning, from Wildfires to Wind Farms'
 summary: 'A team environmental plan for the regional unit of Evia: its coastal and mountain zones, the pressures on its environment, a SWOT, a landscape typology on a 4 km grid, and how much more wind and solar it can carry. I made all the maps. Rechecked in 2026: one table in our report has a shifted column.'
 date: 2025-02-12
-created: 2026-12-04
 category: 'school'
 fields: ['energy-environment', 'hazards']
 context: 'Coursework · Environmental Spatial Planning · Aristotle University of Thessaloniki'

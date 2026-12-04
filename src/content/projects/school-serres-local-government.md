@@ -2,7 +2,6 @@
 title: 'Serres: Local Government in Three Maps, 1991 to 2011'
 summary: 'How the regional unit of Serres went from 147 local authorities to 27 and then to seven municipalities, mapped for a first-year planning course. I made the four map sheets, and a redraw puts the three eras side by side.'
 date: 2021-06-02
-created: 2026-12-04
 category: 'school'
 fields: ['society', 'cartography']
 context: 'Coursework · Spatial Organization and Regional Planning · Aristotle University of Thessaloniki'

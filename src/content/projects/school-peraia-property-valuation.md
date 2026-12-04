@@ -2,7 +2,6 @@
 title: 'Valuing a Flat in Peraia by Comparison'
 summary: 'A market valuation of an 80 m² flat in Peraia, Thessaloniki, from nine asking prices adjusted for size, floor, age and fittings, with the comparables kept in ArcGIS Pro. Rechecked in 2026, the spreadsheet behind the result had two kinds of error, and the corrected value is about €15,000 lower.'
 date: 2024-06-12
-created: 2026-12-04
 category: 'school'
 fields: ['society']
 context: 'Coursework · Real Estate Valuation and Management · Aristotle University of Thessaloniki'

@@ -2,7 +2,6 @@
 title: 'One Drum, Five Phone Scanning Apps'
 summary: 'A djembe drum scanned with five phone apps, by photographs and by LiDAR, and the models compared. Polycam gave the best models in both modes. Only the LiDAR scan came out at its real size.'
 date: 2023-11-03
-created: 2026-12-04
 category: 'school'
 fields: ['photogrammetry']
 context: 'Coursework · Applications of Geoinformatics · Aristotle University of Thessaloniki'

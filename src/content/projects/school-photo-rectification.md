@@ -2,7 +2,6 @@
 title: 'A Single Photograph, Rectified'
 summary: 'A canvas photographed at an angle and rectified in RDF from its four corners: the simplest case of photogrammetry, a flat object that needs no 3D model, only a projective transformation.'
 date: 2022-04-08
-created: 2026-12-04
 category: 'school'
 fields: ['photogrammetry']
 context: 'Coursework · Photogrammetry · Aristotle University of Thessaloniki'

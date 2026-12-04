@@ -2,7 +2,6 @@
 title: 'A House Front from Six Phone Photos'
 summary: 'A facade modeled in Agisoft Metashape from six phone photographs and scaled by eight taped distances. Six more distances, held out of the model, check it: within 2.5 mm RMSE, the largest error 4 mm.'
 date: 2023-11-15
-created: 2026-12-04
 category: 'school'
 fields: ['photogrammetry']
 context: 'Coursework · Applications of Geoinformatics · Aristotle University of Thessaloniki'

@@ -2,7 +2,6 @@
 title: 'Thessaly: A Regional Plan, and Where Its Wind Farms Could Go'
 summary: 'A team regional plan for Thessaly at 1:250,000, from the existing state to development proposals. I made every map, and wrote the section on renewable energy: where the national siting rules leave room for wind farms, solar parks and two unfinished hydro plants.'
 date: 2023-01-17
-created: 2026-12-04
 category: 'school'
 fields: ['energy-environment']
 context: 'Coursework · Regional Planning · Aristotle University of Thessaloniki'

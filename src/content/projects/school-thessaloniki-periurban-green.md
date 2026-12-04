@@ -2,7 +2,6 @@
 title: 'Thessaloniki: Peri-Urban Green and Protected Areas in a Metropolitan Plan'
 summary: 'One theme of a studio strategic plan for the Thessaloniki metropolitan area: the green land around the city and its protected nature, from the existing state through SWOT to a vision and proposals. A five-person team; I made all five map sheets.'
 date: 2024-02-20
-created: 2026-12-04
 category: 'school'
 fields: ['energy-environment']
 context: 'Coursework · Strategic Spatial Planning of Metropolitan Areas · Aristotle University of Thessaloniki'
