@@ -12,8 +12,13 @@
  *   ]} caption="Toggle field validation over the modelled severity." />
  *
  * A layer with `bounds` is an image overlay instead: `src` is a PNG or WebP in
- * Web Mercator, drawn under the vector layers, and its `color` (a CSS colour
- * or gradient) is only the legend swatch.
+ * Web Mercator, drawn under the vector layers, and its `color` (a CSS colour,
+ * gradient, or `url(...)` background for a picture such as a true-colour
+ * image) is only the legend swatch. Image overlays stack in legend order, the
+ * first listed on top, however often they are switched off and on.
+ *
+ * A layer whose features all have `fillOpacity: 0` is drawn as outlines, and
+ * its swatch is an outline too.
  *
  * A layer's colour sets its legend swatch and its features. A feature may still
  * override with its own `color` property. Popups are built from feature
@@ -130,7 +135,7 @@ const { layers, center = [37.98, 23.73], zoom = 6, caption, fit = true } = Astro
       style: (feature) => ({
         color: feature?.properties?.color || fallbackColor,
         weight: Number(feature?.properties?.weight) || 2,
-        fillOpacity: 0.15,
+        fillOpacity: feature?.properties?.fillOpacity ?? 0.15,
       }),
       onEachFeature: (feature, lyr) => {
         const html = popupHtml(feature.properties);
@@ -144,7 +149,7 @@ const { layers, center = [37.98, 23.73], zoom = 6, caption, fit = true } = Astro
   // off. Standard Leaflet has a layers control, but it hides the colours; a
   // reader needs the swatch to know what each colour means, so this does both.
   function makeLegend(
-    entries: { name: string; color: string; layer: L.Layer; visible: boolean; error?: boolean; point?: boolean }[],
+    entries: { name: string; color: string; layer: L.Layer; visible: boolean; error?: boolean; point?: boolean; ring?: boolean }[],
     map: L.Map,
   ) {
     const control = new L.Control({ position: 'bottomright' });
@@ -161,9 +166,12 @@ const { layers, center = [37.98, 23.73], zoom = 6, caption, fit = true } = Astro
         input.checked = entry.visible;
         input.disabled = !!entry.error;
 
-        // A layer of points gets a round swatch, like the circle markers it draws.
-        const swatch = L.DomUtil.create('span', entry.point ? 'map-legend__swatch map-legend__swatch--point' : 'map-legend__swatch', row);
-        swatch.style.background = entry.color;
+        // A layer of points gets a round swatch, like the circle markers it draws;
+        // a layer of outlines an empty square in its line colour.
+        const kind = entry.point ? ' map-legend__swatch--point' : entry.ring ? ' map-legend__swatch--ring' : '';
+        const swatch = L.DomUtil.create('span', `map-legend__swatch${kind}`, row);
+        if (entry.ring) swatch.style.borderColor = entry.color;
+        else swatch.style.background = entry.color;
 
         const label = L.DomUtil.create('span', 'map-legend__name', row);
         label.textContent = entry.error ? `${entry.name} (unavailable)` : entry.name;
@@ -232,14 +240,20 @@ const { layers, center = [37.98, 23.73], zoom = 6, caption, fit = true } = Astro
       visible: boolean;
       error?: boolean;
       point?: boolean;
+      ring?: boolean;
     }[] = [];
+
+    // Fixed stacking: the first image in the legend on top. Without a z-index
+    // an overlay switched back on lands above the rest, so the map would show
+    // whichever was clicked last, not what the legend says.
+    let imagesLeft = specs.filter((s) => s.bounds).length;
 
     for (const { spec, geojson } of results) {
       const color = spec.color || accent();
       const visible = spec.visible !== false;
 
       if (spec.bounds) {
-        const image = L.imageOverlay(spec.src, spec.bounds, { pane: 'images' });
+        const image = L.imageOverlay(spec.src, spec.bounds, { pane: 'images', zIndex: imagesLeft-- });
         if (visible) image.addTo(map);
         legendEntries.push({ name: spec.name, color, layer: image, visible });
         continue;
@@ -258,7 +272,9 @@ const { layers, center = [37.98, 23.73], zoom = 6, caption, fit = true } = Astro
       if (b.isValid()) bounds.extend(b);
 
       const point = geojson.features.length > 0 && geojson.features.every((f) => /Point$/.test(f.geometry?.type ?? ''));
-      legendEntries.push({ name: spec.name, color, layer, visible, point });
+      const ring =
+        !point && geojson.features.length > 0 && geojson.features.every((f) => f.properties?.fillOpacity === 0);
+      legendEntries.push({ name: spec.name, color, layer, visible, point, ring });
     }
 
     if (legendEntries.every((e) => e.error)) {
@@ -345,6 +361,11 @@ const { layers, center = [37.98, 23.73], zoom = 6, caption, fit = true } = Astro
     height: 0.7rem;
     margin: 0 0.075rem;
     border-radius: 50%;
+  }
+  .map-legend__swatch.map-legend__swatch--ring {
+    background: transparent;
+    border-width: 2px;
+    border-style: solid;
   }
   .map-legend__name {
     color: var(--text);
