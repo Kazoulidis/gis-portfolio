@@ -9,7 +9,7 @@ export const site = {
   // One or two sentences. This is the meta description and the line under your
   // name on the About page. Recruiters read this and nothing else, sometimes.
   tagline:
-    'GIS and cartographic work backed by Python and containerised Linux environments, applied to emissions modelling, remote sensing and EU regional-policy research.',
+    'GIS and cartographic work backed by Python and containerized Linux environments, applied to emissions modeling, remote sensing and EU regional-policy research.',
   email: 'antonis@kazoulidis.com',
   // Shown on the Contact page only. `null` hides it.
   phone: '+30 697 385 7887',
