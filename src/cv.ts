@@ -10,7 +10,7 @@
 
 /** The summary paragraph at the top of the CV. */
 export const summary =
-  "Spatial Planning and Development Engineer (5-year integrated master's degree from Aristotle University of Thessaloniki, equivalent to MSc) with surveying coursework in total station, levelling and GNSS, and field data collection with a handheld GPS during the 2021 census. Processes and quality-checks geospatial data in Python, ArcGIS Pro and QGIS, including raw multibeam soundings gridded and checked against IHO S-44, GNSS positions from raw observations with RTKLIB, coordinate transformations in the Greek Grid, and Sentinel-2 flood mapping in ESA SNAP. Developed a Python workflow that downscales road-transport emissions to the road network, processing UNFCCC data for 120+ countries. Native Greek speaker, fluent in English (C2) and basic knowledge of German (A2).";
+  "Spatial Planning and Development Engineer (5-year integrated master's degree from Aristotle University of Thessaloniki, equivalent to MSc) with surveying coursework in total station, leveling and GNSS, and field data collection with a handheld GPS during the 2021 census. Processes and quality-checks geospatial data in Python, ArcGIS Pro and QGIS, including raw multibeam soundings gridded and checked against IHO S-44, GNSS positions from raw observations with RTKLIB, coordinate transformations in the Greek Grid, aerial triangulation to orthophoto in ERDAS IMAGINE, close-range photogrammetric models in Agisoft Metashape, and Sentinel-2 flood mapping in ESA SNAP. Developed a Python workflow that downscales road-transport emissions to the road network, processing UNFCCC data for 120+ countries. Native Greek speaker, fluent in English (C2) and basic knowledge of German (A2).";
 
 /** Newest first. */
 export const roles = [
@@ -79,7 +79,7 @@ export const interests = [
   },
   {
     title: 'Self-Hosted Applications',
-    body: 'Maintaining a personal homelab environment of containerised applications, such as automated photograph sync across devices with automated backups. Docker, reverse proxying, Linux administration.',
+    body: 'Maintaining a personal homelab environment of containerized applications, such as automated photograph sync across devices with automated backups. Docker, reverse proxying, Linux administration.',
   },
 ];
 
@@ -89,12 +89,13 @@ export const skills = [
     heading: 'Surveying, Geodesy & Hydrography',
     items: [
       'Total station and traversing',
-      'Levelling and trigonometric heighting',
+      'Leveling and trigonometric heighting',
       'GNSS processing (RTKLIB)',
       'GNSS PPP and station velocities',
       'Handheld GPS field data collection',
       'Multibeam bathymetry processing and IHO S-44 QC',
       'Coordinate systems and transformations',
+      'Cadastral and land readjustment calculations (EGSA87)',
       'AutoCAD',
     ],
   },
@@ -109,6 +110,7 @@ export const skills = [
       'Network analysis',
       'SWAN wave modelling',
       'Map layout and symbology',
+      'Urban and regional planning, land-use surveys',
     ],
   },
   {
@@ -116,6 +118,9 @@ export const skills = [
     items: [
       'Agisoft Metashape',
       'ERDAS Imagine',
+      'Aerial triangulation and orthophotos',
+      'Satellite image orthorectification and pan-sharpening',
+      'Supervised classification and NDVI',
       'Point clouds',
       'Digital Terrain Models (DTM)',
       '3D modeling',

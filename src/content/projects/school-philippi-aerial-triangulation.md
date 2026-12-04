@@ -2,6 +2,7 @@
 title: 'Philippi, 1994: Aerial Triangulation to Orthophoto'
 summary: 'Three aerial photographs of the plain of Philippi from 1994, adjusted as one block in ERDAS IMAGINE Photogrammetry into a terrain model and an orthophoto mosaic. Three ground points held out of the solution check it: within 0.21 m in position and 0.66 m in height.'
 date: 2022-07-15
+featured: true
 category: 'school'
 fields: ['photogrammetry', 'geodesy', 'terrain']
 context: 'Coursework · Photogrammetry · Aristotle University of Thessaloniki'
