@@ -5,7 +5,7 @@ date: 2022-01-20
 category: 'school'
 fields: ['society', 'cartography']
 context: 'Coursework · Thematic Cartography and Geographic Data Visualization · Aristotle University of Thessaloniki'
-tags: ['Thematic cartography', 'Census 2011', 'Population ageing', 'Migration', 'Choropleth', 'ArcGIS Pro', 'Python', 'Team project']
+tags: ['Thematic cartography', 'Census 2011', 'Population aging', 'Migration', 'Choropleth', 'ArcGIS Pro', 'Python', 'Team project']
 image: '/images/census-boeotia-phocis-wide.webp'
 imageFull: '/images/census-boeotia-phocis-full.webp'
 imageAlt: 'Map sheet, Demographic characteristics of the population, age. The eight municipalities of Boeotia and Phocis in pale yellow, between the Gulf of Corinth and the Gulf of Euboea in blue, with neighboring areas in gray. On each municipality a 3D pie chart splits residents into four age groups, 0-14 in purple, 15-34 in green, 35-64 in brown and 65 and over in teal, with pies sized by population, the largest on Thebes and Livadeia. North arrow, scale bar and a stated scale of 1:600,000; inset map of Greece; legend and the group credits in Greek on the right.'

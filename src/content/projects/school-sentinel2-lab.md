@@ -8,7 +8,7 @@ context: 'Coursework · Applications of Geoinformatics · Aristotle University o
 tags: ['Remote sensing', 'Sentinel-2', 'Georeferencing', 'Greek Grid', 'EGSA87', 'Hellenic Cadastre', 'Supervised classification', 'NDVI', 'ERDAS IMAGINE', 'Python']
 image: '/images/sentinel2-lab-wide.webp'
 imageFull: '/images/sentinel2-lab-full.webp'
-imageAlt: 'A4 sheet titled Sentinel-2 in the Greek Grid: two tiles from October 2023, georeferenced and classified. Two square satellite tiles, slightly rotated: Central Macedonia, brown plains with lakes and the Thermaic Gulf, and Thessaly, green mountains with a reservoir and the Pagasetic Gulf. On each, red triangles mark the 20 control points and blue dots the 12 check points, with white lines showing each error drawn 1,000 times longer, and a small yellow square marks the area classified. Below, a table headed Checked in 2026: check points land within 7.2 and 7.8 m with the polynomial and within 7.3 and 7.2 m with the exact transformation; the polynomial departs from the exact transformation by up to 25 m. On the right, two 2 by 2 km areas, each as an image and as a classified map with its legend: Krestona, a village of brown ploughed fields crossed by a railway, and Karpochori, a grid-plan village among green and dark fields, where the pale aqua of Road 2 covers most of the fields.'
+imageAlt: 'A4 sheet titled Sentinel-2 in the Greek Grid: two tiles from October 2023, georeferenced and classified. Two square satellite tiles, slightly rotated: Central Macedonia, brown plains with lakes and the Thermaic Gulf, and Thessaly, green mountains with a reservoir and the Pagasetic Gulf. On each, red triangles mark the 20 control points and blue dots the 12 check points, with white lines showing each error drawn 1,000 times longer, and a small yellow square marks the area classified. Below, a table headed Checked in 2026: check points land within 7.2 and 7.8 m with the polynomial and within 7.3 and 7.2 m with the exact transformation; the polynomial departs from the exact transformation by up to 25 m. On the right, two 2 by 2 km areas, each as an image and as a classified map with its legend: Krestona, a village of brown plowed fields crossed by a railway, and Karpochori, a grid-plan village among green and dark fields, where the pale aqua of Road 2 covers most of the fields.'
 thumbnail: '/images/sentinel2-lab-square.webp'
 thumbnailAlt: 'A village with a grid of streets among fields, as a satellite image on one side of a diagonal and as a classified map in yellow, orange, green and aqua on the other'
 dataSource:
@@ -115,7 +115,7 @@ higher. (Sentinel-2 images processed since January 2022 carry an offset of
 out too low.)
 
 <figure>
-  <img src="/images/sentinel2-lab-ndvi.webp" width="1600" height="640" loading="lazy" alt="Two charts, one per area, of the NDVI of the pixels in each of the nine classes, as a bar from the 10th to the 90th percentile with a dot at the mean, and the share of the area on the right. A gray band from 0 to 0.25 is labeled bare: roads, roofs, ploughed soil. Krestona: almost every class sits between 0.1 and 0.4; Road 2 covers 19% with a mean of 0.24. Karpochori: Vegetation and Farmland 1 near 0.76; Road 1 covers 16% with a mean of 0.37, and Road 2 covers 34% with a mean of 0.57, well outside the bare band." />
+  <img src="/images/sentinel2-lab-ndvi.webp" width="1600" height="640" loading="lazy" alt="Two charts, one per area, of the NDVI of the pixels in each of the nine classes, as a bar from the 10th to the 90th percentile with a dot at the mean, and the share of the area on the right. A gray band from 0 to 0.25 is labeled bare: roads, roofs, plowed soil. Krestona: almost every class sits between 0.1 and 0.4; Road 2 covers 19% with a mean of 0.24. Karpochori: Vegetation and Farmland 1 near 0.76; Road 1 covers 16% with a mean of 0.37, and Road 2 covers 34% with a mean of 0.57, well outside the bare band." />
   <figcaption>NDVI of each class. In Karpochori, the two road classes cover half the area, and most of "Road 2" is green fields.</figcaption>
 </figure>
 
@@ -125,7 +125,7 @@ asphalt. On the map the pale aqua of the roads floods the fields around the
 village. A road is narrower than a 10 m pixel, so road training areas likely took
 in the fields on either side, and the classifier followed.
 
-**Krestona** is harder to judge. On 5 October its fields were ploughed
+**Krestona** is harder to judge. On 5 October its fields were plowed
 and bare, so nearly every class, roads and farmland alike, sits between 0.1
 and 0.4. The classes there are separated by soil color more than by cover,
 and NDVI cannot say whether "Road 2", 19% of the area, is road.

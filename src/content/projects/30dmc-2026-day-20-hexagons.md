@@ -57,7 +57,7 @@ the south Aegean as a whole get the most.
 ## The parks
 
 The parks come from the register of the energy regulator, RAAEY: 4,877 solar
-parks with their outlines, power and licence stage. Each park's power is shared
+parks with their outlines, power and license stage. Each park's power is shared
 among the hexagons it covers, by area. Inside each hexagon, a dark hexagon is
 the power still alive (licensed, under review or sent to the grid operator), and
 an outline is everything ever asked for. Both grow with the area, and a hexagon
@@ -101,9 +101,9 @@ map labels them. Both had applied in 2023 as well, for 7 GW at Boukka and
 ## What the register does not show
 
 - **Small parks and rooftops.** The register lists parks that need RAAEY's
-  licence. Rooftop systems and most small parks never pass through it, and in
+  license. Rooftop systems and most small parks never pass through it, and in
   Greece they are a large part of what is built.
-- **What is built.** Only 3 GW in the register carries an operating licence, but
+- **What is built.** Only 3 GW in the register carries an operating license, but
   more than that runs today: many built parks keep the stage they had when they
   were licensed. So "alive" here means not withdrawn, not built.
 - **The grid.** The pattern points to the grid, but the map does not draw it.

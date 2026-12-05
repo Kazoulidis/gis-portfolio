@@ -9,12 +9,12 @@ context: '#30DayMapChallenge 2025 · Day 3'
 tags: ['ArcGIS Pro', 'Leaflet', 'GDAL/OGR']
 image: '/images/30dmc-2025-day-03-wide.webp'
 imageFull: '/images/30dmc-2025-day-03-full.webp'
-imageAlt: 'Printed A4 map: nationally designated protected areas across Greece, coloured and hatched by IUCN category, with legend and a table matching IUCN categories to national designation codes'
+imageAlt: 'Printed A4 map: nationally designated protected areas across Greece, colored and hatched by IUCN category, with legend and a table matching IUCN categories to national designation codes'
 map: '/data/30dmc-2025-day-03-protected-sites.geojson'
 mapComponent: 'protected-areas'
-mapCaption: 'Same colours as the printed map. Designations overlap, so a click lists every area at that point, not just the top one, with its name, national designation code and categories. Use the legend to turn categories off.'
+mapCaption: 'Same colors as the printed map. Designations overlap, so a click lists every area at that point, not just the top one, with its name, national designation code and categories. Use the legend to turn categories off.'
 thumbnail: '/images/30dmc-2025-day-03-square.webp'
-thumbnailAlt: 'Map of Greece showing protected areas coloured by IUCN category'
+thumbnailAlt: 'Map of Greece showing protected areas colored by IUCN category'
 downloads:
   - label: 'Full-resolution map'
     href: '/downloads/30dmc-2025-day-03-map.png'
@@ -54,7 +54,7 @@ code and categories.
 
 The Greek scheme has 28 national designation codes (NatDA), and 21 of them
 appear in this dataset. This is how they map onto the IUCN categories used for
-the colours.
+the colors.
 
 | IUCN | Code | National designation type |
 | --- | --- | --- |

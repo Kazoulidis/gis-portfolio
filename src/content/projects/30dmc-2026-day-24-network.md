@@ -101,7 +101,7 @@ a little weaker for their length.
 
 - **The plate** is a random mesh, as Tero used: points 3 km apart over
   mainland Greece, the Peloponnese and Evia, each moved at random, and joined
-  to their neighbours over land. The Rio-Antirrio and Chalkida bridges and the
+  to their neighbors over land. The Rio-Antirrio and Chalkida bridges and the
   Isthmus of Corinth join the three. A link's cost is its length plus 8 times
   the height climbed or dropped, from the Copernicus elevation model.
 - **The food** is the 2021 census settlements of 10,000 people or more, merged

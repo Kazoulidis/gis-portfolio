@@ -278,8 +278,8 @@ const { src, caption } = Astro.props;
       const btn = L.DomUtil.create('a', '', bar) as HTMLAnchorElement;
       btn.href = '#';
       btn.role = 'button';
-      btn.title = 'Recentre on you and Olympus';
-      btn.setAttribute('aria-label', 'Recentre the map on you and Olympus');
+      btn.title = 'Recenter on you and Olympus';
+      btn.setAttribute('aria-label', 'Recenter the map on you and Olympus');
       btn.innerHTML = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/><path d="M8 0.5v3M8 12.5v3M0.5 8h3M12.5 8h3" stroke="currentColor" stroke-width="1.5"/></svg>';
       L.DomEvent.disableClickPropagation(bar);
       L.DomEvent.on(btn, 'click', (e: Event) => {

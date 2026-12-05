@@ -9,7 +9,7 @@ context: '#30DayMapChallenge 2026 · Day 6'
 tags: ['ArcGIS Pro', 'Python', 'GDAL', 'Bathymetry', 'Cartography']
 image: '/images/30dmc-2026-day-06-wide.webp'
 imageFull: '/images/30dmc-2026-day-06-full.webp'
-imageAlt: 'Printed A4 sea chart of the Thermaic and Kassandra gulfs in the manner of 1850: soundings in fathoms and dotted fathom lines across the water, hills drawn in short hachure strokes, black stars for the lights, a compass rose, a chequered border of minutes, a calligraphic title panel and, along the foot, the outline of Mount Olympus as seen from off Cape Epanomi'
+imageAlt: 'Printed A4 sea chart of the Thermaic and Kassandra gulfs in the manner of 1850: soundings in fathoms and dotted fathom lines across the water, hills drawn in short hachure strokes, black stars for the lights, a compass rose, a checkered border of minutes, a calligraphic title panel and, along the foot, the outline of Mount Olympus as seen from off Cape Epanomi'
 thumbnail: '/images/30dmc-2026-day-06-square.webp'
 thumbnailAlt: 'Old-style sea chart of the Thermaic Gulf with soundings, hachured hills and a compass rose'
 downloads:
@@ -47,7 +47,7 @@ draft: true
 Before satellites and echo sounders, a sea chart was built from thousands of
 lead-line soundings, written one by one across the water in fathoms, with
 the hills behind the coast drawn stroke by stroke so a navigator could
-recognise the land. This map draws the Gulf of Salonica, the Thermaic Gulf,
+recognize the land. This map draws the Gulf of Salonica, the Thermaic Gulf,
 that way, but from today's data.
 
 ## How it is drawn
@@ -75,7 +75,7 @@ from Google Fonts. The paper and its grain are generated, not scanned.
 ## Then and now
 
 The interactive map swipes between the chart and the same waters on a
-present-day map, made with the depth colours, relief and hillshading of the
+present-day map, made with the depth colors, relief and hillshading of the
 other maps in this series. Both use one World Mercator frame, the
 projection of sea charts, so every cape and town lines up as you swipe.
 

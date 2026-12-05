@@ -9,7 +9,7 @@ context: '#30DayMapChallenge 2026 · Day 5'
 tags: ['ArcGIS Pro', 'GDAL', 'Python', 'Viewshed', 'Leaflet']
 image: '/images/30dmc-2026-day-05-wide.webp'
 imageFull: '/images/30dmc-2026-day-05-full.webp'
-imageAlt: 'Printed A4 map of northern Greece from Albania to Thrace, with the land coloured orange where Mount Olympus can be seen and in paler shades where you would need to stand higher, and a dashed line of sight from Papikio in the Rhodope to the summit; the right column holds a close-up of the far end, a profile from Papikio over northern Chalkidiki and the curve of the sea, and a computed skyline from Papikio with Athos, Ypsario, Ossa, Olympus, Pangaio and Menikio labelled'
+imageAlt: 'Printed A4 map of northern Greece from Albania to Thrace, with the land colored orange where Mount Olympus can be seen and in paler shades where you would need to stand higher, and a dashed line of sight from Papikio in the Rhodope to the summit; the right column holds a close-up of the far end, a profile from Papikio over northern Chalkidiki and the curve of the sea, and a computed skyline from Papikio with Athos, Ypsario, Ossa, Olympus, Pangaio and Menikio labeled'
 thumbnail: '/images/30dmc-2026-day-05-square.webp'
 thumbnailAlt: 'Map of northern Greece with the areas that can see Mount Olympus in orange'
 downloads:
@@ -21,7 +21,7 @@ downloads:
     note: 'JPEG · 4724 × 4724 · 6.4 MB'
 map: '/data/30dmc-2026-day-05-meta.json'
 mapComponent: 'olympus-sightline'
-mapCaption: 'Drag the figure, click the map or pick a place. The view and the sightline are computed in your browser from a 300 m terrain model, with the ground under you at 90 m, so they are coarser than the coloured layer, which comes from the 30 m model of the printed map; near the edge of a coloured patch the two can disagree.'
+mapCaption: 'Drag the figure, click the map or pick a place. The view and the sightline are computed in your browser from a 300 m terrain model, with the ground under you at 90 m, so they are coarser than the colored layer, which comes from the 30 m model of the printed map; near the edge of a colored patch the two can disagree.'
 dataSource:
   - label: 'Copernicus DEM GLO-30 and GLO-90 - elevation (© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA)'
     href: 'https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM'
@@ -29,7 +29,7 @@ dataSource:
     href: 'https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1'
   - label: 'Hellenic Statistical Authority (ELSTAT) - Greek regional boundaries'
     href: 'https://www.statistics.gr/en/digital-cartographical-data'
-  - label: '© EuroGeographics, via Eurostat GISCO - NUTS boundaries of the neighbouring countries'
+  - label: '© EuroGeographics, via Eurostat GISCO - NUTS boundaries of the neighboring countries'
     href: 'https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/territorial-units-statistics'
   - label: '© OpenStreetMap contributors - names and positions of the summits (ODbL)'
     href: 'https://www.openstreetmap.org/copyright'
@@ -83,14 +83,14 @@ Kardamos, so panel A is computed exactly: a ray from the summit for every
 From Papikio, 279 km away, only the top 738 m of Olympus clears the land
 and the curve of the sea. The line grazes the hills of northern Chalkidiki,
 148 km out, with the Kavala coast and the slopes of Holomontas only a few
-tens of metres below it. Over that distance the curve drops the far end
+tens of meters below it. Over that distance the curve drops the far end
 more than 5 km below a level line.
 
 ## C. The view from Papikio
 
 The panorama is computed from the terrain the same way: for each direction,
 the highest angle any ridge reaches, with the curve and refraction applied,
-and ridges shaded lighter with distance. A peak is labelled only where its own
+and ridges shaded lighter with distance. A peak is labeled only where its own
 summit makes the skyline: Athos, Ypsario on Thasos, Ossa, Olympus, Pangaio and
 Menikio. Heights are drawn about nine times taller than they are, or the
 mountains would be a thin line.
@@ -99,7 +99,7 @@ mountains would be a thin line.
 
 - **GLO-30 is a surface model.** It includes buildings and trees, so the
   result is reliable over areas but not at a single point in a town.
-- **Haze is not modelled.** These are the places with a clear line of sight;
+- **Haze is not modeled.** These are the places with a clear line of sight;
   on most days the air hides Olympus long before the horizon does.
 - **The peaks named on the map are checked**: most were found in the
   elevation model within 60 m of their official height. Fengari, Ypsario,
@@ -108,7 +108,7 @@ mountains would be a thin line.
 
 ## Building it
 
-The viewshed runs on grids centred on the summit, so distances from it are
+The viewshed runs on grids centered on the summit, so distances from it are
 true in every direction: 30 m out to 175 km and 90 m out to 430 km, the
 farthest a summit this high could be seen from another mountain top. The
 main map shows the 30 m result and the 90 m one beyond it. The map was made
@@ -120,4 +120,4 @@ from a 300 m version of the terrain, 300 km around the summit, and 60 m
 within 25 km of Thessaloniki. The ground you stand on comes from 90 m tiles,
 loaded only where you are, since a 300 m cell would average a hilltop down
 by as much as 250 m. All of it is stored as PNG images, with each height
-packed into two of their colour channels.
+packed into two of their color channels.

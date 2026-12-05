@@ -70,7 +70,7 @@ on the shore (Nicholas) are drawn large; the rest are small and pale.
 The churches and chapels were downloaded from OpenStreetMap with the Overpass
 API on 17 November 2026: every place of worship in Greece, and every building
 tagged as a church, chapel or monastery, 30,418 objects. Buildings are reduced
-to their centre. In Python I removed non-Christian places of worship, chapels
+to their center. In Python I removed non-Christian places of worship, chapels
 mapped twice (as a point and as a building, 887 of them) and anything off Greek
 land, which left 29,231.
 

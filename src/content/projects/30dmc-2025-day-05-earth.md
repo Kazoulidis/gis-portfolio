@@ -1,6 +1,6 @@
 ---
 title: 'Day 5 - Earth: Mountainous Designations in Greece'
-summary: 'Two definitions of mountainous Greece: terrain under the EU less-favoured areas directive, and the 2021 census classification of 13,584 settlements. They don''t always agree.'
+summary: 'Two definitions of mountainous Greece: terrain under the EU less-favored areas directive, and the 2021 census classification of 13,584 settlements. They don''t always agree.'
 date: 2025-11-05
 created: 2026-08-01
 category: '30-day-map-challenge'
@@ -9,16 +9,16 @@ context: '#30DayMapChallenge 2025 · Day 5'
 tags: ['ArcGIS Pro', 'Leaflet', 'GDAL/OGR']
 image: '/images/30dmc-2025-day-05-wide.webp'
 imageFull: '/images/30dmc-2025-day-05-full.webp'
-imageAlt: 'Printed A4 map of Greece showing mountainous terrain in three shades of green over a grey country outline, overlaid with thousands of small coloured dots marking settlements by mountainous designation'
+imageAlt: 'Printed A4 map of Greece showing mountainous terrain in three shades of green over a gray country outline, overlaid with thousands of small colored dots marking settlements by mountainous designation'
 mapComponent: 'relief-settlements'
 layers:
   - name: 'Mountainous areas'
     src: '/data/30dmc-2025-day-05-relief-zones.geojson'
   - name: 'Settlements'
     src: '/data/30dmc-2025-day-05-settlements.geojson'
-mapCaption: 'Same colours as the printed map. Terrain zones come from the elevation and slope criteria; settlements carry their census designation. Click a settlement for its name and designation. Turning the terrain off in the legend shows the settlements on their own.'
+mapCaption: 'Same colors as the printed map. Terrain zones come from the elevation and slope criteria; settlements carry their census designation. Click a settlement for its name and designation. Turning the terrain off in the legend shows the settlements on their own.'
 thumbnail: '/images/30dmc-2025-day-05-square.webp'
-thumbnailAlt: 'Map of Greece with mountainous terrain in green and settlements as coloured dots'
+thumbnailAlt: 'Map of Greece with mountainous terrain in green and settlements as colored dots'
 downloads:
   - label: 'Full-resolution map'
     href: '/downloads/30dmc-2025-day-05-map.png'
@@ -37,7 +37,7 @@ agriculture.
 "Mountainous" has two official meanings in Greece, and this map shows both.
 
 The green is terrain, classified under **Directive 81/645/EEC** on
-less-favoured farming areas. Land at 800 m or higher qualifies outright.
+less-favored farming areas. Land at 800 m or higher qualifies outright.
 Between 600 and 800 m it also needs a slope of at least 16%, and below 600 m a
 slope of at least 20%. The classification uses only elevation and slope.
 

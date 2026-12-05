@@ -9,9 +9,9 @@ context: '#30DayMapChallenge 2026 · Day 11'
 tags: ['ArcGIS Pro', 'Python', 'Web Audio', 'Choropleth', 'Cartography']
 image: '/images/30dmc-2026-day-11-wide.webp'
 imageFull: '/images/30dmc-2026-day-11-full.webp'
-imageAlt: 'Printed A4 map of Greece with its 51 prefectures coloured by radio stations on air per 100,000 residents, palest in Attica and Thessaloniki and darkest on Samos, Chios and in Rethymno. Dark tuner dials show a tick for each station in the fullest and emptiest prefectures, from 48 in Thessaloniki to 2 in Evrytania.'
+imageAlt: 'Printed A4 map of Greece with its 51 prefectures colored by radio stations on air per 100,000 residents, palest in Attica and Thessaloniki and darkest on Samos, Chios and in Rethymno. Dark tuner dials show a tick for each station in the fullest and emptiest prefectures, from 48 in Thessaloniki to 2 in Evrytania.'
 thumbnail: '/images/30dmc-2026-day-11-square.webp'
-thumbnailAlt: 'Greece by prefecture, coloured by radio stations per resident'
+thumbnailAlt: 'Greece by prefecture, colored by radio stations per resident'
 downloads:
   - label: 'Full-resolution map'
     href: '/downloads/30dmc-2026-day-11-map.jpg'
@@ -35,7 +35,7 @@ dataSource:
     href: 'https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1'
   - label: 'Copernicus DEM GLO-90 - elevation (© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA)'
     href: 'https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM'
-  - label: 'Eurostat GISCO - NUTS, for the neighbouring countries'
+  - label: 'Eurostat GISCO - NUTS, for the neighboring countries'
     href: 'https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/territorial-units-statistics'
 draft: true
 ---

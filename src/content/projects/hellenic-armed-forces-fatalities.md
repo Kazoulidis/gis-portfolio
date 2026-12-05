@@ -51,7 +51,7 @@ accounts for **25,183** of the mapped fallen, the Somalia mission for one.
 
 Because of that range, each map has its own class breaks. A scale wide enough
 for Asia Minor would show the Korean War, with at most eleven fallen from any
-one unit, as a single colour; a scale suited to Korea would put half the
+one unit, as a single color; a scale suited to Korea would put half the
 country in the top class for Asia Minor. The interactive maps use the same
 classes as the printed ones, so the two can be compared directly.
 

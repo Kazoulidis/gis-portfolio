@@ -38,7 +38,7 @@ dataSource:
     href: 'https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM'
   - label: 'Hellenic Statistical Authority (ELSTAT) - Greek regional boundaries'
     href: 'https://www.statistics.gr/en/digital-cartographical-data'
-  - label: '© EuroGeographics, via Eurostat GISCO - NUTS boundaries of the neighbouring countries'
+  - label: '© EuroGeographics, via Eurostat GISCO - NUTS boundaries of the neighboring countries'
     href: 'https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/territorial-units-statistics'
   - label: 'Natural Earth - country boundaries of the locator map'
     href: 'https://www.naturalearthdata.com/'
@@ -74,7 +74,7 @@ positioning (PPP) in RTKLIB. PPP needs no base station: it combines one receiver
 dual-frequency measurements with precise satellite orbits and clocks, here CODE's
 multi-GNSS final products, so GPS and Galileo could both be used. The processing
 removes the ionosphere with the iono-free combination, estimates the tropospheric
-delay, and corrects for solid Earth tides and antenna phase centres.
+delay, and corrects for solid Earth tides and antenna phase centers.
 
 | Day | East (mm) | North (mm) | Up (mm) | 3D (mm) |
 | --- | ---: | ---: | ---: | ---: |
@@ -96,7 +96,7 @@ Galileo fixed it.
 </figure>
 
 <figure>
-  <img src="/images/30dmc-2026-day-01-tuc2-track.webp" alt="Scatter of TUC2's daily positions from 2004 to 2026 forming a line toward the south-east, coloured by year, with the three PPP results circled at the end" width="520" height="520" loading="lazy" />
+  <img src="/images/30dmc-2026-day-01-tuc2-track.webp" alt="Scatter of TUC2's daily positions from 2004 to 2026 forming a line toward the south-east, colored by year, with the three PPP results circled at the end" width="520" height="520" loading="lazy" />
   <figcaption>TUC2's daily positions, 2004-2026, with the three PPP results circled. This track is in the global IGS20 frame, so it runs south-east; relative to Europe, as on the map, the same station moves south-west.</figcaption>
 </figure>
 

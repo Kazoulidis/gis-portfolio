@@ -7,7 +7,7 @@ fields: ['photogrammetry']
 context: 'Coursework · Applications of Geoinformatics · Aristotle University of Thessaloniki'
 tags: ['Photogrammetry', 'Agisoft Metashape', 'Structure from motion', 'Accuracy assessment', 'Python', 'Three.js']
 thumbnail: '/images/photogrammetry-facade-square.webp'
-thumbnailAlt: 'Front view of the textured 3D model of a white two-storey house, with gray wooden shutters and doors and red roof tiles above the windows'
+thumbnailAlt: 'Front view of the textured 3D model of a white two-story house, with gray wooden shutters and doors and red roof tiles above the windows'
 dataSource:
   - label: 'The photographs, the tape measurements and the model: my own, November 2023'
 downloads:

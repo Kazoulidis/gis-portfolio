@@ -9,10 +9,10 @@ context: '#30DayMapChallenge 2025 · Day 10'
 tags: ['ArcGIS Pro', 'Leaflet', 'GDAL/OGR']
 image: '/images/30dmc-2025-day-10-wide.webp'
 imageFull: '/images/30dmc-2025-day-10-full.webp'
-imageAlt: 'Printed A4 map of Greece showing mean annual wind speed at 100 metres above ground, pale cyan over the lowlands rising through blue and yellow to red along the Aegean ridgelines and islands'
+imageAlt: 'Printed A4 map of Greece showing mean annual wind speed at 100 meters above ground, pale cyan over the lowlands rising through blue and yellow to red along the Aegean ridgelines and islands'
 map: '/data/wind/wind-meta.json'
 mapComponent: 'wind-resource'
-mapCaption: 'The full grid at all three hub heights. Switch between 80, 100 and 120 m, and click anywhere for the modelled mean speed of that 150 m cell. Zoom in to see the licensed turbines, coloured by licence stage; click one for its model, operator, power, rotor diameter, hub height and the modelled wind at its location.'
+mapCaption: 'The full grid at all three hub heights. Switch between 80, 100 and 120 m, and click anywhere for the modeled mean speed of that 150 m cell. Zoom in to see the licensed turbines, colored by license stage; click one for its model, operator, power, rotor diameter, hub height and the modeled wind at its location.'
 thumbnail: '/images/30dmc-2025-day-10-square.webp'
 thumbnailAlt: 'Map of Greece shaded by mean annual wind speed, with the strongest winds along the Aegean islands and eastern ridgelines'
 downloads:
@@ -50,7 +50,7 @@ compared directly, and switching from 100 m to 120 m makes the windiest places
 look calmer than they are. The map notes this and flags cells that sit on the
 cap.
 
-| Hub height | Modelled range | Ceiling |
+| Hub height | Modeled range | Ceiling |
 |---|---|---|
 | 80 m | 0.00 - 20.00 m/s | capped |
 | 100 m | 0.42 - 32.10 m/s | none |
@@ -58,14 +58,14 @@ cap.
 
 ## Turbines
 
-The licensed turbines appear once you zoom in, split by licence stage:
+The licensed turbines appear once you zoom in, split by license stage:
 
-- 5,599 with a production licence (permitted, not necessarily built)
+- 5,599 with a production license (permitted, not necessarily built)
 - 3,058 operating
 - 431 under installation
 
 Clicking a turbine shows its model, operator, rated and maximum power, rotor
-diameter and hub height, plus the modelled wind speed at that point for the
+diameter and hub height, plus the modeled wind speed at that point for the
 selected height.
 
 ## Data
@@ -74,6 +74,6 @@ The wind grid and the turbine register both come from the Regulatory Authority
 for Energy, Waste and Water (RAAEY). Nearly six million polygons per height is
 too much for a browser as vector data, so on the web each height is stored as a
 lossless image with the speed encoded in its red and green channels. The page
-colours a reduced copy for display and reads the exact value back on click,
-which is why the popup can show the modelled speed to two decimals. The printed
+colors a reduced copy for display and reads the exact value back on click,
+which is why the popup can show the modeled speed to two decimals. The printed
 map uses the full-resolution grid.

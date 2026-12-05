@@ -8,7 +8,7 @@ context: '#30DayMapChallenge 2026 · Day 30'
 tags: ['Hand-drawn', 'Python', 'Georeferencing', 'Leaflet', 'Public transport']
 image: '/images/30dmc-2026-day-30-wide.webp'
 imageFull: '/images/30dmc-2026-day-30-full.webp'
-imageAlt: 'Hand-drawn A4 sheet titled The Thessaloniki Metro, Drawn by hand, in pencil with coloured lines: Line 1 in red and Line 2 to Kalamaria in light blue drawn solid, the planned Line 3 in green and the extensions to Stavroupoli in orange, to the airport in purple and to Thermi in dark blue drawn dashed, with station names along them, municipal boundaries dashed and the Thermaikos Gulf to the south-west; the side column holds a legend, a panel of stations per municipality with filled squares for today and empty ones for 2040, a panel of the share of buildings within 300, 500 and 800 m of a station, a short history and the sources'
+imageAlt: 'Hand-drawn A4 sheet titled The Thessaloniki Metro, Drawn by hand, in pencil with colored lines: Line 1 in red and Line 2 to Kalamaria in light blue drawn solid, the planned Line 3 in green and the extensions to Stavroupoli in orange, to the airport in purple and to Thermi in dark blue drawn dashed, with station names along them, municipal boundaries dashed and the Thermaikos Gulf to the south-west; the side column holds a legend, a panel of stations per municipality with filled squares for today and empty ones for 2040, a panel of the share of buildings within 300, 500 and 800 m of a station, a short history and the sources'
 thumbnail: '/images/30dmc-2026-day-30-square.webp'
 thumbnailAlt: 'Hand-drawn map of the Thessaloniki metro with the open lines in red and blue and the planned lines dashed in green, orange and purple'
 dataSource:
@@ -46,7 +46,7 @@ layers:
   - name: 'To Thermi (planned)'
     src: '/data/30dmc-2026-day-30-thermi.geojson'
     color: '#2c3e9e'
-  - name: 'Stations (dark: open, grey: planned)'
+  - name: 'Stations (dark: open, gray: planned)'
     src: '/data/30dmc-2026-day-30-stations.geojson'
     color: '#2b2b2b'
 mapCaption: 'The network as traced for the drawing. Click a line or a station for its name and status; switch lines on and off in the legend. The planned stations are placed by their labels on the plan map, so they are approximate.'
@@ -66,7 +66,7 @@ Station to Nea Elvetia (Line 1, red). On 27 August 2026 Line 2 reached Kalamaria
 (light blue). The 2040 plan adds four new lines or extensions, dashed on the
 sheet, with 27 new stations:
 
-- **Line 3** (green), from Kordelio and Ano Evosmos through the city centre to
+- **Line 3** (green), from Kordelio and Ano Evosmos through the city center to
   Agia Kyriaki;
 - **Line 1 to Stavroupoli** (orange), north from the New Railway Station to the
   Papageorgiou hospital;
@@ -96,12 +96,12 @@ The digital part came first. The plan's network map on thessmetro.gr is a
 picture with no coordinates, so I georeferenced it on the 18 open stations, whose
 positions are known from OpenStreetMap and Wikipedia. An affine fit puts them within 67 m RMS
 (77 m when each station is left out in turn). I then traced every line from the
-picture's colours in Python, and placed each planned station on its line by its
+picture's colors in Python, and placed each planned station on its line by its
 label.
 
 From that I printed a light A4 template in the house layout, with the frames,
 the network and a 4 km grid to help with proportions, and drew the sheet by
-hand: lettering and boundaries in pencil, the lines in coloured pencil. The
+hand: lettering and boundaries in pencil, the lines in colored pencil. The
 image here is a phone photo of the drawing, flattened, squared to A4 and
 cleaned to read like a scan.
 

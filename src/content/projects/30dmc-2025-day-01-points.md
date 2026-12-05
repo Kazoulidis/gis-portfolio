@@ -16,7 +16,7 @@ layers:
     src: '/data/30dmc-2025-day-01-unesco-sites.geojson'
   - name: 'Site components'
     src: '/data/30dmc-2025-day-01-unesco-components.geojson'
-mapCaption: 'Same colours and symbols as the printed map. Click a site for its description and photographs. Zoom in and the sites split into their 46 components; click one to see what it is and which site it belongs to.'
+mapCaption: 'Same colors and symbols as the printed map. Click a site for its description and photographs. Zoom in and the sites split into their 46 components; click one to see what it is and which site it belongs to.'
 thumbnail: '/images/30dmc-2025-day-01-square.webp'
 thumbnailAlt: 'Map of Greece with UNESCO World Heritage sites marked by classical temple symbols'
 downloads:

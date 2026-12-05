@@ -9,9 +9,9 @@ context: '#30DayMapChallenge 2026 · Day 10'
 tags: ['ArcGIS Pro', 'Python', 'Generative', 'AI', 'Cartography']
 image: '/images/30dmc-2026-day-10-wide.webp'
 imageFull: '/images/30dmc-2026-day-10-full.webp'
-imageAlt: 'Printed A4 map of Lethousa, an invented Greek island drawn like a real chart, with hillshaded mountains, villages, roads, streams and depth soundings, and a summit labelled 5,973 m. Panels show where it would sit north of Crete, an invented ferry timetable and an invented census.'
+imageAlt: 'Printed A4 map of Lethousa, an invented Greek island drawn like a real chart, with hillshaded mountains, villages, roads, streams and depth soundings, and a summit labeled 5,973 m. Panels show where it would sit north of Crete, an invented ferry timetable and an invented census.'
 thumbnail: '/images/30dmc-2026-day-10-square.webp'
-thumbnailAlt: 'Map of an invented Greek island with green and grey mountains'
+thumbnailAlt: 'Map of an invented Greek island with green and gray mountains'
 downloads:
   - label: 'Full-resolution map'
     href: '/downloads/30dmc-2026-day-10-map.jpg'
@@ -47,7 +47,7 @@ monastery, castle and shipwreck, the census and the ferry timetable.
 **I** set the direction and made the choices: I chose this island out of four
 candidates, decided what stayed and what changed, and kept the flaws below. The
 layout, type, grid, scale bar and north arrow come from my own templates, and the
-height and depth colours, coast and hillshades use my styles from Days 4 and 5.
+height and depth colors, coast and hillshades use my styles from Days 4 and 5.
 
 ## What is wrong with it
 

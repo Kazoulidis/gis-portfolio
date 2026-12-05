@@ -1,6 +1,6 @@
 ---
 title: 'Day 9 - Urban-Rural: The Veins of Greece'
-summary: "All 13,584 settlements in Greece, each joined to a neighbour on the easiest way to Athens or Thessaloniki. A line thickens with the 2021 residents it carries, so villages become veins and cities become hearts. Click any village to light up its way to the city."
+summary: "All 13,584 settlements in Greece, each joined to a neighbor on the easiest way to Athens or Thessaloniki. A line thickens with the 2021 residents it carries, so villages become veins and cities become hearts. Click any village to light up its way to the city."
 date: 2026-11-09
 created: 2026-11-05
 category: '30-day-map-challenge'
@@ -9,9 +9,9 @@ context: '#30DayMapChallenge 2026 · Day 9'
 tags: ['ArcGIS Pro', 'Python', 'Network analysis', 'Census', 'Cartography']
 image: '/images/30dmc-2026-day-09-wide.webp'
 imageFull: '/images/30dmc-2026-day-09-full.webp'
-imageAlt: 'Printed A4 map of Greece with every settlement joined by lines that thicken towards two cities, red for Athens and blue for Thessaloniki, like two trees of veins on a faint relief. Panels show one chain of 204 links from eastern Crete to Athens, a table comparing the two trees, and bars of where residents were born by size of settlement.'
+imageAlt: 'Printed A4 map of Greece with every settlement joined by lines that thicken toward two cities, red for Athens and blue for Thessaloniki, like two trees of veins on a faint relief. Panels show one chain of 204 links from eastern Crete to Athens, a table comparing the two trees, and bars of where residents were born by size of settlement.'
 thumbnail: '/images/30dmc-2026-day-09-square.webp'
-thumbnailAlt: 'Red and blue branching lines across Greece, thickening towards Athens and Thessaloniki'
+thumbnailAlt: 'Red and blue branching lines across Greece, thickening toward Athens and Thessaloniki'
 downloads:
   - label: 'Full-resolution map'
     href: '/downloads/30dmc-2026-day-09-map.jpg'
@@ -31,28 +31,28 @@ dataSource:
     href: 'https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM'
   - label: 'EMODnet Bathymetry - digital terrain model (2024)'
     href: 'https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1'
-  - label: 'Eurostat GISCO - NUTS, for the neighbouring countries'
+  - label: 'Eurostat GISCO - NUTS, for the neighboring countries'
     href: 'https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/territorial-units-statistics'
 draft: true
 ---
 
 **Prompt:** Urban-rural.
 
-Maps of this theme usually sort places into two colours, urban or rural. This one
+Maps of this theme usually sort places into two colors, urban or rural. This one
 draws the two as a single body instead. Every settlement in Greece is joined to
-a neighbour, that neighbour to the next, and so on until the chain reaches Athens
+a neighbor, that neighbor to the next, and so on until the chain reaches Athens
 or Thessaloniki. Each line then carries everyone living upstream of it. A hamlet
 is a hair-thin line, and the lines grow as they gather villages and towns.
 
 ## How the lines are chosen
 
-The lines are not roads. They are the cheapest chains through neighbouring
-settlements, with neighbours taken from a Delaunay triangulation. The cost of a
+The lines are not roads. They are the cheapest chains through neighboring
+settlements, with neighbors taken from a Delaunay triangulation. The cost of a
 link is my own recipe:
 
 - its length, plus 8 times the height climbed or dropped along it;
 - all of that times 4 where the link crosses the sea;
-- 50 m more for each metre over another country, so that chains stay inside
+- 50 m more for each meter over another country, so that chains stay inside
   Greece.
 
 Links over 60 km are dropped, since they are side effects of the triangulation.
@@ -100,7 +100,7 @@ settlements of 10,000 or more, about half do.
 
 ## What this cannot show
 
-- **Nobody travels these lines.** Links are between neighbours, and those over the
+- **Nobody travels these lines.** Links are between neighbors, and those over the
   sea are not ferry routes. Thickness counts where people live, not trips, and
   the choice of two cities is mine.
 - **Thick lines are capped.** Everything above 1 million residents is drawn at the
@@ -120,4 +120,4 @@ settlements of 10,000 or more, about half do.
 
 The chains and figures are made in Python, with SciPy for the triangulation and
 the shortest paths. The layers and sheet are made with Python and styled in ArcGIS
-Pro, over a faint hillshade of height and depth with the colours left out.
+Pro, over a faint hillshade of height and depth with the colors left out.

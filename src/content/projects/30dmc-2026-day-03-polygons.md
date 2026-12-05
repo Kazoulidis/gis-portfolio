@@ -9,7 +9,7 @@ context: '#30DayMapChallenge 2026 · Day 3'
 tags: ['ArcGIS Pro', 'Python', 'GeoPandas', 'Leaflet', 'Shape analysis']
 image: '/images/30dmc-2026-day-03-wide.webp'
 imageFull: '/images/30dmc-2026-day-03-full.webp'
-imageAlt: 'Printed A4 sheet: a 5 by 5 grid of Greek municipality outlines, each enlarged to fill its square and coloured by score, from compact dark teal Athens suburbs at the top left to scattered orange island groups at the bottom right; the right column holds a map of Greece coloured by score, a scatter chart of score against area with islands as triangles, and a row of eight example shapes ending in a circle'
+imageAlt: 'Printed A4 sheet: a 5 by 5 grid of Greek municipality outlines, each enlarged to fill its square and colored by score, from compact dark teal Athens suburbs at the top left to scattered orange island groups at the bottom right; the right column holds a map of Greece colored by score, a scatter chart of score against area with islands as triangles, and a row of eight example shapes ending in a circle'
 thumbnail: '/images/30dmc-2026-day-03-square.webp'
 thumbnailAlt: 'Grid of 25 Greek municipality outlines, from round teal shapes to scattered orange islands'
 downloads:
@@ -25,7 +25,7 @@ mapCaption: 'Every shape on the wall is drawn at the same area, so only the shap
 dataSource:
   - label: 'Hellenic Statistical Authority (ELSTAT) - municipalities (Kleisthenis I, 2019)'
     href: 'https://www.statistics.gr/en/digital-cartographical-data'
-  - label: '© EuroGeographics, via Eurostat GISCO - NUTS boundaries of the neighbouring countries'
+  - label: '© EuroGeographics, via Eurostat GISCO - NUTS boundaries of the neighboring countries'
     href: 'https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/territorial-units-statistics'
 draft: false
 ---
@@ -80,7 +80,7 @@ municipalities, from Crete and Evia to the Cyclades.
 ## The catch
 
 As on [Day 2](/projects/30dmc-2026-day-02-lines), the perimeter depends on how
-detailed the boundary is. ELSTAT's boundaries are generalised for cartography
+detailed the boundary is. ELSTAT's boundaries are generalized for cartography
 and statistics, so a more detailed file would give longer perimeters and lower
 scores, most of all on the coast. The ranking is for this file.
 

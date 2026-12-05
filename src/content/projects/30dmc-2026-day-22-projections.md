@@ -10,7 +10,7 @@ context: '#30DayMapChallenge 2026 · Day 22'
 tags: ['ArcGIS Pro', 'Python', 'pyproj', 'Geodesy', 'Map projections']
 image: '/images/30dmc-2026-day-22-wide.webp'
 imageFull: '/images/30dmc-2026-day-22-full.webp'
-imageAlt: 'Printed A4 map of Greece colored by how much the Greek Grid stretches or shrinks distances on the ground: blue in a band along the 24° E meridian and over the mountains, orange towards the west and east edges, with dashed true-scale lines either side of the meridian and labels for Corfu, Athens, the peaks of Crete and Rhodes, and Kastellorizo in an inset; a chart in the right column draws the flat grid against the curved ground, and two small maps show GPS conversion arrows and the geoid height'
+imageAlt: 'Printed A4 map of Greece colored by how much the Greek Grid stretches or shrinks distances on the ground: blue in a band along the 24° E meridian and over the mountains, orange toward the west and east edges, with dashed true-scale lines either side of the meridian and labels for Corfu, Athens, the peaks of Crete and Rhodes, and Kastellorizo in an inset; a chart in the right column draws the flat grid against the curved ground, and two small maps show GPS conversion arrows and the geoid height'
 thumbnail: '/images/30dmc-2026-day-22-square.webp'
 thumbnailAlt: 'Map of Greece in blue and orange bands showing how the Greek Grid changes distances'
 downloads:
@@ -59,14 +59,14 @@ result. This sheet shows by how much.
 ## A. The map grid
 
 Greek maps use the Greek Grid (GGRS87, EPSG:2100), a Transverse Mercator
-projection centred on the 24° E meridian with a scale factor of 0.9996. Turning
+projection centered on the 24° E meridian with a scale factor of 0.9996. Turning
 the curved earth into a flat grid cannot keep every distance true, so this grid
 is designed to be a little too small in the middle and a little too large at
 the edges. Distances come out true along two lines about 180 km either side of
 24° E, the dashed lines on the map.
 
 The main map shows what 1 km measured on the ground becomes on the grid, in
-centimeters. On the meridian it is 40 cm short at sea level. Towards the edges
+centimeters. On the meridian it is 40 cm short at sea level. Toward the edges
 it grows: 1.1 m long at Corfu town, 1.4 m at Rhodes town, 1.5 m on the islands off
 north-west Corfu, 2.7 m on Kastellorizo, in the inset, and 2.8 m on Strongyli, the islet just east of it and the farthest east point of Greece. Height works the other way. A distance measured
 up a mountain is reduced to sea level before it is projected, about 16 cm per

@@ -33,7 +33,7 @@ dataSource:
     href: 'https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1'
   - label: 'Copernicus DEM GLO-90 - land elevation'
     href: 'https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM'
-  - label: '© EuroGeographics, via Eurostat GISCO - NUTS boundaries of the neighbouring countries'
+  - label: '© EuroGeographics, via Eurostat GISCO - NUTS boundaries of the neighboring countries'
     href: 'https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/territorial-units-statistics'
   - label: 'Natural Earth - countries for the guide map'
     href: 'https://www.naturalearthdata.com/'
@@ -79,9 +79,9 @@ island and stretch of mainland coast separately.
 | as drawn | 15,273 km |
 
 The chart plots these on log scales, and the line keeps rising with no sign of
-levelling off. The 200 m ruler lands close to the Factbook's 13,676 km, so
+leveling off. The 200 m ruler lands close to the Factbook's 13,676 km, so
 that figure is probably a measurement at about that resolution. Following
-every point of the EU-Hydro line gives 15,273 km; ELSTAT's generalised line
+every point of the EU-Hydro line gives 15,273 km; ELSTAT's generalized line
 gives 15,650 km. A more detailed map would give more still.
 
 The main map draws three of the walks: 100 km in yellow, 20 km in orange and

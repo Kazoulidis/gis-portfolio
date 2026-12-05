@@ -45,9 +45,9 @@ villages inside it. The result is an almost continuous band of 80-100% refugee
 villages across Macedonia and Thrace, with fewer and weaker clusters south of
 Thessaly.
 
-I used hexagons rather than squares because all six neighbours of a hexagon
+I used hexagons rather than squares because all six neighbors of a hexagon
 are the same distance away, so clusters look the same in every direction. A
-square grid favours its own two axes.
+square grid favors its own two axes.
 
 The printed map was made in ArcGIS Pro, aggregating the points with *Generate
 Tessellation* and *Summarize Within* onto an equal-area hexagon grid in the

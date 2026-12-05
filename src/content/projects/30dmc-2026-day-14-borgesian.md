@@ -50,6 +50,6 @@ Each bundle you open is a real piece of that stack. Land comes first, then sea, 
 
 The Earth and the Moon were rendered in ArcGIS Pro in orthographic projections, at one map scale, so their sizes are true to each other. The night shading and thin atmosphere were calculated separately and added as a raster layer. Area was measured in an equal-area projection.
 
-The limits of the EEZ come from Marine Regions. They are indicative and not a legal delimitation: only parts of them are settled by agreement with neighbours, and others are disputed. Greece's 2025 maritime spatial plan is the official map, but the government states that it does not delimit the EEZ, and I found no published data for it.
+The limits of the EEZ come from Marine Regions. They are indicative and not a legal delimitation: only parts of them are settled by agreement with neighbors, and others are disputed. Greece's 2025 maritime spatial plan is the official map, but the government states that it does not delimit the EEZ, and I found no published data for it.
 
 Weight assumes ordinary 80 g/m² paper, and sheets per resident use the 2021 census.

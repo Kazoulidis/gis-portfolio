@@ -9,7 +9,7 @@ context: '#30DayMapChallenge 2026 · Day 18'
 tags: ['ArcGIS Pro', 'Python', 'Leaflet', 'Telecommunications']
 image: '/images/30dmc-2026-day-18-wide.webp'
 imageFull: '/images/30dmc-2026-day-18-full.webp'
-imageAlt: 'Printed A4 sheet titled No Signal: a shaded relief map of Greece with fixed internet in copper tones and purple for fiber around the cities, and small black patches of no mobile data on the mountains, labelled Voras, Pindus, Giona, Evia, Taygetus and Rhodope; a legend, three small maps of each network''s gaps in red, a table of settlements by what reaches them and three figures fill the side panel'
+imageAlt: 'Printed A4 sheet titled No Signal: a shaded relief map of Greece with fixed internet in copper tones and purple for fiber around the cities, and small black patches of no mobile data on the mountains, labeled Voras, Pindus, Giona, Evia, Taygetus and Rhodope; a legend, three small maps of each network''s gaps in red, a table of settlements by what reaches them and three figures fill the side panel'
 thumbnail: '/images/30dmc-2026-day-18-square.webp'
 thumbnailAlt: 'Shaded relief map of Greece with copper and fiber internet coverage and black patches with no usable mobile data'
 dataSource:

@@ -9,7 +9,7 @@ context: '#30DayMapChallenge 2026 · Day 7'
 tags: ['ArcGIS Pro', 'Python', 'GDAL', 'Cartography']
 image: '/images/30dmc-2026-day-07-wide.webp'
 imageFull: '/images/30dmc-2026-day-07-full.webp'
-imageAlt: "Printed A4 map of Greece drawn from west to east under a countdown clock: full relief, hillshade and depths in the west, flat colours in the middle, shaky pen outlines and half-finished shapes in the east, and scribbles past 00:00, where TIME'S UP is written. The title reads GREEC and the legend runs out of its box."
+imageAlt: "Printed A4 map of Greece drawn from west to east under a countdown clock: full relief, hillshade and depths in the west, flat colors in the middle, shaky pen outlines and half-finished shapes in the east, and scribbles past 00:00, where TIME'S UP is written. The title reads GREEC and the legend runs out of its box."
 thumbnail: '/images/30dmc-2026-day-07-square.webp'
 thumbnailAlt: 'Map of Greece that starts fully finished in the west and ends in pen scribbles in the east, under a countdown clock'
 downloads:
@@ -29,7 +29,7 @@ dataSource:
     href: 'https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM'
   - label: 'Hellenic Statistical Authority (ELSTAT) - Greek coastline and regional boundaries'
     href: 'https://www.statistics.gr/en/digital-cartographical-data'
-  - label: '© EuroGeographics, via Eurostat GISCO - NUTS boundaries of the neighbouring countries'
+  - label: '© EuroGeographics, via Eurostat GISCO - NUTS boundaries of the neighboring countries'
     href: 'https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/territorial-units-statistics'
 draft: true
 ---
@@ -56,7 +56,7 @@ from 100 km to 800 km east on the Greek Grid. Each one takes something away:
 
 The rest of the sheet is in the same hurry. The title stops at GREEC, the legend's
 patches overlap and run out of their box, two of the boxes in the right-hand
-column sit a millimetre out of line, the frame is finished by hand and the text
+column sit a millimeter out of line, the frame is finished by hand and the text
 has typos. The sources are the one thing left complete.
 
 ## How the pen lines were made
@@ -81,6 +81,6 @@ a few short stretches of the Turkish coast.
 ## Reused from earlier days
 
 Most of the map was already there. The relief, depths, seafloor shading and
-neighbouring countries keep their Day 4 styles, the land hillshade comes from
+neighboring countries keep their Day 4 styles, the land hillshade comes from
 Day 5, the boxes and lettering come from Day 4's sheet and the extent from Day 2's.
 What is new is the cutting into minutes and the pen.

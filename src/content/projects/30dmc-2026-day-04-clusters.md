@@ -9,7 +9,7 @@ context: '#30DayMapChallenge 2026 · Day 4'
 tags: ['ArcGIS Pro', 'Python', 'scikit-learn', 'ST-DBSCAN', 'Leaflet']
 image: '/images/30dmc-2026-day-04-wide.webp'
 imageFull: '/images/30dmc-2026-day-04-full.webp'
-imageAlt: 'Printed A4 map of Greece with 61,449 earthquakes as dots: faint grey background quakes, dark red mainshock-aftershock clusters such as Zakynthos 2018 and Kefalonia 2014, and yellow swarms such as Santorini-Amorgos 2025; the right column holds close-ups of Santorini-Amorgos and Thessaly coloured by days since the first event, and two charts of magnitude against the order of events'
+imageAlt: 'Printed A4 map of Greece with 61,449 earthquakes as dots: faint gray background quakes, dark red mainshock-aftershock clusters such as Zakynthos 2018 and Kefalonia 2014, and yellow swarms such as Santorini-Amorgos 2025; the right column holds close-ups of Santorini-Amorgos and Thessaly colored by days since the first event, and two charts of magnitude against the order of events'
 thumbnail: '/images/30dmc-2026-day-04-square.webp'
 thumbnailAlt: 'Map of Greece with earthquake clusters in red and yellow, and two close-ups in the corner'
 downloads:
@@ -23,7 +23,7 @@ map: '/data/30dmc-2026-day-04-earthquakes.json'
 mapComponent: 'quake-timeline'
 mapCaption: 'Opens on the whole record. Press play to run it day by day: each quake flashes on its day and fades over the next month. Switch to By month or By year for separate frames, use the arrows next to the timeline to jump to the next day a cluster began, or pick a sequence to zoom to it and watch it unfold. Export video saves the run as an MP4 of the current view.'
 dataSource:
-  - label: 'National Observatory of Athens, Institute of Geodynamics (NOA-IG) - earthquake catalogue, via its FDSN event service'
+  - label: 'National Observatory of Athens, Institute of Geodynamics (NOA-IG) - earthquake catalog, via its FDSN event service'
     href: 'https://eida.gein.noa.gr/'
   - label: 'Hellenic Seismological Network (HL), NOA-IG'
     href: 'https://doi.org/10.7914/SN/HL'
@@ -33,7 +33,7 @@ dataSource:
     href: 'https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM'
   - label: 'Hellenic Statistical Authority (ELSTAT) - Greek regional boundaries'
     href: 'https://www.statistics.gr/en/digital-cartographical-data'
-  - label: '© EuroGeographics, via Eurostat GISCO - NUTS boundaries of the neighbouring countries'
+  - label: '© EuroGeographics, via Eurostat GISCO - NUTS boundaries of the neighboring countries'
     href: 'https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/territorial-units-statistics'
 draft: true
 ---
@@ -51,13 +51,13 @@ clusters.
 
 A cluster here is a group of quakes that are close in both space and time. I
 used ST-DBSCAN, a version of the DBSCAN clustering method that measures
-distance in time as well as in space. Two quakes count as neighbours if they
+distance in time as well as in space. Two quakes count as neighbors if they
 are within 10 km and 3 days of each other, and a cluster needs at least 10
-quakes. A quake that is neighbour to a neighbour joins the same cluster, so a
+quakes. A quake that is neighbor to a neighbor joins the same cluster, so a
 sequence can spread along a fault over weeks.
 
 That gives **297 clusters holding a third of all quakes** (20,332). The rest,
-41,117, are background: quakes with too few neighbours to form a group. The
+41,117, are background: quakes with too few neighbors to form a group. The
 exact numbers depend on the settings. Across 5 to 20 km, 1 to 7 days and 5 or
 10 quakes per cluster, between a fifth and a half of all quakes are clustered.
 The settings used here sit in the middle of that range.
@@ -86,7 +86,7 @@ thirds of the sequence had passed.
 ## B. Thessaly, 2021
 
 The Thessaly earthquake of 3 March 2021 is the opposite case. Its main shock,
-ML 5.9 in this catalogue, came first, followed the next day by a second shock
+ML 5.9 in this catalog, came first, followed the next day by a second shock
 of 5.9. Over 32 days the sequence grew to 583 quakes and spread north-west. Thessaly is widely reported as Mw 6.3, a different magnitude scale (see
 below).
 
@@ -98,16 +98,16 @@ two thirds of the way along, among dozens of quakes almost as large.
 
 ## About the data
 
-The catalogue is NOA-IG's, downloaded from its FDSN event service. It is
+The catalog is NOA-IG's, downloaded from its FDSN event service. It is
 built from the Hellenic Seismological Network and starts on 1 February 2011.
 Some limits:
 
-- **Magnitudes are local magnitude (ML)**, the catalogue's own scale. For the
+- **Magnitudes are local magnitude (ML)**, the catalog's own scale. For the
   largest quakes it runs below the moment magnitude (Mw) usually reported in
   the news, which is why Thessaly appears here as 5.9.
-- **The catalogue misses small quakes far from the network.** It is complete
+- **The catalog misses small quakes far from the network.** It is complete
   from about M2.3 within Greece and M2.9 farther out, so M2.5 was the cut-off.
-  Quakes offshore and in the neighbouring countries thin out on the map for
+  Quakes offshore and in the neighboring countries thin out on the map for
   that reason.
 - **Locations are approximate**, more so offshore and outside the network,
   which is one reason the clustering distance is 10 km rather than less.
@@ -117,7 +117,7 @@ Some limits:
 
 ## Building it
 
-The catalogue came down month by month over FDSN. The service returns at most
+The catalog came down month by month over FDSN. The service returns at most
 5,000 events per request, so busy months were split in half until each piece
 fitted: 135,857 events of M2 and over. Clustering and classification were done
 in Python with NumPy, SciPy and scikit-learn, on the Greek Grid. A k-d tree

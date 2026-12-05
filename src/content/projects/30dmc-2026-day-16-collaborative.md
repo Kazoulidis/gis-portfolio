@@ -9,14 +9,14 @@ context: '#30DayMapChallenge 2026 · Day 16'
 tags: ['Python', 'three.js', 'Time geography', 'GNSS']
 image: '/images/30dmc-2026-day-16-wide.webp'
 imageFull: '/images/30dmc-2026-day-16-full.webp'
-imageAlt: 'Printed A4 sheet titled Twelve Years in One Tower: a glowing vertical trunk rising from a dark relief map of Greece, with coloured branches reaching out to trips such as Ios, Fiskardo, Corfu, Patras and Xanthi, and dashed branches to England and the Netherlands; a legend of years, a small map of the trips from above, a table of the farthest trips and three figures fill the side panel'
+imageAlt: 'Printed A4 sheet titled Twelve Years in One Tower: a glowing vertical trunk rising from a dark relief map of Greece, with colored branches reaching out to trips such as Ios, Fiskardo, Corfu, Patras and Xanthi, and dashed branches to England and the Netherlands; a legend of years, a small map of the trips from above, a table of the farthest trips and three figures fill the side panel'
 thumbnail: '/images/30dmc-2026-day-16-square.webp'
 thumbnailAlt: 'A glowing tower of twelve years of location history rising over a dark relief map of Greece'
 dataSource:
   - label: 'Location history: a friend''s Google Maps Timeline and phone tracker, 2014-2026, shared with consent'
   - label: 'Copernicus DEM GLO-90 - relief of Greece'
     href: 'https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM'
-  - label: 'GEBCO 2026 - relief of the neighbouring countries'
+  - label: 'GEBCO 2026 - relief of the neighboring countries'
     href: 'https://www.gebco.net/'
   - label: 'Hellenic Statistical Authority (ELSTAT) - coast and municipalities'
     href: 'https://www.statistics.gr/en/digital-cartographical-data'
@@ -43,6 +43,6 @@ Two trips left Greece, to England in December 2021 and the Netherlands in March 
 
 Hourly positions were used, the median of each hour. Of 55,011 hours with a position, 95% were within 10 km of home. A trip here is a stretch of a day or more spent 40 km or farther from home, and there were 28 of them. Gaps in the record, such as the thin years from 2017 to 2020, are drawn faintly rather than left out.
 
-Location history is personal, so the page holds only a coarsened copy: every position is rounded to 1 km, home is shown only as the centre of its 10 km square, and the data is not offered for download.
+Location history is personal, so the page holds only a coarsened copy: every position is rounded to 1 km, home is shown only as the center of its 10 km square, and the data is not offered for download.
 
-The tower is drawn in three.js on a relief of Greece from Copernicus and of its neighbours from GEBCO. The printed sheet uses a still of the same scene.
+The tower is drawn in three.js on a relief of Greece from Copernicus and of its neighbors from GEBCO. The printed sheet uses a still of the same scene.

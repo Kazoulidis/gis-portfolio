@@ -1,6 +1,6 @@
 ---
 title: 'Day 2 - Lines: Railway Network by Gauge and Status in Greece'
-summary: 'The Greek railway network by track gauge and operating status: an electrified standard-gauge main line, and a metre-gauge network that is now mostly suspended or closed.'
+summary: 'The Greek railway network by track gauge and operating status: an electrified standard-gauge main line, and a meter-gauge network that is now mostly suspended or closed.'
 date: 2025-11-02
 created: 2026-07-19
 category: '30-day-map-challenge'
@@ -16,9 +16,9 @@ layers:
     src: '/data/30dmc-2025-day-02-railway-network.geojson'
   - name: 'Main railway stations'
     src: '/data/30dmc-2025-day-02-railway-stations.geojson'
-mapCaption: 'Lines are coloured by operating status. Click a line for its name, gauge and classification, or a station for its photograph. Use the legend to turn each status on or off.'
+mapCaption: 'Lines are colored by operating status. Click a line for its name, gauge and classification, or a station for its photograph. Use the legend to turn each status on or off.'
 thumbnail: '/images/30dmc-2025-day-02-square.webp'
-thumbnailAlt: 'Map of the Greek railway network coloured by operating status'
+thumbnailAlt: 'Map of the Greek railway network colored by operating status'
 downloads:
   - label: 'Full-resolution map'
     href: '/downloads/30dmc-2025-day-02-map.png'
@@ -42,12 +42,12 @@ dataSource:
 The Greek railway network is small, and two attributes explain most of it:
 gauge and status. The standard-gauge main line from Athens through Thessaloniki
 to the northern border carries almost all the traffic and is the only part that
-is double-track and electrified. The metre-gauge network of the Peloponnese,
+is double-track and electrified. The meter-gauge network of the Peloponnese,
 once a full loop, is now almost entirely suspended or closed. What is left of
 the narrow-gauge lines runs as tourist routes: the Diakofto-Kalavryta rack
 railway and the Volos-Milies line.
 
-Colour shows status, since that is the main contrast: blue for the active
+Color shows status, since that is the main contrast: blue for the active
 network, orange and red for lines out of use. Gauge is in the attributes, so
 the map doesn't have to show eight categories at once.
 

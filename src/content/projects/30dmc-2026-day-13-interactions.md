@@ -9,7 +9,7 @@ context: '#30DayMapChallenge 2026 · Day 13'
 tags: ['SWAN', 'Python', 'Leaflet', 'Waves', 'Bathymetry']
 image: '/images/30dmc-2026-day-13-wide.webp'
 imageFull: '/images/30dmc-2026-day-13-full.webp'
-imageAlt: 'Printed A4 map of the sea around Mykonos, Paros and Naxos in a 15 m/s north wind, coloured by sea state from calm to rough, with arrows for the wave direction and dots for the bathing waters, a small map of the same sea in a south wind and tables of the model checks, titled Where the Sea Is Calm'
+imageAlt: 'Printed A4 map of the sea around Mykonos, Paros and Naxos in a 15 m/s north wind, colored by sea state from calm to rough, with arrows for the wave direction and dots for the bathing waters, a small map of the same sea in a south wind and tables of the model checks, titled Where the Sea Is Calm'
 thumbnail: '/images/30dmc-2026-day-13-square.webp'
 thumbnailAlt: 'Waves in a strong north wind around Mykonos, Paros and Naxos: rough open sea to the north and east, and calm water in the lee of each island'
 dataSource:

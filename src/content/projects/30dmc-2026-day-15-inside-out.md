@@ -9,7 +9,7 @@ context: '#30DayMapChallenge 2026 · Day 15'
 tags: ['ArcGIS Pro', 'Python', 'Canvas', 'Relief']
 image: '/images/30dmc-2026-day-15-wide.webp'
 imageFull: '/images/30dmc-2026-day-15-full.webp'
-imageAlt: 'Printed A4 relief map of Greece in green and brown bands with shading, titled Greece, Every height correct, every place wrong: the Pindus and Olympus sit in green lowlands, labelled with heights such as Olympus 649 m, while the plain of Thessaly is brown upland; a small map of the real relief, a table of real and swapped heights and two percentages fill the side panel'
+imageAlt: 'Printed A4 relief map of Greece in green and brown bands with shading, titled Greece, Every height correct, every place wrong: the Pindus and Olympus sit in green lowlands, labeled with heights such as Olympus 649 m, while the plain of Thessaly is brown upland; a small map of the real relief, a table of real and swapped heights and two percentages fill the side panel'
 thumbnail: '/images/30dmc-2026-day-15-square.webp'
 thumbnailAlt: 'Relief map of Greece that looks normal at first, but with its mountains and plains swapped'
 dataSource:
@@ -36,7 +36,7 @@ draft: true
 
 **Prompt:** Inside out. Something on this map is not quite right.
 
-At first sight this is an ordinary relief map of Greece, in the same colours and shading as the other days. Look closer and the labels give it away. Olympus, the highest mountain in Greece, sits in a basin at 649 m. The plain of Thessaly around Larissa is an upland, and the ground under Kalambaka rises to 1,819 m. The plains and the mountains have swapped places.
+At first sight this is an ordinary relief map of Greece, in the same colors and shading as the other days. Look closer and the labels give it away. Olympus, the highest mountain in Greece, sits in a basin at 649 m. The plain of Thessaly around Larissa is an upland, and the ground under Kalambaka rises to 1,819 m. The plains and the mountains have swapped places.
 
 A plain flip, where the highest point becomes the lowest, does not work: the coast is the lowest ground in the country, so it would turn into a wall almost 3 km high. Instead, the 100 m terrain model was split by size into three parts. The regional level is the land smoothed over about 25 km. The landforms are everything from about 3 to 25 km across: whole ranges, plains and basins. The detail is everything smaller, the ridges and gullies. Only the landforms were turned upside down, so a range became a valley and a plain ringed by mountains became an upland. The regional level stayed, and so did the coast, which is held at sea level over its first 3 km.
 

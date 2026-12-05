@@ -9,9 +9,9 @@ context: '#30DayMapChallenge 2026 · Day 12'
 tags: ['ArcGIS Pro', 'Python', 'GDAL', 'Cable route', 'Bathymetry']
 image: '/images/30dmc-2026-day-12-wide.webp'
 imageFull: '/images/30dmc-2026-day-12-full.webp'
-imageAlt: 'Printed A4 map of the sea between western Crete and the south-eastern Peloponnese, with the power cable drawn in red from Chania to Vatika Bay, shaded darker where the sea is deeper, ticked every kilometre and labelled every 10 km; a dashed line beside it shows the route on the grid operator''s map; two circles mark crossings with telecom cables; a depth profile along the route sits in the legend'
+imageAlt: 'Printed A4 map of the sea between western Crete and the south-eastern Peloponnese, with the power cable drawn in red from Chania to Vatika Bay, shaded darker where the sea is deeper, ticked every kilometer and labeled every 10 km; a dashed line beside it shows the route on the grid operator''s map; two circles mark crossings with telecom cables; a depth profile along the route sits in the legend'
 thumbnail: '/images/30dmc-2026-day-12-square.webp'
-thumbnailAlt: 'Map of the Crete-Peloponnese power cable crossing the sea between Crete and Kythira, ticked every kilometre'
+thumbnailAlt: 'Map of the Crete-Peloponnese power cable crossing the sea between Crete and Kythira, ticked every kilometer'
 downloads:
   - label: 'Full-resolution map'
     href: '/downloads/30dmc-2026-day-12-map.jpg'
@@ -34,7 +34,7 @@ dataSource:
     href: 'https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM'
   - label: 'Hellenic Statistical Authority (ELSTAT) - Greek regional boundaries'
     href: 'https://www.statistics.gr/en/digital-cartographical-data'
-  - label: '© EuroGeographics, via Eurostat GISCO - NUTS boundaries of the neighbouring countries'
+  - label: '© EuroGeographics, via Eurostat GISCO - NUTS boundaries of the neighboring countries'
     href: 'https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/territorial-units-statistics'
   - label: 'Natural Earth - country boundaries of the locator map'
     href: 'https://www.naturalearthdata.com/'
@@ -46,16 +46,16 @@ draft: true
 Since 2021, Crete has drawn part of its electricity from the mainland through a
 150 kV cable to the Peloponnese. This map treats it the way a survey firm treats
 a cable route: as a line with a chainage. Distance along the route is given in
-kilometre points (KP), counted from the substation near Chania (KP 0). The route
+kilometer points (KP), counted from the substation near Chania (KP 0). The route
 crosses 33 km of Crete to Kissamos Bay, runs 132 km under the sea past
 Antikythera and Kythira, and comes ashore in Vatika Bay for the last 10 km to
 the Peloponnese grid.
 
-The colour of the line is the water depth beneath it, from the EMODnet
+The color of the line is the water depth beneath it, from the EMODnet
 Bathymetry surface, in four bands from light red (less than 250 m) to dark red
 (750-1,000 m). The deepest point is 972 m at KP 80.7, in the strait between
 Crete and Antikythera. The profile in the legend shows the same depths along
-the route, in the same colours. At a 100 m grid the steepest slopes are
+the route, in the same colors. At a 100 m grid the steepest slopes are
 smoothed, so the real seabed is rougher than the profile shows.
 
 ## Two positions for one cable

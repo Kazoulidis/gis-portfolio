@@ -9,7 +9,7 @@ context: '#30DayMapChallenge 2026 · Day 8'
 tags: ['ArcGIS Pro', 'Python', 'GDAL', 'Land cover', 'Cartography']
 image: '/images/30dmc-2026-day-08-wide.webp'
 imageFull: '/images/30dmc-2026-day-08-full.webp'
-imageAlt: "Printed A4 map of eastern Crete with a circular territory centred on Magnesia at the Lasithi Plateau, divided by twelve spokes into parts numbered I to XII and coloured as plain, hillside, rock and forest, with a fine grid of lots on the farmland. Panels show where on Crete the rules can be met, the seven rules measured at the city, and the two plots of each family."
+imageAlt: "Printed A4 map of eastern Crete with a circular territory centered on Magnesia at the Lasithi Plateau, divided by twelve spokes into parts numbered I to XII and colored as plain, hillside, rock and forest, with a fine grid of lots on the farmland. Panels show where on Crete the rules can be met, the seven rules measured at the city, and the two plots of each family."
 thumbnail: '/images/30dmc-2026-day-08-square.webp'
 thumbnailAlt: 'Circular territory on eastern Crete, cut into twelve parts around a city on the Lasithi Plateau'
 downloads:
@@ -53,17 +53,17 @@ test against the real island.
 | Rule | Laws | How it is tested | At the city |
 |---|---|---|---|
 | About 80 stadia from the sea | 704b | 13.3 to 16.3 km: Attic stadia of 185 m, give or take a tenth | 13.9 km |
-| Excellent harbours | 704b | Sheltered, deep coast inside the territory | 18.0 km, Agios Nikolaos |
+| Excellent harbors | 704b | Sheltered, deep coast inside the territory | 18.0 km, Agios Nikolaos |
 | More rock than plain | 704d | Over 15° or bare ground, against under 5° | 59% rock, 10% plain |
 | Nothing in abundance | 705b | No more of the territory farmed than Crete as a whole | 31%; Crete 44% |
 | Little timber | 705c | Under 5% forest | 4.6% |
-| The city at the centre | 745b | Farmland balances round the city | Off by 1.4 km |
+| The city at the center | 745b | Farmland balances round the city | Off by 1.4 km |
 | A fit site for a city | 745b | Gentle ground within 500 m | Mean slope about 5° |
 
-A sheltered harbour here is coast open to under a tenth of the horizon within 5
+A sheltered harbor here is coast open to under a tenth of the horizon within 5
 and 15 km, with 10 m of water within 1 km, for at least 1 km. Plato says only
-that the harbours are excellent, so this definition is mine. His eighth
-condition, that the region is deserted with no neighbours, cannot be tested on
+that the harbors are excellent, so this definition is mine. His eighth
+condition, that the region is deserted with no neighbors, cannot be tested on
 a map of today.
 
 ## The result
@@ -76,8 +76,8 @@ I placed the city on Lasithi, the smaller patch, because it is lower, at about
 The scholar G. R. Morrow placed Magnesia in the Messara, the plain of south
 central Crete. Gortyn, in the Messara, is 14 km from the sea but meets only 4 of
 the 7 rules: its land is too flat and too rich for Plato's description, and no
-sheltered harbour falls inside its territory. The test does not show that Morrow was
-wrong. It shows what the rules alone favour.
+sheltered harbor falls inside its territory. The test does not show that Morrow was
+wrong. It shows what the rules alone favor.
 
 ## The size of a lot is assumed
 
@@ -93,7 +93,7 @@ full. Published estimates for real Greek farms give a range:
 This matters because the territory is the smallest circle round a city with
 enough farmland for all 5,040 lots, and bigger lots make it reach further.
 **All seven rules can be met only from about 5.25 ha.** At 5 ha, the Lasithi
-territory stops short of a harbour. The map uses about 6 ha.
+territory stops short of a harbor. The map uses about 6 ha.
 
 ## Laying out the city
 
@@ -102,7 +102,7 @@ are twelve parts, each with the same farmland, about 26 km², so the poorer ones
 are larger: they run from 38 to 120 km². Each of the 5,040 lots has two plots,
 one near the city and one far from it. On the map, each part has 20 rings of
 farmland, ring 1 paired with ring 20, ring 2 with ring 19 and so on, and each
-ring is cut into 42 plots, which panel C shows in colour. The 1 km city wall is
+ring is cut into 42 plots, which panel C shows in color. The 1 km city wall is
 only drawn to be seen; Plato gives it no size.
 
 ## What this cannot show
@@ -113,9 +113,9 @@ only drawn to be seen; Plato gives it no size.
   dated to the 16th century, so the plain may have been far less useful earlier.
 - **Some rules do most of the work.** "More rock than plain" holds across 94%
   of Crete, while the 80 stadia leave only 9%. The result comes mainly from the
-  distance and the harbour, and the harbour passes narrowly: it is 18.0 km away
+  distance and the harbor, and the harbor passes narrowly: it is 18.0 km away
   in a territory of 18.5 km.
-- **Drawn and measured differ slightly.** The map's colours are smoothed so the
+- **Drawn and measured differ slightly.** The map's colors are smoothed so the
   100 m cells do not show: rock is drawn at 61% against the 59% measured. The
   figures come from the unsmoothed analysis.
 

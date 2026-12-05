@@ -9,7 +9,7 @@ context: '#30DayMapChallenge 2026 · Day 27'
 tags: ['ESA SNAP', 'Sentinel-2', 'Python', 'Leaflet', 'Flood', 'Remote sensing']
 image: '/images/30dmc-2026-day-27-wide.webp'
 imageFull: '/images/30dmc-2026-day-27-full.webp'
-imageAlt: 'Printed A4 sheet titled The Lake That Came Back: the plain of Thessaly in pale relief with the water of 2023, light blue where the flood of 10 September had drained by mid-October, mid blue by mid-November and purple where it was still water on 19 November, a long band around Lake Karla; three natural-colour satellite images of Karla on 21 August, 10 September and 19 November 2023; charts of the new water by date, the official standing water draining by area, and the land cover under the flood'
+imageAlt: 'Printed A4 sheet titled The Lake That Came Back: the plain of Thessaly in pale relief with the water of 2023, light blue where the flood of 10 September had drained by mid-October, mid blue by mid-November and purple where it was still water on 19 November, a long band around Lake Karla; three natural-color satellite images of Karla on 21 August, 10 September and 19 November 2023; charts of the new water by date, the official standing water draining by area, and the land cover under the flood'
 thumbnail: '/images/30dmc-2026-day-27-square.webp'
 thumbnailAlt: 'The flooded plain of Thessaly in blues, with a purple band where Lake Karla came back'
 dataSource:
@@ -40,7 +40,7 @@ downloads:
     note: 'JPEG · 4724 × 4724 · 2.7 MB'
 map: '/data/30dmc-2026-day-27-flood.json'
 mapComponent: 'flood-map'
-mapCaption: 'Sentinel-2 in natural colour, with the water found on each date. Pick a date, switch on what the official Copernicus EMS map of 10 September adds in red, or compare any date with 21 August by dragging the line. Click anywhere for the water there on each date.'
+mapCaption: 'Sentinel-2 in natural color, with the water found on each date. Pick a date, switch on what the official Copernicus EMS map of 10 September adds in red, or compare any date with 21 August by dragging the line. Click anywhere for the water there on each date.'
 draft: true
 featured: true
 ---

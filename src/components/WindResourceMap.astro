@@ -327,7 +327,7 @@ const { src, caption } = Astro.props;
                     ? ''
                     : `<tr><th>${k}</th><td>${escapeHtml(v)}${unit}</td></tr>`;
                 let html = `<div class="wind-popup">`;
-                html += `<p class="wind-popup__label"><span class="wind__dot" style="background:${lic.colour}"></span>${lic.label} licence</p>`;
+                html += `<p class="wind-popup__label"><span class="wind__dot" style="background:${lic.colour}"></span>${lic.label} license</p>`;
                 html += `<h3 class="wind-popup__name">${escapeHtml(p.wind_turbine_model || 'Wind turbine')}</h3>`;
                 html += `<table class="wind-popup__table"><tbody>`;
                 html += row('Operator', p.wind_turbine_company);
@@ -341,7 +341,7 @@ const { src, caption } = Astro.props;
                 // What the ground beneath it is modelled to do.
                 const v = valueAt((ev as L.LeafletMouseEvent).latlng);
                 if (v !== null) {
-                  html += `<p class="wind-popup__meta">Modelled wind at ${height} m here: <strong>${num(v, 2)} m/s</strong></p>`;
+                  html += `<p class="wind-popup__meta">Modeled wind at ${height} m here: <strong>${num(v, 2)} m/s</strong></p>`;
                 }
                 html += `</div>`;
                 popup.setLatLng((ev as L.LeafletMouseEvent).latlng).setContent(html).openOn(map);

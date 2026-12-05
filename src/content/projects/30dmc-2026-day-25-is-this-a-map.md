@@ -9,7 +9,7 @@ context: '#30DayMapChallenge 2026 · Day 25'
 tags: ['ArcGIS Pro', 'Python', 'Signal processing', 'Audio', 'Copernicus', 'EMODnet']
 image: '/images/30dmc-2026-day-25-wide.webp'
 imageFull: '/images/30dmc-2026-day-25-full.webp'
-imageAlt: 'Printed A4 sheet titled A Map You Can Hear: a spectrogram in purple, orange and pale yellow, in which a shaded map of Greece with its islands, its seabed and the faint coasts of its neighbors stands out among short bright dashes of flute and piano notes, with a grid in Greek Grid meters, a scale bar, and seconds and kilohertz along the edges; the side panel holds how to read it, the grey image that was hidden, the opening bars of the score and the sound wave of the whole piece'
+imageAlt: 'Printed A4 sheet titled A Map You Can Hear: a spectrogram in purple, orange and pale yellow, in which a shaded map of Greece with its islands, its seabed and the faint coasts of its neighbors stands out among short bright dashes of flute and piano notes, with a grid in Greek Grid meters, a scale bar, and seconds and kilohertz along the edges; the side panel holds how to read it, the gray image that was hidden, the opening bars of the score and the sound wave of the whole piece'
 thumbnail: '/images/30dmc-2026-day-25-square.webp'
 thumbnailAlt: 'A spectrogram in which a map of Greece glows orange among the dashes of musical notes'
 dataSource:
