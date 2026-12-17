@@ -56,6 +56,9 @@ const projects = defineCollection({
     // opens it - the page itself loads the light `image`. Without it the
     // viewer zooms into `image`.
     imageFull: z.string().optional(),
+    // The heading over `image`. Defaults to "Printed map"; set it when the
+    // image is something else, such as a screenshot of an app.
+    imageLabel: z.string().optional(),
 
     // Files a reader can take away: the full-resolution map, the source data,
     // a PDF. Rendered as buttons after the maps. Paths are under public/, so

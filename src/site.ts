@@ -131,7 +131,6 @@ export const nav = [
   // `match` rather than `href` decides whether the tab is highlighted, so
   // Projects stays lit on every /projects/* page, not just the one it links to.
   { href: projectsHref, label: 'Projects', match: '/projects' },
-  { href: 'https://gravel.kazoulidis.com', label: 'GRAVEL' },
   { href: '/experience', label: 'Experience' },
   { href: '/education', label: 'Education' },
   { href: '/contact', label: 'Contact' },

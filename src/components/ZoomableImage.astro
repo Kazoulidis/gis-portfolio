@@ -19,13 +19,15 @@ interface Props {
   src: string;
   full?: string;
   alt: string;
+  // The fold-away heading; a page whose image is not a print can name it.
+  label?: string;
 }
 
-const { src, full, alt } = Astro.props;
+const { src, full, alt, label = 'Printed map' } = Astro.props;
 ---
 
 <details class="project-image" open>
-<summary class="project-image__toggle">Printed map</summary>
+<summary class="project-image__toggle">{label}</summary>
 <figure class="project-image__figure" data-zoomable data-full={full ?? src}>
   <button type="button" class="zoomable__open" aria-label="Open the map full screen to zoom in">
     <img src={src} alt={alt} loading="eager" decoding="async" />
