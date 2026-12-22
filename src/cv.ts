@@ -10,7 +10,7 @@
 
 /** The summary paragraph at the top of the CV. */
 export const summary =
-  "Spatial Planning and Development Engineer (5-year integrated master's degree from Aristotle University of Thessaloniki, equivalent to MSc) with surveying coursework in total station, leveling and GNSS, and field data collection with a handheld GPS during the 2021 census. Processes and quality-checks geospatial data in Python, ArcGIS Pro and QGIS, including raw multibeam soundings gridded and checked against IHO S-44, GNSS positions from raw observations with RTKLIB, coordinate transformations in the Greek Grid, aerial triangulation to orthophoto in ERDAS IMAGINE, close-range photogrammetric models in Agisoft Metashape, and Sentinel-2 flood mapping in ESA SNAP. Developed a Python workflow that downscales road-transport emissions to the road network, processing UNFCCC data for 120+ countries. Native Greek speaker, fluent in English (C2) and basic knowledge of German (A2).";
+  "Spatial Planning and Development Engineer (5-year integrated master's, MSc equivalent, Aristotle University of Thessaloniki) who processes, checks and maps geospatial data in Python, QGIS and ArcGIS Pro. Projects cover satellite imagery, GNSS, multibeam bathymetry and interactive web maps, checked against independent sources where possible. Author of GRAVEL, a method that places road emissions on individual road segments, presented at a scientific conference. Experience in EU research projects and census fieldwork. EU citizen, category B driver's license. Greek (native), English (C2, ECPE), German (A2).";
 
 /** Newest first. */
 export const roles = [
@@ -54,7 +54,7 @@ export const conferences = [
     date: 'Oct 2026',
     title: 'Presenter',
     org: '2nd Scientific Conference on Spatial Planning and Development (ESXSA2026)',
-    body: 'Presented the "GRAVEL" road emissions estimation methodology. Spatial downscaling of road emissions by road segment and vehicle category, processing datasets from 120+ countries using an automated Python workflow.',
+    body: 'Presented the "GRAVEL" road emissions estimation methodology. A Python pipeline that places road emissions on every road segment, run for 39 cities on five continents and all of Greece, with traffic counts from 49 countries.',
   },
 ];
 
