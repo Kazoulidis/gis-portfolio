@@ -27,7 +27,7 @@ const {
 // second half ("A | B") the home page title keeps only the first.
 const pageTitle = title
   ? `${title} - ${site.name}`
-  : `${site.name} - ${site.role.split(' | ')[0]}`;
+  : `${site.name} - ${site.role}`;
 
 // Normalise so "/projects/foo" marks the "Projects" tab, and trailing
 // slashes or .html suffixes don't break the match. `build.format: 'file'`

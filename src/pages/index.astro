@@ -70,7 +70,7 @@ const person = {
   '@type': 'Person',
   name: site.name,
   alternateName: 'Antonis Kazoulidis',
-  jobTitle: site.role.split(' | ')[0],
+  jobTitle: site.jobTitle,
   description: summary,
   url: new URL('/', Astro.site).href,
   image: new URL('/images/portrait.webp', Astro.site).href,

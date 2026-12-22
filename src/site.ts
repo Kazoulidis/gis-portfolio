@@ -5,7 +5,9 @@
  */
 export const site = {
   name: 'Antonis Kazoulidis',
-  role: 'Spatial Planning and Development Engineer',
+  role: 'GIS | Spatial Planning and Development Engineer',
+  // The profession alone, where the line above would not read as a sentence.
+  jobTitle: 'Spatial Planning and Development Engineer',
   // One or two sentences. This is the meta description and the line under your
   // name on the About page. Recruiters read this and nothing else, sometimes.
   tagline:

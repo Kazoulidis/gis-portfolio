@@ -53,6 +53,6 @@ with a reference.]
 The work continued after the degree as **GRAVEL** (Global Road Allocation of
 Vehicle Emission to Links). I presented its road-emission estimation
 methodology at the **2nd Scientific Conference on Spatial Planning and
-Development (ESXSA2026)** in October 2026: downscaling road emissions by road
-segment and vehicle category, processing datasets from 120+ countries with an
-automated Python workflow.
+Development (ESXSA2026)** in October 2026: a Python pipeline that places road
+emissions on every road segment, run for 39 cities on five continents and all
+of Greece, with traffic counts from 49 countries.
