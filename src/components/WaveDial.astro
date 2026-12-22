@@ -113,7 +113,7 @@ const TICKS = Array.from({ length: 16 }, (_, i) => i * 22.5);
   const BASEMAP = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
   const ATTRIBUTION = 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ';
   const box = document.querySelector<HTMLElement>('[data-wave]');
-  if (box) whenNear(box, () => { void start(box); });
+  if (box) whenNear(box, () => start(box));
 
   type Meta = {
     w: number; h: number; bounds: [[number, number], [number, number]]; area: [number, number][]; merc: [number, number, number, number]; cell: number;

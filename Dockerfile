@@ -44,6 +44,8 @@ FROM nginx:1.29-alpine
 # Shown on the package page on GitHub.
 LABEL org.opencontainers.image.description="Antonis Kazoulidis's GIS portfolio (portfolio.kazoulidis.com), served by nginx."
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+# A mistake in it stops the build here, not the site on the server.
+RUN nginx -t
 # Least often changed first.
 COPY --from=build /layers/rest00/ /usr/share/nginx/html/
 COPY --from=build /layers/rest01/ /usr/share/nginx/html/

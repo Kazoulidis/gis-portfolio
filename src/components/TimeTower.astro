@@ -53,12 +53,12 @@ const { src, caption } = Astro.props;
   import { LineGeometry } from 'three/examples/jsm/lines/LineGeometry.js';
   import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
   import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js';
-  import { whenNear } from '../lazy';
+  import { drawWhileVisible, whenNear } from '../lazy';
 
   type Meta = { size_km: number; t0: number; t1: number; n: number; path: string; floor: string; heights: string; trips: number; wide?: { size_km: number; floor: string; heights: string };
     labels: { name: string; x: number; y: number; t: number; when: string; km: number; days: number; far?: boolean }[] };
   const box = document.querySelector<HTMLElement>('[data-tower]');
-  if (box) whenNear(box, () => { void start(box); });
+  if (box) whenNear(box, () => start(box));
 
   // a warm ramp up the years: deep blue, teal, gold, coral
   const RAMP = [[0.25, 0.42, 0.95], [0.18, 0.78, 0.82], [0.98, 0.82, 0.32], [0.98, 0.42, 0.33]];
@@ -74,7 +74,7 @@ const { src, caption } = Astro.props;
     const Y = (t: number) => BASE + ((t - meta.t0) / (meta.t1 - meta.t0)) * HEIGHT;
     const stage = $<HTMLElement>('stage');
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio)); renderer.setClearColor(0x0b0d12);
     stage.append(renderer.domElement);
     const labelR = new CSS2DRenderer(); labelR.domElement.style.position = 'absolute'; labelR.domElement.style.inset = '0'; labelR.domElement.style.pointerEvents = 'none';
@@ -219,13 +219,12 @@ const { src, caption } = Astro.props;
 
     function frame(now: number) {
       if (playing) {
-        const v = Math.min(1000, Number(range.value) + (now - last) / 12); last = now;   // twelve years in twelve seconds
+        const v = Math.min(1000, Number(range.value) + Math.min(100, now - last) / 12); last = now;   // twelve years in twelve seconds
         range.value = String(v); upTo(tAt(v)); if (v >= 1000) playing = false;
       }
       controls.update(); renderer.render(scene, camera); labelR.render(scene, camera);
       if (now - lastPlace > 60) { lastPlace = now; declutter(); }
-      requestAnimationFrame(frame);
     }
-    requestAnimationFrame(frame);
+    drawWhileVisible(stage, frame);
   }
 </script>

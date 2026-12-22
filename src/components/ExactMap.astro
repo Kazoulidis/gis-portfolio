@@ -438,12 +438,12 @@ const PLACES: [string, number, number, number][] = [
         res(loadedGrid);
       };
       im.src = '/data/30dmc-2026-day-14-grid.png';
-    }));
+    }).catch((err) => { gridP = undefined; throw err; }));   // a failed file is asked for again next time
     type Places = { names: string[]; lon: number[]; lat: number[] };
     let placesP: Promise<Places> | undefined, loadedPlaces: Places | undefined;
-    const loadPlaces = () => (placesP ??= fetch('/data/30dmc-2026-day-14-places.json').then((r) => r.json()).then((p: Places) => { loadedPlaces = p; dirty = true; return p; }));
+    const loadPlaces = () => (placesP ??= fetch('/data/30dmc-2026-day-14-places.json').then((r) => r.json()).then((p: Places) => { loadedPlaces = p; dirty = true; return p; }).catch((err) => { placesP = undefined; throw err; }));
     let seaP: Promise<[number, number][]> | undefined;
-    const loadSea = () => (seaP ??= fetch('/data/30dmc-2026-day-14-sea.json').then((r) => r.json()));
+    const loadSea = () => (seaP ??= fetch('/data/30dmc-2026-day-14-sea.json').then((r) => r.json()).catch((err) => { seaP = undefined; throw err; }));
     const nearest = (p: Places, lat: number, lon: number) => {
       let best = 0, bd = Infinity;
       const c_ = Math.cos((lat * Math.PI) / 180);
@@ -521,7 +521,10 @@ const PLACES: [string, number, number, number][] = [
 
     // ---- the pointer ----
     let warmed = false;
-    function warm() { if (warmed) return; warmed = true; loadGrid(); loadPlaces(); }
+    function warm() { if (warmed) return; warmed = true; Promise.all([loadGrid(), loadPlaces()]).catch(() => { warmed = false; }); }
+    const failed = (err: unknown) => { console.error(err); elStatus.textContent = 'The map’s data could not be loaded. Try again.'; };
+    /** Both files here, or false with a notice. */
+    const ready = () => Promise.all([loadGrid(), loadPlaces()]).then(() => true, (err) => { failed(err); return false; });
     function hit(e: MouseEvent): { kind: '' | 'earth' | 'moon' | 'stack'; km: number } {
       const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, G = geom();
       if (Math.hypot(x - G.ex, y - G.ey) <= Math.max(G.rE + 9, 16)) return { kind: 'earth', km: -1 };
@@ -543,7 +546,7 @@ const PLACES: [string, number, number, number][] = [
       if (h.kind === 'earth' || h.kind === 'moon') { hoverKind = hoverKind === h.kind ? '' : h.kind; return; }   // a finger has no hover
       hoverKind = '';
       if (h.kind !== 'stack') return;
-      warm(); await loadGrid();
+      if (!(await ready())) return;
       const s = sheetAt(h.km);
       pick(s.x!, s.y!, { km: h.km, from: { x: e.clientX, y: e.clientY } });
     });
@@ -692,7 +695,8 @@ const PLACES: [string, number, number, number][] = [
       Promise.all(anims.map((a) => a.finished)).then(() => deal.remove(), () => deal.remove());
       elResult.querySelector('.exact__facts')?.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 0, transform: 'translateY(8px)', offset: 0.65 }, { opacity: 1, transform: 'none' }], { duration: 820, easing: 'ease-out' });
     }
-    async function pick(x: number, y: number, opts: { level?: number; name?: string; from?: { x: number; y: number }; km?: number } = {}) {
+    const pick = (...args: Parameters<typeof openSheet>) => openSheet(...args).catch(failed);
+    async function openSheet(x: number, y: number, opts: { level?: number; name?: string; from?: { x: number; y: number }; km?: number } = {}) {
       const token = ++pickToken, level = opts.level ?? 34;
       const [grid, places] = await Promise.all([loadGrid(), loadPlaces()]);
       if (token !== pickToken) return;
@@ -775,12 +779,12 @@ const PLACES: [string, number, number, number][] = [
       showLevel(false);
     }
     $('any').addEventListener('click', async () => {
-      await loadGrid();
+      if (!(await ready())) return;
       const km = Math.random() * keep * TOP_KM, s = sheetAt(km);
       pick(s.x!, s.y!, { km });
     });
     $('greek').addEventListener('click', async () => {
-      await loadGrid();
+      if (!(await ready())) return;
       const km = Math.random() * LAND_KM, s = sheetAt(km);
       pick(s.x!, s.y!, { km });
     });
@@ -793,8 +797,8 @@ const PLACES: [string, number, number, number][] = [
       });
       let inside = false;
       const on = async () => {
-        inside = true; warm(); await loadGrid(); await loadPlaces();
-        if (!inside) return;
+        inside = true;
+        if (!(await ready()) || !inside) return;
         const km = kmAt(x, y, b.dataset.sea === undefined);
         if (km >= 0 && km <= keep * TOP_KM) { hoverPlace = { name: b.dataset.name!, x, y, side: 2 ** ((LEVELS - Number(b.dataset.level)) / 2) }; hoverKm = km; }
       };

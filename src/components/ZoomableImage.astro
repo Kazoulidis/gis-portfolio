@@ -128,7 +128,10 @@ const { src, full, alt, label = 'Printed map' } = Astro.props;
           img.src = fullSrc;
           status.textContent = '';
         };
-        hi.onerror = () => (status.textContent = '');
+        hi.onerror = () => {
+          loaded = false; // the next opening tries again
+          status.textContent = 'The full resolution could not be loaded.';
+        };
         hi.src = fullSrc;
       }
     };

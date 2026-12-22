@@ -82,7 +82,7 @@ const { src, caption } = Astro.props;
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
   const box = document.querySelector<HTMLElement>('[data-wb]');
-  if (box) whenNear(box, () => { void start(box); });
+  if (box) whenNear(box, () => start(box));
 
   async function pixels(url: string, w: number, h: number) {
     const img = new Image(); img.src = url; await img.decode();

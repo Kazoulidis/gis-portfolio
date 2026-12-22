@@ -76,7 +76,7 @@ const { src, caption } = Astro.props;
   const MOBILE_ONLY: [number, number, number] = [238, 236, 230];
 
   const box = document.querySelector<HTMLElement>('[data-sig]');
-  if (box) whenNear(box, () => { void start(box); });
+  if (box) whenNear(box, () => start(box));
 
   async function pixels(url: string, w: number, h: number) {
     const img = new Image(); img.src = url; await img.decode();

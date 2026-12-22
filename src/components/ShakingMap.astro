@@ -86,7 +86,7 @@ const { src, caption } = Astro.props;
   const css = (v: number) => `rgb(${col(v).join(',')})`;
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
   const box = document.querySelector<HTMLElement>('[data-sm]');
-  if (box) whenNear(box, () => { void start(box); });
+  if (box) whenNear(box, () => start(box));
 
   async function pixels(g: Grid) {
     const img = new Image(); img.src = g.image; await img.decode();

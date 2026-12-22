@@ -64,7 +64,7 @@ const { src, caption } = Astro.props;
   const OSM = { n: 'node', w: 'way', r: 'relation' } as Record<string, string>;
 
   const box = document.querySelector<HTMLElement>('[data-sts]');
-  if (box) whenNear(box, () => { void start(box); });
+  if (box) whenNear(box, () => start(box));
 
   async function start(root: HTMLElement) {
     const $ = <T extends Element>(n: string) => root.querySelector<T>(`[data-sts-${n}]`)!;

@@ -68,7 +68,7 @@ const { src, caption } = Astro.props;
     places: { name: string; x: number; y: number; real: number; swap: number }[];
   };
   const box = document.querySelector<HTMLElement>('[data-swap]');
-  if (box) whenNear(box, () => { void start(box); });
+  if (box) whenNear(box, () => start(box));
 
   async function grid(url: string, n: number) {
     const img = new Image(); img.src = url; await img.decode();

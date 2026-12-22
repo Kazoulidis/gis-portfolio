@@ -83,7 +83,7 @@ const { src, caption } = Astro.props;
   const ATTRIBUTION = 'Relief &copy; Esri &middot; Contains modified Copernicus Sentinel data 2023 &middot; Flood maps: Copernicus EMS (&copy; European Union), EMSR692 &middot; CORINE 2018';
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
   const box = document.querySelector<HTMLElement>('[data-fm]');
-  if (box) whenNear(box, () => { void start(box); });
+  if (box) whenNear(box, () => start(box));
 
   async function start(root: HTMLElement) {
     const $ = <T extends Element>(n: string) => root.querySelector<T>(`[data-fm-${n}]`)!;

@@ -141,7 +141,7 @@ const { src, caption } = Astro.props;
   const GREECE: LL = [38.6, 23.6];                                   // the camera centres the centre line's point nearest here
 
   const box = document.querySelector<HTMLElement>('[data-ecl]');
-  if (box) whenNear(box, () => { void start(box); });
+  if (box) whenNear(box, () => start(box));
 
   // a share of the Sun as a percentage: 100% only when it is all covered, so 99.6% just outside totality reads 99%
   const pct = (v: number) => `${v >= 1 ? 100 : Math.min(99, Math.round(v * 100))}%`;

@@ -34,7 +34,7 @@ const { src, caption } = Astro.props;
 </figure>
 
 <script>
-  import * as maplibregl from 'maplibre-gl';
+  import type * as MapLibre from 'maplibre-gl';
   import { whenNear } from '../lazy';
   import 'maplibre-gl/dist/maplibre-gl.css';
   import { cellToBoundary } from 'h3-js';
@@ -110,6 +110,8 @@ const { src, caption } = Astro.props;
       };
     }
 
+    // Fetched here, not with the page: it is over 1 MB, for a map below the fold.
+    const maplibregl = await import('maplibre-gl');
     const map = new maplibregl.Map({
       container: el,
       // A plain raster basemap, so the extrusions carry the map rather than
@@ -134,7 +136,7 @@ const { src, caption } = Astro.props;
       pitch: 55,
       bearing: 0,
       maxPitch: 85, // the default 60 is too flat to read a column against
-      antialias: true,
+      canvasContextAttributes: { antialias: true },
       attributionControl: { compact: true },
     });
 
@@ -177,9 +179,9 @@ const { src, caption } = Astro.props;
           id,
           type: 'fill-extrusion',
           source: 'hex',
-          filter: filter as maplibregl.FilterSpecification,
+          filter: filter as MapLibre.FilterSpecification,
           paint: {
-            'fill-extrusion-color': colour as maplibregl.ExpressionSpecification,
+            'fill-extrusion-color': colour as MapLibre.ExpressionSpecification,
             'fill-extrusion-height': ['*', ['get', 'p'], HEIGHT_SCALE],
             'fill-extrusion-base': 0,
             'fill-extrusion-opacity': opacity,

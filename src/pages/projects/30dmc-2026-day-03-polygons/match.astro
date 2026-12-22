@@ -99,17 +99,21 @@ const back = '/projects/30dmc-2026-day-03-polygons';
     const result = root.querySelector<HTMLElement>('.match-result')!;
     const hint = result.innerHTML;
 
+    const FAILED = '<p class="match-result__hint">The municipalities could not be loaded. Reload the page to try again.</p>';
     let shapes: Shape[] = [];
     let masks: Uint8Array[] = [];
     const ready = fetch(root.dataset.shapesSrc!)
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
+        return r.json();
+      })
       .then((s: Shape[]) => {
         shapes = s;
         masks = s.map((x) => rasterise(x.rings));
       })
       .catch((err) => {
         console.error(err);
-        result.innerHTML = '<p class="match-result__hint">The municipalities could not be loaded.</p>';
+        result.innerHTML = FAILED;
       });
 
     let pts: number[][] = [];
@@ -183,7 +187,11 @@ const back = '/projects/30dmc-2026-day-03-polygons';
       stroke.setAttribute('d', d(pts));
       stroke.classList.add('is-closed');
       await ready;
-      if (!shapes.length) return;
+      if (!shapes.length) {
+        result.innerHTML = FAILED; // starting a drawing cleared the first notice
+        return;
+      }
+      if (drawing || !pts.length) return; // cleared, or a new outline begun, while the shapes loaded
 
       // Try the drawing at every 10° turn and keep, for each municipality, the
       // turn that fits it best: a shape drawn on its side still finds its match.

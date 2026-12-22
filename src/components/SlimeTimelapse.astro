@@ -20,7 +20,7 @@ const { src, caption } = Astro.props;
     <div class="slm__stage">
       <canvas class="slm__canvas" data-slm-canvas role="img" aria-label="Animated map of mainland Greece: a slime mold model spreading between 47 cities and thinning into a network of tubes"></canvas>
       <p class="slm__step" data-slm-step aria-live="off"></p>
-      <p class="slm__loading" data-slm-loading>Loading the mold&hellip;</p>
+      <p class="slm__loading" data-slm-loading data-loading>Loading the mold&hellip;</p>
     </div>
     <div class="slm__controls">
       <button type="button" class="slm__play" data-slm-play aria-label="Play">&#9654;</button>
@@ -60,7 +60,7 @@ const { src, caption } = Astro.props;
   const DISH = '#0b0f0c', LAND = '#18201b', SHORE = '#2c362f', WEB = [176, 232, 74], CORE = [238, 255, 170], FOOD = '#ffcc48';
   const BUCKETS = 16;
   const box = document.querySelector<HTMLElement>('[data-slm]');
-  if (box) whenNear(box, () => { void start(box); });
+  if (box) whenNear(box, () => start(box));
 
   async function start(root: HTMLElement) {
     const $ = <T extends Element>(n: string) => root.querySelector<T>(`[data-slm-${n}]`)!;
@@ -69,6 +69,7 @@ const { src, caption } = Astro.props;
       fetch(src).then((r) => r.json() as Promise<Meta>),
       // the file is gzip; a server may already have unzipped it on the way (Content-Encoding), so unzip only if it still is
       fetch(src.replace(/\.json$/, '.bin')).then(async (r) => {
+        if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
         const raw = await r.arrayBuffer();
         const b = new Uint8Array(raw, 0, 2);
         if (b[0] !== 0x1f || b[1] !== 0x8b) return raw;

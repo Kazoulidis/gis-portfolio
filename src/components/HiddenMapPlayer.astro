@@ -19,7 +19,7 @@ const { src, caption } = Astro.props;
   <div class="hmp" data-hmp data-src={src}>
     <div class="hmp__stage">
       <canvas class="hmp__canvas" data-hmp-canvas role="img" aria-label="Spectrogram of the recording, drawn as it plays: a map of Greece appears in the high, inaudible pitches during the first minute"></canvas>
-      <p class="hmp__wait" data-hmp-wait>Press play: the page listens to the recording and draws what it hears.</p>
+      <p class="hmp__wait" data-hmp-wait data-loading>Press play: the page listens to the recording and draws what it hears.</p>
     </div>
     <div class="hmp__controls">
       <button type="button" class="hmp__play" data-hmp-play aria-label="Play" disabled>&#9654;</button>
@@ -66,7 +66,7 @@ const { src, caption } = Astro.props;
 
   const INK = 'rgba(236,228,214,0.92)';
   const box = document.querySelector<HTMLElement>('[data-hmp]');
-  if (box) whenNear(box, () => { void start(box); });
+  if (box) whenNear(box, () => start(box));
 
   const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
@@ -206,12 +206,15 @@ const { src, caption } = Astro.props;
       if (!on) { playing = false; window.clearInterval(timer); render(); }
     }
     play.addEventListener('click', async () => {
-      if (!ac) ac = setup();
-      if (ac.state === 'suspended') await ac.resume();
       wait.hidden = true;
       if (audio.paused) {
         play.disabled = true;
-        try { await audio.play(); } catch { wait.hidden = false; wait.textContent = 'The recording could not be played here.'; }
+        try {
+          if (!ac) ac = setup();
+          if (ac.state === 'suspended') await ac.resume();
+          await audio.play();
+        } catch (err) {
+          console.error(err); wait.hidden = false; wait.textContent = 'The recording could not be played here.'; }
         play.disabled = false;
       } else audio.pause();
     });
@@ -233,7 +236,15 @@ const { src, caption } = Astro.props;
     reveal.addEventListener('click', async () => {
       reveal.disabled = true;
       const load = (u: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
-      const [b, f] = await Promise.all([load(meta.reveal.band), load(meta.reveal.full)]);
+      let b: HTMLImageElement, f: HTMLImageElement;
+      try {
+        [b, f] = await Promise.all([load(meta.reveal.band), load(meta.reveal.full)]);
+      } catch (err) {
+        console.error(err);
+        wait.hidden = false; wait.textContent = 'The picture could not be loaded. Try again.';
+        reveal.disabled = false;
+        return;
+      }
       strips.band.g.drawImage(b, 0, 0); strips.full.g.drawImage(f, 0, 0);
       wait.hidden = true;
       if (audio.currentTime > meta.window - 4) audio.currentTime = 0;

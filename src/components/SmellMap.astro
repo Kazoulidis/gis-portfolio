@@ -79,7 +79,7 @@ const { src, caption } = Astro.props;
   const COMPASS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
 
   const box = document.querySelector<HTMLElement>('[data-sml]');
-  if (box) whenNear(box, () => { void start(box); });
+  if (box) whenNear(box, () => start(box));
 
   async function start(root: HTMLElement) {
     const $ = <T extends Element>(n: string) => root.querySelector<T>(`[data-sml-${n}]`)!;

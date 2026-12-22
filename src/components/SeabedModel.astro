@@ -68,13 +68,13 @@ const { src, caption } = Astro.props;
   import { Line2 } from 'three/examples/jsm/lines/Line2.js';
   import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
   import { LineGeometry } from 'three/examples/jsm/lines/LineGeometry.js';
-  import { whenNear } from '../lazy';
+  import { drawWhileVisible, whenNear } from '../lazy';
 
   type Mode = 'survey' | 'emodnet' | 'diff';
   type Meta = { x0: number; y1: number; cell: number; nx: number; ny: number; grid: string; drape: Record<Mode, string>; cable: [number, number, number][];
     places: { name: string; note: string; x: number; y: number; below?: boolean }[] };
   const box = document.querySelector<HTMLElement>('[data-seabed]');
-  if (box) whenNear(box, () => { void start(box); });
+  if (box) whenNear(box, () => start(box));
 
   async function start(root: HTMLElement) {
     const $ = <T extends Element>(n: string) => root.querySelector<T>(`[data-seabed-${n}]`)!;
@@ -92,7 +92,7 @@ const { src, caption } = Astro.props;
     }
 
     const stage = $<HTMLElement>('stage');
-    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio)); renderer.setClearColor(0xe9eef1);
     stage.append(renderer.domElement);
     const labelR = new CSS2DRenderer(); Object.assign(labelR.domElement.style, { position: 'absolute', inset: '0', pointerEvents: 'none', zIndex: '1' });
@@ -241,8 +241,7 @@ const { src, caption } = Astro.props;
       if (from) { const f = Math.min(1, (now - t0) / 900); lift(f * f * (3 - 2 * f)); if (f >= 1) from = null; }
       if (pin.visible) pin.scale.setScalar(camera.position.distanceTo(pin.position) * 0.006);
       controls.update(); renderer.render(scene, camera); labelR.render(scene, camera);
-      requestAnimationFrame(frame);
     }
-    requestAnimationFrame(frame);
+    drawWhileVisible(stage, frame);
   }
 </script>

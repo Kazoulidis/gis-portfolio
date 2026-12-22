@@ -118,13 +118,14 @@ const sets = [
     const SHOWN = Number(card.dataset.shown) || 10;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let timer: number | undefined;
-    let paused = false;
+    let hovered = false;
+    let focused = false;
     let active: Set;
 
     const stop = () => window.clearInterval(timer);
     const start = () => {
       stop();
-      if (active?.moves && !reduced && !paused && !document.hidden)
+      if (active?.moves && !reduced && !hovered && !focused && !document.hidden)
         timer = window.setInterval(() => active.show(active.current + 1), INTERVAL);
     };
 
@@ -204,10 +205,12 @@ const sets = [
         start();
       });
 
-    for (const [on, off] of [['mouseenter', 'mouseleave'], ['focusin', 'focusout']] as const) {
-      card.addEventListener(on, () => ((paused = true), stop()));
-      card.addEventListener(off, () => ((paused = false), start()));
-    }
+    // Kept apart, so the mouse leaving does not start it under a keyboard user.
+    // Only visible focus counts: a clicked arrow keeps focus after the mouse has gone.
+    card.addEventListener('mouseenter', () => ((hovered = true), stop()));
+    card.addEventListener('mouseleave', () => ((hovered = false), start()));
+    card.addEventListener('focusin', (e) => ((focused = (e.target as Element).matches(':focus-visible')), start()));
+    card.addEventListener('focusout', () => ((focused = false), start()));
     document.addEventListener('visibilitychange', start);
 
     card.classList.add('is-enhanced');

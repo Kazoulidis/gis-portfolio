@@ -57,12 +57,12 @@ const { src, caption } = Astro.props;
   import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
   import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
   import { CSS2DRenderer, CSS2DObject } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
-  import { whenNear } from '../lazy';
+  import { drawWhileVisible, whenNear } from '../lazy';
 
   type Bar = { label: string; tape: number; model: number; a: [number, number, number]; b: [number, number, number] };
   type Model = { id: string; label: string; src: string; mb: number; metric: boolean; note: string; bars?: Bar[] };
   const box = document.querySelector<HTMLElement>('[data-pm]');
-  if (box) whenNear(box, () => { void start(box); });
+  if (box) whenNear(box, () => start(box));
 
   async function start(root: HTMLElement) {
     const $ = <T extends Element>(n: string) => root.querySelector<T>(`[data-pm-${n}]`)!;
@@ -119,8 +119,15 @@ const { src, caption } = Astro.props;
       return g;
     }
 
-    async function load(m: Model) {
-      if (loaded.has(m.id)) return loaded.get(m.id)!;
+    // One download per model: a second click while it loads waits for the same one,
+    // or two copies would end up in the scene.
+    const loading = new Map<string, ReturnType<typeof fetchModel>>();
+    function load(m: Model) {
+      let p = loading.get(m.id);
+      if (!p) { p = fetchModel(m); loading.set(m.id, p); p.catch(() => loading.delete(m.id)); }
+      return p;
+    }
+    async function fetchModel(m: Model) {
       text([[m.label, 'b'], [`Loading ${m.mb} MB`]]);
       const gltf = await loader.loadAsync(m.src, (e) => { if (e.total && cur.id === m.id) text([[m.label, 'b'], [`Loading ${Math.round((100 * e.loaded) / e.total)} % of ${m.mb} MB`]]); });
       const meshes: THREE.Mesh[] = [];
@@ -163,7 +170,14 @@ const { src, caption } = Astro.props;
       // Hide, don't remove: CSS2DRenderer only hides the labels of objects it still
       // walks, so a group taken out of the scene would leave its labels on screen.
       for (const L of loaded.values()) { L.obj.visible = false; if (L.bars) L.bars.visible = false; }
-      const L = await load(m);
+      let L: Awaited<ReturnType<typeof load>>;
+      try {
+        L = await load(m);
+      } catch (err) {
+        console.error(err);
+        if (cur.id === m.id) text([[m.label, 'b'], [models.length > 1 ? 'This model could not be loaded. Choose it again to retry.' : 'This model could not be loaded.']]);
+        return;
+      }
       if (cur.id !== m.id) return;
       if (!L.obj.parent) { scene.add(L.obj); if (L.bars) scene.add(L.bars); }
       L.obj.visible = true; if (L.bars) L.bars.visible = barsOn.checked;
@@ -215,7 +229,7 @@ const { src, caption } = Astro.props;
       labelR.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
     }
     new ResizeObserver(resize).observe(stage); resize();
-    renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); labelR.render(scene, camera); });
+    drawWhileVisible(stage, () => { controls.update(); renderer.render(scene, camera); labelR.render(scene, camera); });
     await show(models[0]);
   }
 </script>

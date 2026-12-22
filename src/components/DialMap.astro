@@ -447,7 +447,7 @@ const GRIP = Array.from({ length: 28 }, (_, i) => (i * 360) / 28);
         head.textContent = 'The dials could not be loaded.';
       }
     };
-    whenNear(box, () => { void load(); });
+    whenNear(box, () => load());
   }
 </script>
 

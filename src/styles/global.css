@@ -653,3 +653,10 @@ hr {
   a { color: #000; text-decoration: none; }
   .entry { break-inside: avoid; }
 }
+
+/* Shown in place of a map, or below its controls, when its data does not arrive. */
+.map-error {
+  padding: 1rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}

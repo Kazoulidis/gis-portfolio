@@ -4,7 +4,7 @@
  *
  * The wind grid is 5,865,840 cells of 150 m at each of three hub heights - far
  * too many polygons to hand a browser as GeoJSON. So each height ships as a
- * lossless PNG in which the mean annual speed is encoded into the red and green
+ * lossless WebP in which the mean annual speed is encoded into the red and green
  * channels (value x 100, plus one; zero means no data). The page draws that
  * image once to an off-screen canvas, colours a scaled-down copy for display,
  * and reads a single pixel back for the exact value when a cell is clicked.
@@ -179,7 +179,7 @@ const { src, caption } = Astro.props;
     const grids = new Map<string, Grid>();
     let height = '100';
 
-    /** Decode one height's PNG: a full-size canvas for lookups, a small one to show. */
+    /** Decode one height's grid: a full-size canvas for lookups, a small one to show. */
     async function loadGrid(h: string): Promise<Grid> {
       const cached = grids.get(h);
       if (cached) return cached;
@@ -188,7 +188,7 @@ const { src, caption } = Astro.props;
         const i = new Image();
         i.onload = () => resolve(i);
         i.onerror = () => reject(new Error(`could not load the ${h} m grid`));
-        i.src = `/data/wind/wind-h${h}.png`;
+        i.src = `/data/wind/wind-h${h}.webp`;
       });
 
       // Full resolution, kept only so a click can read one pixel back. It is
@@ -243,22 +243,25 @@ const { src, caption } = Astro.props;
       return grid;
     }
 
+    let asked = '';
     const showHeight = async (h: string) => {
+      asked = h;
       say(`Loading the ${h} m grid…`);
       let grid: Grid;
       try {
         grid = await loadGrid(h);
       } catch (err) {
         console.error(err);
-        say('This map’s data could not be loaded.');
+        if (asked === h) say(`The ${h} m grid could not be loaded.`);
         return;
       }
+      if (asked !== h) return; // another height was chosen while this one loaded
       for (const [k, g] of grids) if (k !== h && map.hasLayer(g.overlay)) map.removeLayer(g.overlay);
       if (!map.hasLayer(grid.overlay)) grid.overlay.addTo(map);
       grid.overlay.bringToBack();
       // Keep the basemap beneath the grid but the turbines above it.
       height = h;
-      statusEl?.remove();
+      say('');
       root.querySelectorAll<HTMLButtonElement>('[data-height]').forEach((b) =>
         b.classList.toggle('is-on', b.dataset.height === h),
       );
@@ -301,7 +304,7 @@ const { src, caption } = Astro.props;
     const turbineLayers = new Map<string, L.LayerGroup>();
     const wanted = new Set(LICENCES.map((l) => l.key));
 
-    await Promise.all(
+    const turbinesLoaded = Promise.all(
       LICENCES.map(async (lic) => {
         const group = L.layerGroup();
         turbineLayers.set(lic.key, group);
@@ -409,6 +412,7 @@ const { src, caption } = Astro.props;
     };
 
     await showHeight('100');
+    await turbinesLoaded;
     syncTurbines();
   }
 
@@ -482,7 +486,7 @@ const { src, caption } = Astro.props;
   .wind__status {
     position: absolute;
     inset: 0;
-    z-index: 2;
+    z-index: 1000; /* above Leaflet's own panes and controls */
     display: grid;
     place-items: center;
     margin: 0;
@@ -490,6 +494,9 @@ const { src, caption } = Astro.props;
     pointer-events: none;
     font-size: 0.85rem;
     color: var(--text-muted);
+  }
+  .wind__status:not(:empty) {
+    background: rgba(255, 255, 255, 0.7);
   }
   /* The grid is a data image; smoothing it would blur class boundaries that
      are meant to be crisp. */

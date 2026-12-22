@@ -75,7 +75,7 @@ const { src, caption } = Astro.props;
   const list = (a: string[]) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
 
   const box = document.querySelector<HTMLElement>('[data-wn]');
-  if (box) whenNear(box, () => { void start(box); });
+  if (box) whenNear(box, () => start(box));
 
   // point in polygon (even-odd over every ring, so holes count), in lon/lat
   function inRings(x: number, y: number, rings: Ring[]) {

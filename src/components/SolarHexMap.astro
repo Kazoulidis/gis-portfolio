@@ -78,7 +78,7 @@ const { src, caption } = Astro.props;
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
   const box = document.querySelector<HTMLElement>('[data-sun]');
-  if (box) whenNear(box, () => { void start(box); });
+  if (box) whenNear(box, () => start(box));
 
   async function start(root: HTMLElement) {
     const $ = <T extends Element>(n: string) => root.querySelector<T>(`[data-sun-${n}]`)!;
@@ -142,7 +142,17 @@ const { src, caption } = Astro.props;
       const on = map.getZoom() >= PARK_ZOOM;
       if (on && !parks && !loading) {
         loading = true;
-        const fc = await (await fetch(src.replace('-sun.json', '-parks.json'))).json();
+        let fc: GeoJSON.FeatureCollection;
+        try {
+          const r = await fetch(src.replace('-sun.json', '-parks.json'));
+          if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
+          fc = await r.json();
+        } catch (err) {
+          console.error('Could not load the solar parks:', err);   // the hexagons stay as they are; the next zoom tries again
+          return;
+        } finally {
+          loading = false;
+        }
         parks = L.geoJSON(fc, {
           renderer,
           style: (f) => f!.properties.a ? { color: INK, weight: 1, fillColor: INK, fillOpacity: 0.55 } : { color: GONE, weight: 1, dashArray: '3 3', fillColor: GONE, fillOpacity: 0.12 },
@@ -154,7 +164,6 @@ const { src, caption } = Astro.props;
               + `</table><span class="muted">${esc(p.co)}<br>RAAEY ${esc(p.n)}</span></div>`, { maxWidth: 320 });
           },
         });
-        loading = false;
       }
       if (parks) { if (on && !map.hasLayer(parks)) parks.addTo(map); if (!on && map.hasLayer(parks)) parks.remove(); }
       // zoomed in, the parks are the subject: the hexagons' own MW symbols fade so they do not cover them
