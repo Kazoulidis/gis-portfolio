@@ -302,7 +302,7 @@ const { src, caption } = Astro.props;
 
     // --- turbines ----------------------------------------------------------
     const turbineLayers = new Map<string, L.LayerGroup>();
-    const wanted = new Set(LICENCES.map((l) => l.key));
+    const wanted = new Set<string>(LICENCES.map((l) => l.key));
 
     const turbinesLoaded = Promise.all(
       LICENCES.map(async (lic) => {

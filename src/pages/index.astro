@@ -24,7 +24,7 @@ import { isInList, isListed, untilPublic } from '../projects';
 // A thumbnail is the test for "finished". Unfilled challenge days are dated
 // later than the days already done, so without this the newest entries here
 // would all be empty placeholders - which is exactly what happened.
-const homepageCategories = projectCategories
+const homepageCategories: string[] = projectCategories
   .filter((category) => category.homepage)
   .map((category) => category.slug);
 

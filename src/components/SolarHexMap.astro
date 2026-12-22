@@ -154,7 +154,7 @@ const { src, caption } = Astro.props;
           loading = false;
         }
         parks = L.geoJSON(fc, {
-          renderer,
+          ...({ renderer } as object),   // passed on to each shape, though Leaflet's types do not list it here
           style: (f) => f!.properties.a ? { color: INK, weight: 1, fillColor: INK, fillOpacity: 0.55 } : { color: GONE, weight: 1, dashArray: '3 3', fillColor: GONE, fillOpacity: 0.12 },
           onEachFeature: (f, layer) => {
             const p = f.properties;

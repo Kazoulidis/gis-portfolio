@@ -49,7 +49,8 @@ import { cardSource } from '../../og';
 // frontmatter. Add a component here and reference its key. Both `map:` (one
 // file) and `layers:` (several) are handed to the component, which takes
 // whichever it needs - a hexbin map wants one file, a network map wants two.
-const CUSTOM_MAPS: Record<string, typeof ProjectMap> = {
+// Their props differ, so the shared type is loose.
+const CUSTOM_MAPS: Record<string, (props: any) => any> = {
   'refugee-hexbin': HexbinPointMap,
   'railway-network': RailwayMap,
   'protected-areas': ProtectedAreasMap,
