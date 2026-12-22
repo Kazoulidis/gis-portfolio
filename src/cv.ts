@@ -59,12 +59,17 @@ export const conferences = [
 ];
 
 /**
- * No dates on the CV for these; the date column is dropped when empty. Empty
- * for now - the English proficiency certificate lives under Languages, where a
- * reader looking for it will actually be. Both pages hide the heading while
- * this is empty.
+ * Newest first. The date column is dropped when a date is empty. The English
+ * proficiency certificate lives under Languages, where a reader looking for it
+ * will actually be. Both pages hide the heading while this is empty.
  */
-export const certifications: { date: string; title: string; org: string }[] = [];
+export const certifications: { date: string; title: string; org: string }[] = [
+  {
+    date: 'Dec 2026',
+    title: 'Fundamentals of Remote Sensing',
+    org: 'NASA Applied Remote Sensing Training (ARSET) Program, certificate of completion',
+  },
+];
 
 export const languages = [
   { name: 'Greek', level: 'Native speaker' },
