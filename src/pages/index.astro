@@ -149,7 +149,7 @@ const fullDate = (d: Date) =>
         ))
       }
 
-      <h2 class="section">Recent projects</h2>
+      <h2 class="section">Selected projects</h2>
       {
         recent.map((project) => (
           <article class="entry recent-entry" data-recent-entry {...untilPublic(project)}>
@@ -175,6 +175,16 @@ const fullDate = (d: Date) =>
               <h3 class="entry__title">{talk.org}</h3>
               <p class="entry__org">{talk.title}</p>
               <p>{talk.body}</p>
+              {talk.links && (
+                <p>
+                  {talk.links.map((link, i) => (
+                    <>
+                      {i > 0 && ' · '}
+                      <a href={link.href}>{link.label}</a>
+                    </>
+                  ))}
+                </p>
+              )}
             </div>
           </article>
         ))

@@ -3,6 +3,7 @@ title: 'GRAVEL: Road-Transport Emissions on Every Road Segment'
 summary: 'A global method that places the CAMS road-transport emissions on every road segment, by vehicle class and gas, with uncertainty ranges. Presented at ΕΣΧΣΑ 2026. Try the live demo: choose a region and watch a run go through the pipeline.'
 date: 2026-10-06
 created: 2026-10-06
+featured: true
 category: 'misc'
 fields: ['transport', 'energy-environment']
 context: 'Research · Sole author · Presented at the 2nd Scientific Conference on Spatial Planning and Development (ΕΣΧΣΑ 2026)'

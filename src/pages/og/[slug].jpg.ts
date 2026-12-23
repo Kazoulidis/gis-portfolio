@@ -5,11 +5,12 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { cardSource, projectCard } from '../../og';
+import { hasPage } from '../../projects';
 
-// Drafts included: a draft shared by link should still preview with its map,
+// Challenge drafts included: a draft shared by link should still preview with its map,
 // once the map is there (see cardSource).
 export async function getStaticPaths() {
-  const projects = await getCollection('projects', ({ data }) => Boolean(cardSource(data)));
+  const projects = await getCollection('projects', (project) => hasPage(project) && Boolean(cardSource(project.data)));
   return projects.map((project) => ({
     params: { slug: project.id },
     props: { source: cardSource(project.data)! },

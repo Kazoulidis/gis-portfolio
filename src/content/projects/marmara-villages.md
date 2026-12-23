@@ -2,6 +2,7 @@
 title: 'Marmara Village Explorer: 4,021 Villages, 1967 and 1973'
 summary: 'An interactive map of 4,021 villages around the Sea of Marmara, from the village surveys of 1967 and 1973: who had electricity, a school, a road or a telephone, and where the answer was never recorded.'
 date: 2026-12-22
+featured: true
 category: 'misc'
 fields: ['society', 'culture']
 context: 'Personal project'

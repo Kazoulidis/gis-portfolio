@@ -42,7 +42,7 @@ import FloodMap from '../../components/FloodMap.astro';
 import ShakingMap from '../../components/ShakingMap.astro';
 import MarmaraVillages from '../../components/MarmaraVillages.astro';
 import { projectCategories } from '../../site';
-import { isPublic } from '../../projects';
+import { hasPage, isPublic } from '../../projects';
 import { challengePrompt, plainTitle } from '../../cv';
 import { cardSource } from '../../og';
 
@@ -92,10 +92,10 @@ const CUSTOM_MAPS: Record<string, (props: any) => any> = {
   'marmara-villages': MarmaraVillages,
 };
 
-// Every project gets its page, drafts included: a draft is unlisted, reachable
-// by its link but kept off every list (see isListed in src/projects.ts).
+// Challenge drafts get their page too: unlisted, reachable by link but kept off
+// every list. Other drafts get none (see hasPage in src/projects.ts).
 export async function getStaticPaths() {
-  const projects = await getCollection('projects');
+  const projects = await getCollection('projects', hasPage);
   return projects.map((project) => ({
     params: { slug: project.id },
     props: { project },

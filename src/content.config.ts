@@ -25,11 +25,11 @@ const projects = defineCollection({
     // when the map was actually made.
     date: z.coerce.date(),
     // When the map was really produced. The challenge dates all fall in one
-    // month, so "Recent projects" on the About page would otherwise show the
+    // month, so "Selected projects" on the About page would otherwise show the
     // same label against every entry and order them by prompt number rather
     // than by what was made most recently. Falls back to `date` when absent.
     created: z.coerce.date().optional(),
-    // Pinned to the top of "Recent projects" on the About page, whatever its
+    // Pinned to the top of "Selected projects" on the About page, whatever its
     // date, so the surveying work stays in view after newer maps push it down.
     featured: z.boolean().default(false),
     // Which sub-tab this project appears under. The allowed values come from
@@ -131,9 +131,9 @@ const projects = defineCollection({
     links: z
       .array(z.object({ label: z.string(), href: z.string() }))
       .default([]),
-    // Set true to unlist a project: its page is built and reachable by link,
-    // but no list, tab or sitemap shows it (see isListed in src/projects.ts). A
-    // challenge draft becomes public by itself on its date (see publicAt there).
+    // Set true to keep a project off the live site: it gets no page and no list
+    // shows it, except on the dev server. A challenge draft does get its page,
+    // unlisted, and becomes public by itself on its date (see src/projects.ts).
     draft: z.boolean().default(false),
   })
     .refine((data) => !(data.map && data.layers), {

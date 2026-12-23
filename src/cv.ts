@@ -49,12 +49,16 @@ export const degrees = [
 ];
 
 /** Talks and presentations, newest first. Rendered on About and Experience. */
-export const conferences = [
+export const conferences: { date: string; title: string; org: string; body: string; links?: { label: string; href: string }[] }[] = [
   {
     date: 'Oct 2026',
     title: 'Presenter',
     org: '2nd Scientific Conference on Spatial Planning and Development (ESXSA2026)',
     body: 'Presented the "GRAVEL" road emissions estimation methodology. A Python pipeline that places road emissions on every road segment, run for 39 cities on five continents and all of Greece, with traffic counts from 49 countries.',
+    links: [
+      { label: 'About GRAVEL', href: '/projects/gravel-road-emissions' },
+      { label: 'Live demo', href: 'https://gravel.kazoulidis.com' },
+    ],
   },
 ];
 

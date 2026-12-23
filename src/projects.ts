@@ -41,9 +41,9 @@ export const untilPublic = (project: Publishable) => {
 };
 
 /**
- * Whether a project is listed. A project that isn't public yet is unlisted, not
- * hidden: a production build still gives it its page and link-preview image, so
- * it can be shared by link before its day, but leaves it out of the tabs, the
+ * Whether a project is listed. A challenge map that isn't public yet is unlisted,
+ * not hidden: a production build still gives it its page and link-preview image
+ * (see hasPage), so it can be shared by link before its day, but leaves it out of the tabs, the
  * category pages, the About page's recent projects and the sitemap, and marks
  * its page noindex. On the dev server (`npm run dev`) drafts are listed too, so
  * a page can be checked in place. Use this as the getCollection filter for
@@ -52,6 +52,14 @@ export const untilPublic = (project: Publishable) => {
  */
 export const isListed = (project: Publishable) =>
   import.meta.env.DEV || isPublic(project);
+
+/**
+ * Whether a project gets a page. Challenge drafts do, so they can be shared by
+ * link before their day. Any other draft (the thesis) is unfinished work, and
+ * only the dev server builds it.
+ */
+export const hasPage = (project: Publishable) =>
+  isListed(project) || project.data.category === '30-day-map-challenge';
 
 /** What a list's markup holds: the listed projects and, hidden, those to come. */
 export const isInList = (project: Publishable) =>

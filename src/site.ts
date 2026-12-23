@@ -48,7 +48,7 @@ export const site = {
  *   order     'desc' newest first - the right default for a portfolio
  *             'asc'  oldest first - right for a sequence, where Day 1 leads
  *   byYear    split the category into one sub-tab per year (a yearly challenge)
- *   homepage  whether these projects can appear in "Recent projects" on the
+ *   homepage  whether these projects can appear in "Selected projects" on the
  *             About page, which lists the newest few across every category with
  *             this flag set. Turn a category off once it has more entries than
  *             it deserves on the one page a recruiter is guaranteed to see.
