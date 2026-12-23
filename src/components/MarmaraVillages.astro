@@ -65,8 +65,8 @@ const have = (test: (r: Data['rows'][number]) => boolean) => share(data.rows.fil
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
 
-<section class="mv-guide" id="field-guide">
-  <h2>Field guide</h2>
+<details class="mv-guide" id="field-guide">
+  <summary>Field guide: what each field means</summary>
   <p>What each field means, in plain words. “Answered” is the share of the {n.toLocaleString('en-US')} villages with a value; the rest are blank in the dataset, which is not the same as “no”.</p>
   <div class="mv-guide__scroll" tabindex="0" role="region" aria-label="Field guide table">
     <table>
@@ -85,7 +85,7 @@ const have = (test: (r: Data['rows'][number]) => boolean) => share(data.rows.fil
     </table>
   </div>
   <p class="mv-guide__cite">Source: {CITE}</p>
-</section>
+</details>
 
 <style is:global>
   /* global: the card, the legend and the province rows are written by the script, which scoped styles do not reach */
@@ -149,7 +149,8 @@ const have = (test: (r: Data['rows'][number]) => boolean) => share(data.rows.fil
 </style>
 
 <style>
-  .mv-guide { margin: 2.5rem 0; }
+  .mv-guide { margin: 1.5rem 0; }
+  .mv-guide summary { cursor: pointer; font-weight: 600; width: fit-content; }
   .mv-guide__scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: var(--radius); }
   .mv-guide table { border-collapse: collapse; width: 100%; min-width: 46rem; font-size: 0.85rem; }
   .mv-guide th, .mv-guide td { text-align: left; vertical-align: top; padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--rule); }
