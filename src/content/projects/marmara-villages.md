@@ -66,9 +66,10 @@ population, from 6% of the villages under 250 people to 56% of those with 2,000 
 rises even more with the neighbors: from 2% where none of the five nearest villages had
 electricity to 87% where all five did.
 
-To check that this is not just an effect of province, size or height, I shuffled the
-answers 999 times among similar villages. The most pairs of electrified neighbors any
-shuffle gave was 1,296. The yearbooks give 1,965. This shows a pattern, not its cause.
+Could that be chance? To find out, I dealt the same answers out again at random, 999 times,
+each time only among villages of the same province and of similar size and height. The
+random maps never had more than 1,296 pairs of electrified neighbors. The real one has
+1,965. That shows a pattern, not its cause.
 
 The power lines on the sheet are background, not part of the test. I traced them from a
 World Bank map of September 1968 and fitted them to 28 towns, typically within 3 km. The
