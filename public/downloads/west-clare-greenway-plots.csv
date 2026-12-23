@@ -1,0 +1,356 @@
+﻿plot,acquisition,townland,land_in_the_order,group,signed_map,hectares_printed,measured_m2,check,latitude,longitude,note
+100a.101,permanent,Dough,Private Road,Roads,1,0.0326,327,agrees,52.676732,-9.642308,
+104a.101,permanent,Dough,Abandoned Railway,Abandoned railway,1,0.0618,628,agrees,52.676536,-9.641527,
+109a.101,permanent,Dough,Agricultural,Farmland,1,0.0034,31,agrees,52.676427,-9.640965,
+109a.102,permanent,Dough,Culvert,Other,1,0.0033,,not settled,52.67646,-9.641071,
+115a.101,permanent,Dough,Abandoned Railway,Abandoned railway,1,0.5599,5546,agrees,52.67575,-9.637885,
+115a.102,permanent,Dough,Culvert,Other,1,0.0015,,not settled,52.67638,-9.640973,
+115a.103,permanent,Dough,Culvert,Other,1,0.0011,,not settled,52.674944,-9.634263,
+122a.101,permanent,Dough,Culvert,Other,1,0.0009,,not settled,52.674929,-9.634253,
+122a.102,permanent,Dough,Agricultural,Farmland,1,0.0447,459,agrees,52.674852,-9.633872,
+122a.103,permanent,Dough,Curtilage / Residential,Other,1,0.0125,126,agrees,52.674689,-9.633065,
+122a.104,permanent,Dough,Curtilage / Residential,Other,1,0.0025,23,agrees,52.674691,-9.63295,
+128.101,permanent,Dough,Abandoned Railway,Abandoned railway,1,0.0938,953,agrees,52.673831,-9.629792,labeled 128a.101 on the map
+128b.101,permanent,Dough,Abandoned Railway,Abandoned railway,1,0.1128,1097,agrees,52.67434,-9.631896,
+128b.103,permanent,Dough,Abandoned Railway,Abandoned railway,1,0.0600,591,agrees,52.674182,-9.630945,
+131a.101,permanent,Lisdeen,Agricultural,Farmland,1,0.0659,660,agrees,52.673486,-9.629037,
+131b.101,permanent,Lisdeen,Abandoned Railway,Abandoned railway,1,0.0342,347,agrees,52.67362,-9.62894,
+134a.101,permanent,Lisdeen,Abandoned Railway,Abandoned railway,1 2,0.0020,18,agrees,52.670741,-9.614545,
+134a.102,permanent,Lisdeen,Abandoned Railway,Abandoned railway,2,0.0571,566,agrees,52.67064,-9.612953,
+134a.103,permanent,Lisdeen,Abandoned Railway,Abandoned railway,2,0.0673,,agrees,52.670603,-9.61225,measured together with 134c.101
+134a.107,permanent,Lisdeen,Abandoned Railway,Abandoned railway,2,0.5710,516,differs,52.670441,-9.609289,measured 516 ± 19 m²: printed about ten times too large
+134b.101,permanent,Lisdeen,Agricultural,Farmland,2,0.2860,296,differs,52.670626,-9.613263,measured 296 ± 23 m²: printed about ten times too large
+134b.102,permanent,Lisdeen,Agricultural,Farmland,2,0.3130,325,differs,52.670699,-9.613333,measured 325 ± 25 m²: printed about ten times too large
+134b.105,permanent,Lisdeen,Private Road,Roads,1 2,0.0007,5,agrees,52.670777,-9.614563,
+134b.106,permanent,Lisdeen,Private Road,Roads,2,0.0010,10,agrees,52.6707,-9.614522,
+134c.101,permanent,Lisdeen,Agricultural,Farmland,2,0.0840,,agrees,52.670622,-9.612011,measured together with 134a.103
+134c.102,permanent,Lisdeen,Agricultural,Farmland,2,0.0340,340,agrees,52.670554,-9.612028,
+134d.101,permanent,Lisdeen,Agricultural,Farmland,2,0.0565,576,agrees,52.670621,-9.610121,
+134d.105,permanent,Lisdeen,Agricultural,Farmland,2,0.0235,243,agrees,52.670371,-9.608908,
+134d.106,permanent,Lisdeen,Agricultural,Farmland,2,0.0090,91,agrees,52.670438,-9.608515,
+136a.101,permanent,Lisdeen,Agricultural,Farmland,1,0.0694,692,agrees,52.672568,-9.623401,
+136b.101,permanent,Lisdeen,Abandoned Railway,Abandoned railway,1,0.0831,,not settled,52.672719,-9.624888,
+136c.101,permanent,Lisdeen,Abandoned Railway,Abandoned railway,1,0.0266,994,differs,52.672821,-9.625438,measured 994 ± 26 m²: printed 3.7 times too small
+136Aa.101,permanent,Lisdeen,Curtilage / Residential,Other,1,0.0194,,not settled,52.672338,-9.622836,
+136Ab.101,permanent,Lisdeen,Abandoned Railway,Abandoned railway,1,0.0012,,not settled,52.672311,-9.622853,
+137a.101,permanent,Lisdeen,Abandoned Railway,Abandoned railway,1,0.0948,952,agrees,52.673475,-9.62833,
+137a.103,permanent,Lisdeen,Agricultural,Farmland,1,0.0059,65,agrees,52.673487,-9.628571,
+139a.101,permanent,Lisdeen,Agricultural,Farmland,1,0.0021,17,agrees,52.673145,-9.627105,
+139b.101,permanent,Lisdeen,Abandoned Railway,Abandoned railway,1 2,0.1062,264,differs,,,measured 264 ± 22 m²: printed 4.0 times too large; its dot is hidden under a label on the map
+139b.102,permanent,Lisdeen,Private Road,Roads,1 2,0.0025,,not settled,52.670737,-9.61459,
+139c.101,permanent,Lisdeen,Private Road,Roads,1 2,0.0832,798,agrees,52.670884,-9.615826,
+140a.101,permanent,Lisdeen,Agricultural,Farmland,1,0.0018,21,agrees,52.673106,-9.626942,
+144a.101,permanent,Lisdeen,Abandoned Railway,Abandoned railway,1,0.0131,,agrees,52.672262,-9.622665,measured together with 148a.101
+148a.101,permanent,Lisdeen,Abandoned Railway,Abandoned railway,1,0.1752,,agrees,52.671749,-9.620484,measured together with 144a.101
+148b.101,permanent,Lisdeen,Abandoned Railway,Abandoned railway,1,0.0224,213,agrees,52.672102,-9.622177,
+149a.101,permanent,Lisdeen,Forestry,Other,1,0.1936,1963,agrees,52.671322,-9.618407,
+151a.101,permanent,Lisdeen,Private Road,Roads,2,0.0032,,agrees,52.670292,-9.606878,measured together with 151a.102
+151a.102,permanent,Lisdeen,Agricultural,Farmland,2,0.8863,,agrees,52.670059,-9.604566,measured together with 151a.101
+151a.103,permanent,Lisdeen,Agricultural,Farmland,2,0.0015,12,agrees,52.668466,-9.598242,
+151a.105,permanent,Lisdeen,Agricultural,Farmland,2,0.0156,152,agrees,52.670184,-9.606412,
+151b.101,permanent,Lisdeen,Abandoned Railway,Abandoned railway,2,0.0067,64,agrees,52.668518,-9.598279,
+152a.101,permanent,Lisdeen,Agricultural,Farmland,2,0.0834,842,agrees,52.670412,-9.608194,
+152b.102,permanent,Lisdeen,Abandoned Railway,Abandoned railway,2,0.0069,65,agrees,52.670395,-9.608396,
+152a.103,permanent,Lisdeen,Private Road,Roads,2,0.0039,40,agrees,52.670299,-9.606933,
+153a.101,permanent,Lisdeen,Agricultural,Farmland,2,0.0266,276,agrees,52.668415,-9.597964,
+153b.102,permanent,Lisdeen,Agricultural,Farmland,2,0.2758,,agrees,52.668253,-9.589497,measured together with 153Aa.108
+153d.101,permanent,Lisdeen,Agricultural,Farmland,2,0.0761,778,agrees,52.668449,-9.597998,
+153d.102,permanent,Lisdeen,Abandoned Railway,Abandoned railway,2,0.1006,1003,agrees,52.668427,-9.597646,
+153Aa.101,permanent,Garraun,Agricultural,Farmland,2,0.0331,333,agrees,52.668217,-9.594548,
+153Aa.103,permanent,Garraun,Agricultural,Farmland,2,0.0197,176,agrees,52.668147,-9.594607,
+153Aa.104,permanent,Garraun,Abandoned Railway,Abandoned railway,2,0.1295,,agrees,52.668167,-9.59393,measured together with 154a.101
+153Aa.108,permanent,Garraun,Agricultural,Farmland,2,0.0032,,agrees,52.668155,-9.58965,measured together with 153b.102
+154a.101,permanent,Garraun,Agricultural,Farmland,2,0.0036,,agrees,52.668129,-9.592759,measured together with 153Aa.104
+202b.101,permanent,Garraun,Agricultural,Farmland,3,0.3107,3083,agrees,52.668675,-9.58708,
+203a.101,permanent,Garraun,Agricultural,Farmland,3,0.1903,1907,agrees,52.668892,-9.584182,
+203a.102,permanent,Garraun,Agricultural,Farmland,3,0.4622,,agrees,52.667938,-9.582711,measured together with 203a.104
+203a.103,permanent,Garraun,Abandoned Railway,Abandoned railway,3,0.2468,2450,agrees,52.667293,-9.581147,printed “02468”
+203a.104,permanent,Garraun,Private Road,Roads,3,0.0034,,agrees,52.667699,-9.577292,measured together with 203a.102
+208a.101,permanent,Baunmore,Agricultural,Farmland,3,0.5877,5844,agrees,52.667108,-9.574822,
+209a.101,permanent,Baunmore,Private Road,Roads,3,0.0060,58,agrees,52.66771,-9.57724,
+209a.102,permanent,Baunmore,Agricultural,Farmland,3,0.0900,898,agrees,52.667663,-9.576183,
+211a.101,permanent,Baunmore,Agricultural,Farmland,3,0.3614,3588,agrees,52.666143,-9.573888,
+211b.102,permanent,Baunmore,Abandoned Railway,Abandoned railway,3,0.0552,555,agrees,52.667116,-9.570105,
+211a.103,permanent,Baunmore,Agricultural,Farmland,3,0.0164,159,agrees,52.667149,-9.569994,
+211a.104,permanent,Baunmore,Agricultural,Farmland,3,1.0083,10087,agrees,52.666297,-9.572349,
+212a.101,permanent,Baunmore & Moyasta,Agricultural,Farmland,3,0.0881,885,agrees,52.667046,-9.567739,
+212a.102,permanent,Baunmore & Moyasta,Abandoned Railway,Abandoned railway,3,0.1773,1803,agrees,52.66699,-9.567475,
+212a.103,permanent,Baunmore & Moyasta,Abandoned Railway,Abandoned railway,3,0.0264,263,agrees,52.666829,-9.564556,printed “00264”
+212a.104,permanent,Baunmore & Moyasta,Private Road,Roads,3,0.0026,,not settled,52.666806,-9.564271,
+212a.105,permanent,Baunmore & Moyasta,Agricultural,Farmland,3,0.0244,,not settled,52.666918,-9.566765,
+212a.106,permanent,Baunmore & Moyasta,Agricultural,Farmland,4,0.0568,,agrees,52.666255,-9.557106,measured together with 212a.107
+212a.107,permanent,Baunmore & Moyasta,Abandoned Railway,Abandoned railway,4,0.0740,,agrees,52.666391,-9.55674,measured together with 212a.106
+212b.101,permanent,Moyasta,Agricultural,Farmland,4,0.0390,385,agrees,52.666083,-9.557512,
+213a.101,permanent,Baunmore,Agricultural,Farmland,3,0.0170,153,agrees,52.666826,-9.565016,
+213a.102,permanent,Baunmore,Agricultural,Farmland,3,0.0065,,not settled,52.666887,-9.56498,
+213a.103,permanent,Baunmore,Private Road,Roads,3,0.0013,9,agrees,52.666773,-9.564283,
+213a.104,permanent,Baunmore,Private Road,Roads,3,0.0005,,not settled,52.666845,-9.564252,
+214a.101,permanent,Moyasta,Private Road,Roads,3,0.0013,13,agrees,52.666832,-9.564195,
+214a.102,permanent,Moyasta,Agricultural,Farmland,3,0.0030,28,agrees,52.666821,-9.564131,
+215a.101,permanent,Moyasta,Private Road,Roads,3,0.0021,,not settled,52.666787,-9.564222,
+215a.102,permanent,Moyasta,Agricultural,Farmland,3,0.0838,837,agrees,52.666531,-9.563793,
+216a.101,permanent,Moyasta,Agricultural,Farmland,3,0.0478,480,agrees,52.666078,-9.563866,
+217a.101,permanent,Moyasta,Agricultural,Farmland,3,0.1650,4122,differs,52.665634,-9.562753,"measured 4,122 ± 93 m²: printed 2.5 times too small"
+220a.101,permanent,Moyasta,Abandoned Railway,Abandoned railway,4,0.4328,4342,agrees,52.666196,-9.553041,
+220a.102,permanent,Moyasta,Agricultural,Farmland,4,0.0142,,agrees,52.66614,-9.552848,measured together with 221a.101
+221a.101,permanent,Moyasta,Abandoned Railway,Abandoned railway,4,0.0253,,agrees,52.6662,-9.553986,measured together with 220a.102
+222a.101,permanent,Moyasta,Agricultural,Farmland,4,0.0125,,not settled,52.666118,-9.55138,
+223a.101,permanent,Moyasta,Abandoned Railway,Abandoned railway,4,0.1978,1999,agrees,52.66675,-9.548409,
+223b.107,permanent,Moyasta,Agricultural,Farmland,4,0.0943,927,agrees,52.666637,-9.548625,
+224b.102,permanent,Moyasta,Abandoned Railway,Abandoned railway,4,0.0373,378,agrees,52.666574,-9.549076,
+225a.101,permanent,Moyasta,Abandoned Railway,Abandoned railway,4,0.0149,148,agrees,52.667761,-9.546084,
+225b.101,permanent,Moyasta,Abandoned Railway,Abandoned railway,4,0.0542,,agrees,52.667819,-9.546067,measured together with 225b.102
+225b.102,permanent,Moyasta,Agricultural,Farmland,4,0.0006,,agrees,52.66775,-9.546299,measured together with 225b.101
+225c.101,permanent,Moyasta,Agricultural,Farmland,4,0.0031,,agrees,52.668498,-9.54415,measured together with 301a.102
+225/226a.101,permanent,Moyasta,Agricultural,Farmland,4,0.0028,,agrees,52.668388,-9.544188,measured together with 301a.101
+225/226a.102,permanent,Moyasta,Agricultural,Farmland,4,0.0843,145,differs,52.668365,-9.544238,measured 145 ± 10 m²: printed 5.8 times too large; same figure as 226a.101
+226a.101,permanent,Moyasta,Abandoned Railway,Abandoned railway,4,0.0843,842,agrees,52.668187,-9.545172,
+226a.102,permanent,Moyasta,Agricultural,Farmland,4,0.0458,454,agrees,52.668346,-9.544864,
+226a.103,permanent,Moyasta,Agricultural,Farmland,4,0.0350,355,agrees,52.668036,-9.545435,
+301a.101,permanent,Moyasta,Abandoned Railway,Abandoned railway,4,0.0680,,agrees,52.668508,-9.543309,measured together with 225/226a.101
+301a.102,permanent,Moyasta,Abandoned Railway,Abandoned railway,4,0.0365,,agrees,52.668561,-9.543188,measured together with 225c.101
+301a.103,permanent,Moyasta,Abandoned Railway,Abandoned railway,4,0.0123,128,agrees,52.668464,-9.543083,
+302a.101,permanent,Moyasta,Abandoned Railway,Abandoned railway,4,0.0067,68,agrees,52.668507,-9.54286,
+303a.101,permanent,Moyasta,Abandoned Railway,Abandoned railway,4,0.1435,1436,agrees,52.66837,-9.541579,
+303a.102,permanent,Moyasta,Abandoned Railway,Abandoned railway,4,0.0158,155,agrees,52.668577,-9.542596,
+303a.103,permanent,Moyasta,Abandoned Railway,Abandoned railway,4,0.0189,,not settled,52.668458,-9.542695,
+303a.104,permanent,Moyasta,Abandoned Railway,Abandoned railway,4,0.3145,3140,agrees,52.668117,-9.539691,
+303a.105,permanent,Moyasta,Abandoned Railway,Abandoned railway,4,0.0176,178,agrees,52.667935,-9.538674,
+304a.101,permanent,Moyasta,Agricultural,Farmland,4,0.0243,240,agrees,52.668125,-9.540375,
+305a.101,permanent,Moyasta,Road Verge,Roads,4,0.0910,907,agrees,52.666748,-9.5372,
+305a.102,permanent,Moyasta,Road Verge,Roads,4,0.0035,31,agrees,52.666372,-9.536692,
+305a.103,permanent,Moyasta,Road Verge,Roads,4,0.0053,,not settled,52.666274,-9.536744,
+305b.101,permanent,Moyasta,Abandoned Railway,Abandoned railway,4,0.0141,134,agrees,52.666424,-9.536778,
+305b.102,permanent,Moyasta,Abandoned Railway,Abandoned railway,4 5,0.2571,,agrees,52.665423,-9.536985,measured together with 311a.101
+306a.101,permanent,Moyasta,Commercial,Other,4,0.0130,138,agrees,52.667349,-9.537969,
+306a.102,permanent,Moyasta,Road Verge,Roads,4,0.0087,,not settled,52.66761,-9.538109,
+308a.101,permanent,Moyasta & Carrowncalla North,Agricultural,Farmland,4,0.5515,5529,agrees,52.667805,-9.536769,
+308a.102,permanent,Moyasta & Carrowncalla North,Road Verge,Roads,4,0.0270,273,agrees,52.667715,-9.538197,
+308a.103,permanent,Moyasta & Carrowncalla North,Road Verge,Roads,4,0.0015,15,agrees,52.667391,-9.537665,
+308a.104,permanent,Moyasta & Carrowncalla North,Agricultural,Farmland,5,0.0417,409,agrees,52.662918,-9.53702,
+310a.101,permanent,Moyasta,Agricultural,Farmland,4,0.0137,138,agrees,52.667846,-9.537904,
+311a.101,permanent,Carrowncalla North,Abandoned Railway,Abandoned railway,5,0.0962,,agrees,52.663375,-9.536971,measured together with 305b.102
+314a.101,permanent,Carrowncalla North,Abandoned Railway,Abandoned railway,5,0.0107,106,agrees,52.662678,-9.537103,
+314Aa.101,permanent,Carrowncalla North,Abandoned Railway,Abandoned railway,5,0.0264,265,agrees,52.662533,-9.537247,
+315a.101,permanent,Carrowncalla North,Abandoned Railway,Abandoned railway,5,0.0676,674,agrees,52.661957,-9.537703,
+315b.101,permanent,Carrowncalla North,Agricultural,Farmland,5,0.0314,311,agrees,52.661867,-9.537682,
+316a.101,permanent,Carrowncalla North,Agricultural,Farmland,5,0.0650,630,agrees,52.660984,-9.538322,
+316Aa.101,permanent,Carrowncalla North,Agricultural / Canal,Farmland,5,0.1928,1892,agrees,52.661245,-9.538197,
+316Aa.102,permanent,Carrowncalla North,Agricultural,Farmland,5,0.0114,1135,differs,52.659143,-9.540184,"measured 1,135 ± 42 m²: printed about ten times too small"
+317a.101,permanent,Carrowncalla North & South,Agricultural,Farmland,5,0.8159,8165,agrees,52.657535,-9.541562,
+317a.102,permanent,Carrowncalla North & South,Agricultural,Farmland,6,0.4217,4290,agrees,52.653079,-9.541653,
+317b.101,permanent,Carrowncalla North & South,Agricultural,Farmland,5,,,not settled,52.657782,-9.541266,no area printed
+317b.102,permanent,Carrowncalla North & South,Abandoned Railway,Abandoned railway,6,0.1362,1378,agrees,52.653712,-9.542072,
+317b.103,permanent,Carrowncalla North & South,Abandoned Railway,Abandoned railway,6,0.0982,984,agrees,52.650974,-9.540942,
+317c.101,permanent,Carrowncalla North & South,Bridge,Other,5 6,0.0045,41,agrees,52.655188,-9.54342,
+322a.101,permanent,Carrowncalla North & South,Abandoned Railway,Abandoned railway,6,0.0052,56,agrees,52.649645,-9.540302,
+322b.101,permanent,Carrowncalla South,Agricultural,Farmland,6,0.0036,32,agrees,52.649702,-9.54023,
+322c.101,permanent,Carrowncalla South,Agricultural,Farmland,6,0.9730,9772,agrees,52.648184,-9.54068,
+322c.102,permanent,Carrowncalla South,Private Road,Roads,6,0.0046,46,agrees,52.647381,-9.539645,
+322c.103,permanent,Carrowncalla South,Agricultural,Farmland,6 7,0.5252,,agrees,52.646933,-9.539838,measured together with 322c.106 and 322d.101
+322c.105,permanent,Carrowncalla South,Agricultural,Farmland,6 7,0.0974,990,agrees,52.645891,-9.540636,
+322c.106,permanent,Carrowncalla South,Public Road,Roads,7,0.1166,,agrees,52.644125,-9.542939,measured together with 322c.103 and 322d.101
+322d.101,permanent,Carrowncalla South,Public Road,Roads,7,0.5346,,agrees,52.642631,-9.538543,measured together with 322c.103 and 322c.106
+322d.102,permanent,Carrowncalla South,Agricultural,Farmland,7,0.0056,57,agrees,52.642432,-9.53595,
+322d.103,permanent,Carrowncalla South,Private Road,Roads,7,0.0476,480,agrees,52.64239,-9.535512,
+322d.104,permanent,Carrowncalla South,Public Road,Roads,7,0.0689,695,agrees,52.642913,-9.541376,
+323a.101,permanent,Carrowncalla South,Abandoned Railway,Abandoned railway,7,0.5611,5652,agrees,52.640912,-9.533726,
+402a.101,permanent,Carrowncalla South,Abandoned Railway,Abandoned railway,7,0.2725,2752,agrees,52.638843,-9.530235,
+402a.102,permanent,Carrowncalla South,Abandoned Railway,Abandoned railway,7 8,0.1652,438,differs,52.637433,-9.527473,measured 438 ± 12 m²: printed 3.8 times too large
+402b.101,permanent,Carrowncalla South,Agricultural,Farmland,7 8,0.0019,,not settled,52.637983,-9.528496,
+402b.102,permanent,Carrowncalla South,Agricultural,Farmland,8,0.0484,520,agrees,52.636478,-9.526369,
+402b.108,permanent,Carrowncalla South,Agricultural,Farmland,8,0.0041,36,agrees,52.635983,-9.525867,
+403a.101,permanent,Carrowncalla South,Abandoned Railway,Abandoned railway,7 8,0.0510,,not settled,52.637853,-9.528153,
+403b.101,permanent,Carrowncalla South,Agricultural,Farmland,7 8,0.0419,93,differs,52.637785,-9.528109,measured 93 ± 13 m²: printed 4.5 times too large
+404a.101,permanent,Carrowncalla South,Hut,Other,7 8,0.0021,21,agrees,52.63709,-9.527004,
+404a.102,permanent,Carrowncalla South,Abandoned Railway,Abandoned railway,7 8,0.1218,1246,agrees,52.636821,-9.526676,
+408a.101,permanent,Carrowncalla South,Agricultural,Farmland,8,0.0440,442,agrees,52.63521,-9.524995,
+410a.101,permanent,Carrowncalla South & Leadmore West,Agricultural,Farmland,8,0.0715,711,agrees,52.635219,-9.524704,
+410b.102,permanent,Carrowncalla South & Leadmore West,Abandoned Railway,Abandoned railway,8,0.1216,1235,agrees,52.634828,-9.523542,
+411a.101,permanent,Carrowncalla South & Leadmore West,Abandoned Railway,Abandoned railway,8,0.2968,,agrees,52.63411,-9.521037,measured together with 411b.105
+411a.102,permanent,Carrowncalla South & Leadmore West,Private Road,Roads,8,0.0047,46,agrees,52.63372,-9.518716,
+411a.103,permanent,Carrowncalla South & Leadmore West,Abandoned Railway,Abandoned railway,8,0.1482,1501,agrees,52.633536,-9.517473,
+411b.105,permanent,Carrowncalla South & Leadmore West,Agricultural,Farmland,8,0.0078,,agrees,52.63409,-9.520656,measured together with 411a.101
+413a.101,permanent,Leadmore West,Abandoned Railway,Abandoned railway,8,0.2710,2771,agrees,52.63329,-9.515855,
+413a.102,permanent,Leadmore West,Agricultural,Farmland,8,0.0939,936,agrees,52.633087,-9.512804,
+416a.101,permanent,Leadmore West,Private Road,Roads,9,0.4137,4154,agrees,52.632633,-9.509429,
+416a.103,permanent,Leadmore West,Agricultural,Farmland,8 9,0.1458,1471,agrees,52.632627,-9.510787,
+418a.101,permanent,Leadmore West,Agricultural,Farmland,8 9,0.0566,558,agrees,52.632928,-9.512047,
+419a.101,permanent,Leadmore West,Private Road,Roads,9,0.0675,680,agrees,52.633145,-9.506793,
+419b.101,permanent,Leadmore West,Abandoned Railway,Abandoned railway,9,0.1841,1863,agrees,52.634219,-9.502624,
+420a.101,permanent,Leadmore West,Abandoned Railway,Abandoned railway,9,0.1156,1170,agrees,52.633907,-9.503907,
+420a.102,permanent,Leadmore West,Private Road,Roads,9,0.0130,132,agrees,52.633661,-9.504856,
+421a.101,permanent,Leadmore West,Agricultural,Farmland,9,0.0677,688,agrees,52.634737,-9.499906,
+422a.101,permanent,Leadmore West,Agricultural,Farmland,9,0.0696,719,agrees,52.634943,-9.499159,
+423a.101,permanent,Leadmore West,Abandoned Railway,Abandoned railway,9,0.0743,762,agrees,52.635127,-9.498483,
+424a.101,permanent,Leadmore West,Agricultural,Farmland,9,0.0249,249,agrees,52.634686,-9.500521,
+428a.101,permanent,Leadmore West,Abandoned Railway,Abandoned railway,9,0.1643,1649,agrees,52.635767,-9.496439,
+428a.102,permanent,Leadmore West,Agricultural,Farmland,9,0.0103,102,agrees,52.635987,-9.495267,
+500a.101,permanent,Leadmore West,Roadbed,Roads,8,0.1250,1254,agrees,52.635804,-9.525823,
+500b.101,permanent,Leadmore West,Agricultural,Farmland,9,0.7103,,agrees,52.636019,-9.492553,measured together with 500f.101
+500c.101,permanent,Leadmore West,Agricultural,Farmland,9,0.0038,39,agrees,52.636099,-9.494561,
+500d.101,permanent,Leadmore West,Agricultural,Farmland,9,0.7559,7553,agrees,52.636708,-9.492606,
+500e.101,permanent,Leadmore West,Agricultural,Farmland,9,0.1324,1329,agrees,52.636124,-9.491775,
+500f.101,permanent,Leadmore West,Agricultural,Farmland,9,0.0009,,agrees,52.636127,-9.494638,measured together with 500b.101
+113a.101,temporary,Dough,Agricultural,Farmland,1,0.0013,15,agrees,52.675473,-9.636461,
+122a.105,temporary,Dough,Agricultural,Farmland,1,0.0214,,not settled,52.674858,-9.634036,
+122a.106,temporary,Dough,Curtilage / Residential,Other,1,0.0128,122,agrees,52.674653,-9.633133,
+128a.102,temporary,Dough,Abandoned Railway,Abandoned railway,1,0.1107,1080,agrees,52.673984,-9.630102,
+128a.103,temporary,Dough,Agricultural,Farmland,1,0.0490,478,agrees,52.673981,-9.630689,
+128b.102,temporary,Dough,Abandoned Railway,Abandoned railway,1,0.0501,510,agrees,52.674396,-9.632365,
+131b.102,temporary,Lisdeen,Agricultural,Farmland,1,0.0470,462,agrees,52.673746,-9.629049,
+134a.104,temporary,Lisdeen,Abandoned Railway,Abandoned railway,2,0.0208,,agrees,52.670515,-9.610685,measured together with 134c.104 and 134c.107
+134a.105,temporary,Lisdeen,Stream,Other,2,0.0110,104,agrees,52.670499,-9.610287,
+134a.106,temporary,Lisdeen,Abandoned Railway,Abandoned railway,2,0.0216,,agrees,52.670489,-9.610162,measured together with 134d.103
+134a.109,temporary,Lisdeen,Abandoned Railway,Abandoned railway,2,0.0037,36,agrees,52.670363,-9.608519,
+134b.103,temporary,Lisdeen,Agricultural,Farmland,2,0.0237,225,agrees,52.67071,-9.612956,
+134b.104,temporary,Lisdeen,Agricultural,Farmland,2,0.1014,977,agrees,52.67061,-9.613563,
+134c.103,temporary,Lisdeen,Agricultural,Farmland,2,0.1010,983,agrees,52.670696,-9.612719,printed “0.101.”
+134c.104,temporary,Lisdeen,Agricultural,Farmland,2,0.1231,,agrees,52.670537,-9.612525,measured together with 134a.104 and 134c.107
+134c.107,temporary,Lisdeen,Agricultural,Farmland,2,0.0257,,agrees,52.670562,-9.610403,measured together with 134a.104 and 134c.104
+134d.102,temporary,Lisdeen,Agricultural,Farmland,2,0.0758,,agrees,52.670626,-9.609567,measured together with 152a.107
+134d.103,temporary,Lisdeen,Agricultural,Farmland,2,0.0154,,agrees,52.670549,-9.610068,measured together with 134a.106
+134d.104,temporary,Lisdeen,Agricultural,Farmland,2,0.0992,,not settled,52.670442,-9.609999,
+136a.102,temporary,Lisdeen,Agricultural,Farmland,1,0.0252,245,agrees,52.672711,-9.623994,
+136a.103,temporary,Lisdeen,Agricultural,Farmland,1,0.0123,119,agrees,52.672417,-9.622718,
+136b.102,temporary,Lisdeen,Agricultural,Farmland,1,0.0815,797,agrees,52.672821,-9.624982,
+136b.103,temporary,Lisdeen,Abandoned Railway,Abandoned railway,1,0.0531,521,agrees,52.672523,-9.624111,
+136c.102,temporary,Lisdeen,Abandoned Railway,Abandoned railway,1,0.0459,1137,differs,52.672931,-9.625545,"measured 1,137 ± 25 m²: printed 2.5 times too small"
+136c.103,temporary,Lisdeen,Abandoned Railway,Abandoned railway,1,0.0030,25,agrees,52.672778,-9.625442,
+137a.102,temporary,Lisdeen,Agricultural,Farmland,1,0.1565,1535,agrees,52.67342,-9.627701,
+137a.104,temporary,Lisdeen,Agricultural,Farmland,1,0.0010,,not settled,52.672956,-9.626285,
+139a.102,temporary,Lisdeen,Agricultural,Farmland,1,0.0071,67,agrees,52.673219,-9.627446,
+139b.103,temporary,Lisdeen,Agricultural,Farmland,1 2,0.0068,73,agrees,52.670848,-9.616049,
+139b.104,temporary,Lisdeen,Agricultural,Farmland,1 2,0.0036,42,agrees,52.670708,-9.614905,
+140a.102,temporary,Lisdeen,Agricultural,Farmland,1,0.0030,,not settled,52.673065,-9.626791,
+141a.101,temporary,Lisdeen,Agricultural,Farmland,1,0.0059,,not settled,52.673001,-9.626493,
+144a.103,temporary,Lisdeen,Abandoned Railway,Abandoned railway,1,0.0315,,agrees,52.672222,-9.622215,measured together with 148a.102
+148a.102,temporary,Lisdeen,Agricultural,Farmland,1,0.1399,,agrees,52.671911,-9.62081,measured together with 144a.103
+148a.103,temporary,Lisdeen,Agricultural,Farmland,1,0.0498,476,agrees,52.671576,-9.619991,
+149a.102,temporary,Lisdeen,Forestry,Other,1,0.0147,140,agrees,52.671518,-9.619181,
+149a.103,temporary,Lisdeen,Forestry,Other,1,0.1076,1045,agrees,52.671296,-9.618645,
+149a.104,temporary,Lisdeen,Forestry,Other,1,0.0036,36,agrees,52.671353,-9.618266,
+149a.105,temporary,Lisdeen,Forestry,Other,1,0.0019,23,agrees,52.671206,-9.617705,
+151a.104,temporary,Lisdeen,Private Road,Roads,2,0.0028,26,agrees,52.670363,-9.606888,
+151a.106,temporary,Lisdeen,Agricultural,Farmland,2,0.0209,198,agrees,52.6702,-9.605899,
+151a.107,temporary,Lisdeen,Agricultural,Farmland,2,0.0033,31,agrees,52.670001,-9.602131,
+151a.108,temporary,Lisdeen,Agricultural,Farmland,2,0.0035,33,agrees,52.669866,-9.60213,
+151a.109,temporary,Lisdeen,Agricultural,Farmland,2,0.0163,,agrees,52.668389,-9.598301,measured together with 151b.10
+151b.10,temporary,Lisdeen,Abandoned Railway,Abandoned railway,2,0.0015,,agrees,52.668508,-9.598346,measured together with 151a.109; labeled 151b.102 on the map
+152a.104,temporary,Lisdeen,Agricultural,Farmland,2,0.0129,122,agrees,52.670322,-9.608295,
+152b.105,temporary,Lisdeen,Abandoned Railway,Abandoned railway,2,0.0415,407,agrees,52.670356,-9.608206,
+152a.106,temporary,Lisdeen,Private Road,Roads,2,0.0021,21,agrees,52.670363,-9.606941,
+152a.107,temporary,Lisdeen,Agricultural,Farmland,2,0.0004,,agrees,52.670468,-9.608395,measured together with 134d.102
+153a.102,temporary,Lisdeen,Agricultural,Farmland,2,0.0856,827,agrees,52.668342,-9.597829,
+153b.104,temporary,Garraun,Agricultural,Farmland,2,0.0323,30,differs,52.668313,-9.59172,measured 30 ± 2 m²: printed about ten times too large
+153b.105,temporary,Garraun,Agricultural,Farmland,2,0.0032,30,agrees,52.668311,-9.590692,
+153d.103,temporary,Lisdeen,Abandoned Railway,Abandoned railway,2,0.0113,108,agrees,52.668267,-9.595128,
+153d.104,temporary,Lisdeen,Abandoned Railway,Abandoned railway,2,0.0323,317,agrees,52.668148,-9.595272,
+153Aa.102,temporary,Garraun,Agricultural,Farmland,2,0.0253,245,agrees,52.668132,-9.594837,
+153Aa.105,temporary,Garraun,Agricultural,Farmland,2,0.0179,,not settled,52.668224,-9.593441,
+153Aa.106,temporary,Garraun,Abandoned Railway,Abandoned railway,2,0.0018,21,agrees,52.668187,-9.592046,
+153Aa.107,temporary,Garraun,Abandoned Railway,Abandoned railway,2,0.0538,536,agrees,52.668192,-9.590889,
+154a.102,temporary,Garraun,Agricultural,Farmland,2 3,0.0021,,agrees,52.667773,-9.588863,measured together with 157a.101
+157a.101,temporary,Garraun,Curtilage / Residential,Other,2 3,0.0048,,agrees,52.667941,-9.588812,measured together with 154a.102
+157a.102,temporary,Garraun,Curtilage / Residential,Other,2 3,0.0040,44,agrees,52.66774,-9.588747,
+203a.106,temporary,Garraun,Agricultural,Farmland,3,0.0022,21,agrees,52.669038,-9.584011,
+203a.107,temporary,Garraun,Road Verge,Roads,3,0.0021,22,agrees,52.668938,-9.583886,
+203a.108,temporary,Garraun,Agricultural,Farmland,3,0.0230,224,agrees,52.669308,-9.583427,
+203a.109,temporary,Garraun,Agricultural,Farmland,3,0.0114,109,agrees,52.669254,-9.583155,
+203a.110,temporary,Garraun,Agricultural,Farmland,3,0.0026,23,agrees,52.668904,-9.582989,
+203a.111,temporary,Garraun,Agricultural,Farmland,3,0.0428,,not settled,52.667354,-9.581354,
+203a.112,temporary,Garraun,Agricultural,Farmland,3,0.0172,,not settled,52.667695,-9.577936,
+208a.104,temporary,Baunmore,Agricultural,Farmland,3,0.0402,392,agrees,52.666293,-9.575771,
+209a.103,temporary,Baunmore,Agricultural,Farmland,3,0.0503,490,agrees,52.667751,-9.575964,
+211a.105,temporary,Baunmore,Agricultural,Farmland,3,0.0018,15,agrees,52.667156,-9.569496,
+212a.108,temporary,Baunmore & Moyasta,Abandoned Railway,Abandoned railway,3,0.0061,65,agrees,52.667041,-9.569289,
+212a.109,temporary,Baunmore & Moyasta,Agricultural,Farmland,3,0.0062,56,agrees,52.666919,-9.56508,
+212a.110,temporary,Baunmore & Moyasta,Agricultural,Farmland,4,0.0771,775,agrees,52.666499,-9.556667,
+212a.111,temporary,Baunmore & Moyasta,Agricultural,Farmland,4,0.0023,18,agrees,52.666312,-9.556405,
+213a.105,temporary,Baunmore,Private Road,Roads,3,0.0266,262,agrees,52.666797,-9.565086,
+213a.106,temporary,Baunmore,Agricultural,Farmland,3,0.0196,193,agrees,52.666896,-9.564702,
+213a.107,temporary,Baunmore,Private Road,Roads,3,0.0015,,not settled,52.666867,-9.564244,
+214a.103,temporary,Moyasta,Private Road,Roads,3,0.0011,12,agrees,52.66686,-9.564187,
+215a.103,temporary,Moyasta,Private Road,Roads,3,0.0014,,not settled,52.666734,-9.564249,
+215a.104,temporary,Moyasta,Agricultural,Farmland,3,0.0043,,not settled,52.666724,-9.564174,
+217a.102,temporary,Moyasta,Agricultural,Farmland,3,0.0907,882,agrees,52.665724,-9.563123,
+217a.103,temporary,Moyasta,Agricultural,Farmland,3 4,0.0536,518,agrees,52.666079,-9.561779,
+217a.104,temporary,Moyasta,Agricultural,Farmland,3 4,0.0043,41,agrees,52.666117,-9.560008,
+217a.105,temporary,Moyasta,Agricultural,Farmland,3 4,0.0023,23,agrees,52.666245,-9.55999,
+220a.103,temporary,Moyasta,Agricultural,Farmland,4,0.0521,,agrees,52.666322,-9.554473,measured together with 222a.102
+220a.104,temporary,Moyasta,Agricultural,Farmland,4,0.0160,149,agrees,52.666232,-9.55165,
+221a.102,temporary,Moyasta,Agricultural,Farmland,4,0.0033,30,agrees,52.666212,-9.554708,
+222a.102,temporary,Moyasta,Agricultural,Farmland,4,0.0044,,agrees,52.666297,-9.553426,measured together with 220a.103
+223b.102,temporary,Moyasta,Agricultural,Farmland,4,0.0598,,agrees,52.666227,-9.549362,measured together with 223b.105
+223b.103,temporary,Moyasta,Agricultural,Farmland,4,0.0343,,agrees,52.666373,-9.550033,measured together with 223b.104 and 224a.101 and 224b.101
+223b.104,temporary,Moyasta,Agricultural,Farmland,4,0.0380,,agrees,52.667224,-9.547516,measured together with 223b.103 and 224a.101 and 224b.101
+223b.105,temporary,Moyasta,Field Drain,Other,4,0.0008,,agrees,52.665851,-9.548425,measured together with 223b.102
+223b.106,temporary,Moyasta,Agricultural,Farmland,4,0.0236,233,agrees,52.666312,-9.550788,
+224a.101,temporary,Moyasta,Agricultural,Farmland,4,0.0041,,agrees,52.666548,-9.549402,measured together with 223b.103 and 223b.104 and 224b.101
+224b.101,temporary,Moyasta,Abandoned Railway,Abandoned railway,4,0.0294,,agrees,52.666545,-9.549281,measured together with 223b.103 and 223b.104 and 224a.101
+225a.102,temporary,Moyasta,Field Drain,Other,4,0.0086,81,agrees,52.667525,-9.546584,
+225a.103,temporary,Moyasta,Agricultural,Farmland,4,0.0024,21,agrees,52.667675,-9.5462,
+225b.103,temporary,Moyasta,Agricultural,Farmland,4,0.0132,132,agrees,52.66789,-9.546055,
+225b.104,temporary,Moyasta,Agricultural,Farmland,4,0.0137,130,agrees,52.667626,-9.546637,
+225b.105,temporary,Moyasta,Private Road,Roads,4,0.0012,10,agrees,52.66777,-9.546335,
+304a.102,temporary,Moyasta,Agricultural,Farmland,4,0.0201,,not settled,52.668058,-9.540403,
+305b.104,temporary,Moyasta,Abandoned Railway,Abandoned railway,4,0.0426,407,agrees,52.666377,-9.536874,
+305a.105,temporary,Moyasta,Agricultural,Farmland,4 5,0.0168,147,agrees,52.664851,-9.536883,
+305a.106,temporary,Moyasta,Agricultural,Farmland,4,0.0291,,not settled,52.668217,-9.541116,
+305a.107,temporary,Moyasta,Private Road,Roads,4,0.0052,,not settled,52.667242,-9.537878,
+317a.103,temporary,Carrowncalla North & South,Agricultural,Farmland,6,0.0035,32,agrees,52.654531,-9.542244,
+317a.104,temporary,Carrowncalla North & South,Agricultural,Farmland,6,0.0157,157,agrees,52.651545,-9.541301,
+317a.105,temporary,Carrowncalla North & South,Agricultural,Farmland,6,0.1311,1293,agrees,52.650726,-9.540644,
+317b.104,temporary,Carrowncalla North & South,Structure,Other,5 6,0.0167,165,agrees,52.655144,-9.54329,
+322a.102,temporary,Carrowncalla South,Abandoned Railway,Abandoned railway,6,0.0010,,not settled,52.649606,-9.540244,
+322b.102,temporary,Carrowncalla South,Agricultural,Farmland,6,0.0134,129,agrees,52.649675,-9.540133,
+322c.104,temporary,Carrowncalla South,Private Road,Roads,6 7,0.0584,562,agrees,52.647008,-9.539903,
+322c.107,temporary,Carrowncalla South,Agricultural,Farmland,6,0.1372,1325,agrees,52.648888,-9.540311,
+322c.108,temporary,Carrowncalla South,Agricultural,Farmland,7,0.2802,2809,agrees,52.643762,-9.542776,
+322c.109,temporary,Carrowncalla South,Public Road,Roads,7,0.0081,,not settled,52.643019,-9.542124,
+322c.110,temporary,Carrowncalla South,Agricultural,Farmland,7,0.1395,,not settled,52.643007,-9.540974,
+322d.105,temporary,Carrowncalla South,Public Road,Roads,7,0.0071,,not settled,52.642994,-9.542047,
+322d.106,temporary,Carrowncalla South,Agricultural,Farmland,7,0.2103,,not settled,52.642576,-9.538861,
+322d.107,temporary,Carrowncalla South,Private Road,Roads,7,0.0240,21,differs,52.642362,-9.535947,measured 21 ± 2 m²: printed about ten times too large
+322d.108,temporary,Carrowncalla South,Public Road,Roads,7,0.0282,270,agrees,52.642307,-9.535304,
+322d.109,temporary,Carrowncalla South,Roadbed,Roads,7,0.0354,347,agrees,52.642908,-9.540798,
+402a.103,temporary,Carrowncalla South,Abandoned Railway,Abandoned railway,7,0.0435,,not settled,52.638403,-9.529152,
+402a.104,temporary,Carrowncalla South,Abandoned Railway,Abandoned railway,7 8,0.0755,729,agrees,52.638415,-9.529521,
+402a.106,temporary,Carrowncalla South,Abandoned Railway,Abandoned railway,7 8,0.1683,380,differs,52.637454,-9.527302,measured 380 ± 12 m²: printed 4.4 times too large
+402b.103,temporary,Carrowncalla South,Agricultural,Farmland,7,0.3010,3027,agrees,52.638794,-9.529727,
+402b.104,temporary,Carrowncalla South,Agricultural,Farmland,7 8,0.1828,1810,agrees,52.638581,-9.530204,
+402b.105,temporary,Carrowncalla South,Agricultural,Farmland,7 8,0.0249,,not settled,52.637515,-9.527691,
+402b.106,temporary,Carrowncalla South,Agricultural,Farmland,7 8,0.0431,,agrees,52.637373,-9.527104,measured together with 403a.102
+402b.107,temporary,Carrowncalla South,Agricultural,Farmland,8,0.0118,111,agrees,52.636073,-9.526037,
+403a.102,temporary,Carrowncalla South,Abandoned Railway,Abandoned railway,7 8,0.0256,,agrees,52.637796,-9.527865,measured together with 402b.106
+403b.102,temporary,Carrowncalla South,Agricultural,Farmland,7 8,0.0040,45,agrees,52.637788,-9.52777,
+404a.103,temporary,Carrowncalla South,Abandoned Railway,Abandoned railway,8,0.1295,1252,agrees,52.636528,-9.526227,
+410a.103,temporary,Carrowncalla South,Agricultural,Farmland,8,0.0010,,agrees,52.635269,-9.524293,measured together with 410b.101
+410a.104,temporary,Carrowncalla South,Agricultural,Farmland,8,0.0020,18,agrees,52.635156,-9.524445,
+410a.105,temporary,Carrowncalla South,Agricultural,Farmland,8,0.1561,,agrees,52.634947,-9.521746,measured together with 410a.107
+410a.106,temporary,Carrowncalla South,Agricultural,Farmland,8,0.0010,,not settled,52.634177,-9.521698,
+410a.107,temporary,Carrowncalla South,Agricultural,Farmland,8,0.0051,,agrees,52.634319,-9.521607,measured together with 410a.105
+410b.101,temporary,Carrowncalla South,Abandoned Railway,Abandoned railway,8,0.0386,,agrees,52.635135,-9.524104,measured together with 410a.103
+410b.103,temporary,Carrowncalla South,Abandoned Railway,Abandoned railway,8,0.0218,,not settled,52.634675,-9.523281,
+411a.104,temporary,Carrowncalla South & Leadmore West,Abandoned Railway,Abandoned railway,8,0.0913,,not settled,52.633709,-9.518955,
+411a.105,temporary,Carrowncalla South & Leadmore West,Private Road,Roads,8,0.0018,,agrees,52.633671,-9.518756,measured together with 411b.104 and 411c.102
+411a.106,temporary,Carrowncalla South & Leadmore West,Abandoned Railway,Abandoned railway,8,0.0589,568,agrees,52.633444,-9.517338,
+411b.101,temporary,Carrowncalla South & Leadmore West,Agricultural,Farmland,8,0.1005,1001,agrees,52.633944,-9.518942,
+411b.102,temporary,Carrowncalla South & Leadmore West,Private Road,Roads,8,0.0127,128,agrees,52.63398,-9.518742,
+411b.103,temporary,Carrowncalla South & Leadmore West,Agricultural,Farmland,8,0.0559,530,agrees,52.633907,-9.518644,
+411b.104,temporary,Carrowncalla South & Leadmore West,Agricultural,Farmland,8,0.0136,,agrees,52.633578,-9.518674,measured together with 411a.105 and 411c.102
+411c.101,temporary,Carrowncalla South & Leadmore West,Agricultural,Farmland,8,0.0859,851,agrees,52.633595,-9.519033,
+411c.102,temporary,Carrowncalla South & Leadmore West,Private Road,Roads,8,0.0096,,agrees,52.633535,-9.51885,measured together with 411a.105 and 411b.104
+411c.103,temporary,Carrowncalla South & Leadmore West,Agricultural,Farmland,8,0.0111,105,agrees,52.633507,-9.518801,
+413a.103,temporary,Leadmore West,Agricultural,Farmland,8,0.0407,373,agrees,52.633226,-9.51513,
+413a.104,temporary,Leadmore West,Abandoned Railway,Abandoned railway,8,0.0645,627,agrees,52.633089,-9.515187,
+416a.102,temporary,Leadmore West,Agricultural,Farmland,8 9,0.0236,232,agrees,52.63271,-9.51221,
+420a.103,temporary,Leadmore West,Private Road,Roads,9,0.0246,245,agrees,52.633701,-9.504154,
+420a.104,temporary,Leadmore West,Agricultural,Farmland,9,0.0950,936,agrees,52.63386,-9.503399,
+421a.102,temporary,Leadmore West,Agricultural,Farmland,9,0.0397,379,agrees,52.634602,-9.50088,
+421a.103,temporary,Leadmore West,Agricultural,Farmland,9,0.0194,191,agrees,52.634618,-9.500146,
+422a.102,temporary,Leadmore West,Agricultural,Farmland,9,0.0202,,not settled,52.634957,-9.499287,
+422b.101,temporary,Leadmore West,Agricultural,Farmland,9,0.0135,,not settled,52.634869,-9.499154,
+423a.102,temporary,Leadmore West,Agricultural,Farmland,9,0.0039,34,agrees,52.635356,-9.498043,
+423a.103,temporary,Leadmore West,Abandoned Railway,Abandoned railway,9,0.0188,,not settled,52.635248,-9.497947,
+428a.103,temporary,Leadmore West,Agricultural,Farmland,9,0.0121,119,agrees,52.635462,-9.497234,

@@ -41,6 +41,7 @@ import PhotoModels from '../../components/PhotoModels.astro';
 import FloodMap from '../../components/FloodMap.astro';
 import ShakingMap from '../../components/ShakingMap.astro';
 import MarmaraVillages from '../../components/MarmaraVillages.astro';
+import GreenwayPlots from '../../components/GreenwayPlots.astro';
 import { projectCategories } from '../../site';
 import { hasPage, isPublic } from '../../projects';
 import { challengePrompt, plainTitle } from '../../cv';
@@ -90,6 +91,7 @@ const CUSTOM_MAPS: Record<string, (props: any) => any> = {
   'flood-map': FloodMap,
   'shaking-map': ShakingMap,
   'marmara-villages': MarmaraVillages,
+  'greenway-plots': GreenwayPlots,
 };
 
 // Challenge drafts get their page too: unlisted, reachable by link but kept off

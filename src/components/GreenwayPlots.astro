@@ -1,0 +1,204 @@
+---
+/**
+ * The 355 plots of the West Clare Greenway purchase order: a table to search and filter, tied to a map of the land taken.
+ * The table is written at build time, so it reads without scripts; the script adds the map, the filters and the sorting.
+ *
+ * `src`: west-clare-greenway.json, written by Datasets/Other/West_Clare_Greenway/prep/page_data.py. It holds no owners' names.
+ * A plot row: number, 0 permanent or 1 temporary, townland, land as the order words it, group, signed maps, printed hectares,
+ * latitude, longitude, flag (2 = the areas differ, 1 = has a note), note, measured square meters, check (index in CHECK).
+ */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+interface Props {
+  src: string;
+  caption?: string;
+}
+type Plot = [string, 0 | 1, string, string, string, number[], number | null, number | null, number | null, 0 | 1 | 2, string, number | null, 0 | 1 | 2];
+const { src, caption } = Astro.props;
+const plots: Plot[] = JSON.parse(readFileSync(join(process.cwd(), 'public', src), 'utf8')).plots;
+const towns = [...new Set(plots.flatMap((p) => p[2].split(' & ').map((t, _, all) => (/^(North|South)$/.test(t) ? `${all[0].split(' ')[0]} ${t}` : t))))].sort();
+const CHECK = ['agrees', 'differs', 'not settled'];
+const groups = ['Farmland', 'Abandoned railway', 'Roads', 'Other'];
+---
+
+<figure class="map-figure">
+  <div class="gp" data-gp data-src={src}>
+    <div class="gp__map" data-gp-map role="application" aria-label="Map of the land in the order"><p class="gp__wait" data-loading>Loading the map…</p></div>
+    <div class="gp__legend"><span><i style="background:#d65408"></i>acquired permanently</span><span><i style="background:#5c5480"></i>used temporarily</span><span><i style="background:#ffd23f;border:2px solid #8f1020"></i>printed and measured area differ</span><span><i class="line"></i>registered freehold parcel</span></div>
+    <div class="gp__bar">
+      <label>Plot number <input type="search" data-gp-q placeholder="134a.107" autocomplete="off" /></label>
+      <label>Acquisition <select data-gp-kind><option value="">Both</option><option value="0">Permanent</option><option value="1">Temporary</option></select></label>
+      <label>Townland <select data-gp-town><option value="">All</option>{towns.map((t) => <option>{t}</option>)}</select></label>
+      <label>Land <select data-gp-land><option value="">All</option>{groups.map((g) => <option>{g}</option>)}</select></label>
+      <label>Printed area <select data-gp-check><option value="">All</option>{CHECK.map((c) => <option>{c}</option>)}</select></label>
+      <button type="button" class="button button--ghost" data-gp-reset>Show all</button>
+    </div>
+    <p class="gp__sum" data-gp-sum aria-live="polite">{plots.length} plots</p>
+    <div class="gp__scroll" tabindex="0" role="region" aria-label="Table of plots">
+      <table>
+        <thead><tr>{['Plot', 'Acquisition', 'Townland', 'Land', 'Map', 'Printed ha', 'Measured ha', 'Printed area', 'Note'].map((h, i) => <th scope="col" class={i === 5 || i === 6 ? 'num' : undefined}><button type="button" data-gp-sort={i}>{h}</button></th>)}</tr></thead>
+        <tbody data-gp-rows>
+          {plots.map((p, i) => (
+            <tr data-i={i} class={p[9] === 2 ? 'slip' : undefined}>
+              <th scope="row"><button type="button">{p[0]}</button></th><td><i class={p[1] ? 't' : 'p'}></i>{p[1] ? 'temporary' : 'permanent'}</td><td>{p[2]}</td><td>{p[3]}</td><td>{p[5].join(', ')}</td><td class="num">{p[6] === null ? '-' : p[6].toFixed(4)}</td><td class="num">{p[11] === null ? '-' : (p[11] / 1e4).toFixed(4)}</td><td>{CHECK[p[12]]}</td><td>{p[10]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style is:global>
+  /* global: Leaflet and the script write into these elements */
+  .gp__map { height: 460px; z-index: 0; background: var(--bg-subtle); border: 1px solid var(--rule); border-radius: var(--radius); }
+  .gp__wait { padding: 1rem; color: var(--text-muted); }
+  .gp__legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin: 0.6rem 0 1.1rem; font-size: 0.8rem; }
+  .gp__legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .gp__legend i { width: 0.85rem; height: 0.85rem; box-sizing: border-box; }
+  .gp__legend i.line { height: 0; border-top: 1.5px solid #a58f6c; }
+  .gp__bar { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: end; font-size: 0.85rem; }
+  .gp__bar label { display: grid; gap: 0.15rem; color: var(--text-muted); }
+  .gp select, .gp input[type='search'] { font: inherit; padding: 0.3rem 0.4rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--bg-surface); color: var(--text); max-width: 100%; }
+  .gp input[type='search'] { width: 8.5rem; }
+  .gp__sum { margin: 0.8rem 0 0.5rem; max-width: none; min-height: 1.6em; }
+  .gp__scroll { max-height: 460px; overflow: auto; border: 1px solid var(--rule); border-radius: var(--radius); }
+  .gp table { border-collapse: collapse; width: 100%; min-width: 60rem; font-size: 0.85rem; }
+  .gp th, .gp td { text-align: left; vertical-align: top; padding: 0.35rem 0.7rem; border-bottom: 1px solid var(--rule); font-weight: 400; }
+  .gp thead th { position: sticky; top: 0; z-index: 1; background: var(--bg-subtle); }
+  .gp .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .gp th button { all: unset; cursor: pointer; font-weight: 600; white-space: nowrap; }
+  .gp th button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .gp tbody th button { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  .gp thead th[aria-sort='ascending'] button::after { content: ' ▲'; font-size: 0.7em; }
+  .gp thead th[aria-sort='descending'] button::after { content: ' ▼'; font-size: 0.7em; }
+  .gp td:nth-child(2), .gp td:nth-child(8) { white-space: nowrap; }
+  .gp td i { display: inline-block; width: 0.65rem; height: 0.65rem; margin-right: 0.4rem; }
+  .gp td i.p { background: #d65408; }
+  .gp td i.t { background: #5c5480; }
+  .gp tr.slip > * { background: #fdf0c4; }
+  .gp tbody tr:hover > * { background: var(--bg-subtle); }
+  .gp tbody tr[aria-selected='true'] > * { background: #dfeaea; }
+  .gp .leaflet-popup-content { font: 0.85rem/1.45 var(--font-sans); margin: 0.6rem 0.8rem; }
+  .gp .leaflet-popup-content p { margin: 0; }
+  @media (max-width: 52rem) { .gp__map { height: 380px; } }
+  @media print { .gp__scroll { max-height: none; overflow: visible; } .gp__bar { display: none; } }
+</style>
+
+<script>
+  import * as L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+  import { whenNear } from '../lazy';
+
+  type Ring = [number, number][];
+  type Plot = [string, 0 | 1, string, string, string, number[], number | null, number | null, number | null, 0 | 1 | 2, string, number | null, 0 | 1 | 2];
+  type Data = { land: Ring[][][]; slips: Record<string, Ring[][]>; plots: Plot[]; parcels: Ring[] };
+  const TILES = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
+  const ATTRIBUTION = 'Tiles &copy; <a href="https://www.esri.com/">Esri</a> - Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    + ' &middot; Parcels &copy; <a href="https://tailte.ie/services/open-data/">Tailte Éireann</a>, CC BY 4.0';
+  const WHOLE: L.FitBoundsOptions = { paddingTopLeft: [15, 15], paddingBottomRight: [15, 35] }; // clear of the credits
+  const COLOR = ['#d65408', '#5c5480'];
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  const box = document.querySelector<HTMLElement>('[data-gp]');
+  if (box) {
+    // The table works at once; the map and its data wait until they are near the window.
+    const show = table(box);
+    whenNear(box.querySelector('[data-gp-map]')!, () => start(box, show));
+  }
+
+  type Hooks = { pick?: (i: number) => void; shown?: (keep: Set<number>, fit: boolean) => void; keep: Set<number>; mark: (i: number, scroll: boolean) => void };
+
+  function table(root: HTMLElement): Hooks {
+    const $ = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-gp-${name}]`)!;
+    const q = $<HTMLInputElement>('q'), kind = $<HTMLSelectElement>('kind'), town = $<HTMLSelectElement>('town'), land = $<HTMLSelectElement>('land'), check = $<HTMLSelectElement>('check');
+    const body = $<HTMLTableSectionElement>('rows'), rows = [...body.rows];
+    const cell = (r: HTMLTableRowElement, k: number) => r.cells[k].textContent!.trim();
+    // "Baunmore & Moyasta" is in both; "Carrowncalla North & South" in North and in South
+    const inTown = (s: string, t: string) => s.split(' & ').some((x, _, all) => (/^(North|South)$/.test(x) ? `${all[0].split(' ')[0]} ${x}` : x) === t);
+    const group = (s: string) => (s.startsWith('Agri') ? 'Farmland' : s === 'Abandoned Railway' ? 'Abandoned railway' : s.includes('Road') ? 'Roads' : 'Other');
+    const hooks: Hooks = {
+      keep: new Set(rows.map((r) => Number(r.dataset.i))),
+      mark(i, scroll) {
+        for (const r of rows) r.setAttribute('aria-selected', String(Number(r.dataset.i) === i));
+        const r = rows.find((x) => Number(x.dataset.i) === i), view = body.closest<HTMLElement>('.gp__scroll')!;
+        if (r && scroll) view.scrollTop += r.getBoundingClientRect().top - view.getBoundingClientRect().top - view.clientHeight / 3;
+      },
+    };
+    const filter = (fit: boolean) => {
+      const want = q.value.trim().toLowerCase(); let ha = 0, n2 = 0, was = 0, is = 0; hooks.keep.clear();
+      for (const r of rows) {
+        const ok = cell(r, 0).toLowerCase().includes(want) && (!kind.value || cell(r, 1) === ['permanent', 'temporary'][Number(kind.value)]) && (!town.value || inTown(cell(r, 2), town.value))
+          && (!land.value || group(cell(r, 3)) === land.value) && (!check.value || cell(r, 7) === check.value);
+        r.hidden = !ok;
+        if (!ok) continue;
+        const a = Number(cell(r, 5)) || 0; ha += a; if (r.classList.contains('slip')) { n2 += 1; was += a; is += Number(cell(r, 6)); }
+        hooks.keep.add(Number(r.dataset.i));
+      }
+      const n = hooks.keep.size;
+      $('sum').textContent = n ? `${n} ${n === 1 ? 'plot' : 'plots'}, ${ha.toFixed(2)} ha as printed${n2 ? `; ${n2} ${n2 === 1 ? 'differs' : 'differ'}: ${was.toFixed(2)} ha printed, ${is.toFixed(2)} ha measured` : ''}` : 'No plot matches.';
+      hooks.shown?.(hooks.keep, fit);
+    };
+    q.addEventListener('input', () => filter(true));
+    for (const el of [kind, town, land, check]) el.addEventListener('change', () => filter(true));
+    $('reset').addEventListener('click', () => { q.value = kind.value = town.value = land.value = check.value = ''; filter(true); });
+    body.addEventListener('click', (e) => { const r = (e.target as HTMLElement).closest('tr'); if (r) { hooks.mark(Number(r.dataset.i), false); hooks.pick?.(Number(r.dataset.i)); } });
+    root.querySelectorAll<HTMLButtonElement>('[data-gp-sort]').forEach((b) => b.addEventListener('click', () => {
+      const th = b.closest('th')!, k = Number(b.dataset.gpSort), down = th.getAttribute('aria-sort') === 'ascending';
+      root.querySelectorAll('thead th').forEach((x) => x.removeAttribute('aria-sort'));
+      th.setAttribute('aria-sort', down ? 'descending' : 'ascending');
+      const val = (r: HTMLTableRowElement) => cell(r, k), by = k === 5 || k === 6 ? (a: string, c: string) => (Number(a) || 0) - (Number(c) || 0) : (a: string, c: string) => Number(!a) - Number(!c) || a.localeCompare(c, 'en', { numeric: true });
+      rows.sort((a, c) => (down ? -1 : 1) * by(val(a), val(c)) || Number(a.dataset.i) - Number(c.dataset.i));
+      body.append(...rows);
+    }));
+    filter(false);
+    return hooks;
+  }
+
+  async function start(root: HTMLElement, hooks: Hooks) {
+    const res = await fetch(root.dataset.src!);
+    if (!res.ok) throw new Error(`${root.dataset.src}: ${res.status}`);
+    const data: Data = await res.json();
+    const el = root.querySelector<HTMLElement>('[data-gp-map]')!;
+    el.querySelector('[data-loading]')?.remove();
+    const map = L.map(el, { scrollWheelZoom: false, maxZoom: 19, preferCanvas: false });
+    map.on('focus', () => map.scrollWheelZoom.enable()); map.on('blur', () => map.scrollWheelZoom.disable());
+    L.tileLayer(`${TILES}World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}`, { attribution: ATTRIBUTION, maxZoom: 19, maxNativeZoom: 15 }).addTo(map);
+    L.tileLayer(`${TILES}World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 15, opacity: 0.75, pane: 'overlayPane', zIndex: 1 }).addTo(map);
+    L.control.scale({ imperial: false, position: 'topright' }).addTo(map);
+    const flip = (r: Ring) => r.map(([x, y]) => [y, x] as [number, number]);
+    const parcels = L.layerGroup(data.parcels.map((r) => L.polyline(flip(r), { color: '#a58f6c', weight: 1, interactive: false })));
+    const all = L.featureGroup(data.land.map((polys, k) => L.polygon(polys.map((p) => p.map(flip)), { color: COLOR[k], weight: 1.5, fillColor: COLOR[k], fillOpacity: 0.85, interactive: false })));
+    // the view comes first: Leaflet cannot clip an outline before the map has one
+    map.fitBounds(all.getBounds(), WHOLE);
+    all.addTo(map);
+    for (const rings of Object.values(data.slips)) L.polygon(rings.map((p) => p.map(flip)), { color: '#8f1020', weight: 1.5, fillColor: '#ffd23f', fillOpacity: 1, interactive: false }).addTo(map);
+    const text = (p: Plot) => `<p><strong>${esc(p[0])}</strong>, ${p[1] ? 'used temporarily' : 'acquired permanently'}<br>${esc(p[2])}<br>${esc(p[3])}<br>${p[6] === null ? '' : `${p[6].toFixed(4)} ha printed, `}${p[11] === null ? '' : `${(p[11] / 1e4).toFixed(4)} ha measured, `}signed map ${p[5].join(' and ')}${p[10] ? `<br><em>${esc(p[10])}</em>` : ''}</p>`;
+    const dots = data.plots.map((p, i) => (p[7] === null || p[8] === null ? null
+      : L.circleMarker([p[7], p[8]], { radius: 4, weight: 1.5, color: '#23282d', fillColor: '#fff', fillOpacity: 1 }).bindPopup(text(p), { autoPanPadding: [30, 30] }).on('click', () => hooks.mark(i, true))));
+    const layer = L.layerGroup();
+    const draw = () => { layer.clearLayers(); hooks.keep.forEach((i) => { const d = dots[i]; if (d) layer.addLayer(d); }); };
+    // 355 dots on a 17 km strip hide the strip, so they wait for zoom 15 unless a filter leaves few of them
+    const sync = () => {
+      const near = map.getZoom() >= 15, on = near || hooks.keep.size <= 60;
+      if (on !== map.hasLayer(layer)) { if (on) layer.addTo(map); else layer.remove(); }
+      if (near !== map.hasLayer(parcels)) { if (near) parcels.addTo(map); else parcels.remove(); }
+    };
+    draw(); sync(); map.on('zoomend', sync);
+    hooks.shown = (keep, fit) => {
+      draw(); sync();
+      const pts = [...keep].map((i) => dots[i]?.getLatLng()).filter((x) => x !== undefined);
+      if (fit && keep.size < data.plots.length && pts.length) map.fitBounds(L.latLngBounds(pts), { padding: [40, 40], maxZoom: 17 });
+      else if (fit && keep.size === data.plots.length) map.fitBounds(all.getBounds(), WHOLE);
+    };
+    hooks.pick = (i) => {
+      const d = dots[i];
+      if (!d) return;
+      map.setView(d.getLatLng(), 18, { animate: false }); sync(); d.openPopup();
+      if (el.getBoundingClientRect().top < 0 || el.getBoundingClientRect().top > innerHeight - 200) el.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    if (hooks.keep.size < data.plots.length) hooks.shown(hooks.keep, true);
+  }
+</script>
