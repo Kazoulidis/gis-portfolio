@@ -40,6 +40,7 @@ import SeabedModel from '../../components/SeabedModel.astro';
 import PhotoModels from '../../components/PhotoModels.astro';
 import FloodMap from '../../components/FloodMap.astro';
 import ShakingMap from '../../components/ShakingMap.astro';
+import MarmaraVillages from '../../components/MarmaraVillages.astro';
 import { projectCategories } from '../../site';
 import { isPublic } from '../../projects';
 import { challengePrompt, plainTitle } from '../../cv';
@@ -88,6 +89,7 @@ const CUSTOM_MAPS: Record<string, (props: any) => any> = {
   'photo-models': PhotoModels,
   'flood-map': FloodMap,
   'shaking-map': ShakingMap,
+  'marmara-villages': MarmaraVillages,
 };
 
 // Every project gets its page, drafts included: a draft is unlisted, reachable

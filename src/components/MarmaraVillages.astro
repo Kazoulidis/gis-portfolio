@@ -1,0 +1,503 @@
+---
+/**
+ * An explorer for the Village Survey and Boundary Dataset for the Marmara Region (Altinkaya Genel 2026): 4,021 villages, what their
+ * surveys of 1967 and 1973 recorded, and a field guide. It draws "no" and "not recorded" apart, prints the question as each province
+ * asked it, and keeps the view in the address so that it can be shared or cited.
+ *
+ * `src`: marmara-villages.json, written by Datasets/Other/Marmara_Villages/prep/page_data.py. marmara-outlines.json, next to it, holds
+ * the settlement outlines and is fetched only on zooming in. The words for every field are in src/marmara.ts.
+ */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { CATEGORIES, CITE, SERVICES, type Data } from '../marmara';
+
+interface Props {
+  src: string;
+  caption?: string;
+}
+const { src, caption } = Astro.props;
+const data: Data = JSON.parse(readFileSync(join(process.cwd(), 'public', src), 'utf8'));
+const n = data.rows.length;
+const share = (k: number) => { const s = (k / n) * 100; return s > 99 && k < n ? '>99%' : `${Math.round(s)}%`; };
+const have = (test: (r: Data['rows'][number]) => boolean) => share(data.rows.filter(test).length);
+---
+
+<figure class="map-figure">
+  <div class="mv" data-mv data-src={src}>
+    <div class="mv__bar">
+      <label>Show
+        <select data-mv-var>
+          <optgroup label="Services in the survey">{SERVICES.map((s) => <option value={s.key}>{s.label}</option>)}</optgroup>
+          <optgroup label="Size and height"><option value="pop">Population</option><option value="elev">Elevation</option></optgroup>
+          <optgroup label="Surroundings, from thematic maps">{CATEGORIES.map((c) => <option value={c.key}>{c.label}</option>)}</optgroup>
+        </select>
+      </label>
+      <label data-mv-class-box hidden>Class <select data-mv-class></select></label>
+      <label>Province <select data-mv-prov><option value="0">All</option>{Object.entries(data.provinces).map(([k, v]) => <option value={k}>{v}</option>)}</select></label>
+      <label>Only villages <select data-mv-and>
+        <option value="">of any kind</option>
+        <optgroup label="with">{SERVICES.map((s) => <option value={`${s.key}.1`}>with: {s.label.toLowerCase()}</option>)}</optgroup>
+        <optgroup label="without">{SERVICES.map((s) => <option value={`${s.key}.0`}>without: {s.label.toLowerCase()}</option>)}</optgroup>
+      </select></label>
+      <div class="mv__find">
+        <label>Find a village <input type="search" data-mv-find autocomplete="off" spellcheck="false" placeholder="e.g. Cumalikizik" /></label>
+        <ul data-mv-hits hidden></ul>
+      </div>
+    </div>
+    <p class="mv__sum" data-mv-sum aria-live="polite"></p>
+    <div class="mv__main">
+      <div class="mv__map" data-mv-map role="application" aria-label="Map of the villages of the Marmara Region"></div>
+      <aside class="mv__card" data-mv-card aria-live="polite"><p class="mv__empty" data-loading>Loading the villages…</p></aside>
+    </div>
+    <div class="mv__legend" data-mv-legend></div>
+    <section class="mv__provs">
+      <h3 data-mv-provs-title>By province</h3>
+      <p class="mv__note" data-mv-note></p>
+      <div data-mv-provs></div>
+    </section>
+    <div class="mv__acts">
+      <button type="button" class="button button--ghost" data-mv-csv>Download these villages (CSV)</button>
+      <button type="button" class="button button--ghost" data-mv-link>Copy a link to this view</button>
+      <button type="button" class="button button--ghost" data-mv-reset>Start over</button>
+      <span data-mv-said aria-live="polite"></span>
+    </div>
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<section class="mv-guide" id="field-guide">
+  <h2>Field guide</h2>
+  <p>What each field means, in plain words. “Answered” is the share of the {n.toLocaleString('en-US')} villages with a value; the rest are blank in the dataset, which is not the same as “no”.</p>
+  <div class="mv-guide__scroll" tabindex="0" role="region" aria-label="Field guide table">
+    <table>
+      <thead><tr><th>Field</th><th>What it says</th><th>Good to know</th><th>Answered</th><th>Name in the file</th></tr></thead>
+      <tbody>
+        <tr class="mv-guide__group"><th colspan="5">From the village surveys, 1967 and 1973</th></tr>
+        <tr><th>Population</th><td>People living in the village.</td><td>Gaps were filled from the national statistics of 1970 and 1975. The dataset does not mark which ones.</td><td>{have((r) => r[8] !== null)}</td><td><code>nufus</code></td></tr>
+        <tr><th>Households</th><td>Number of households.</td><td>Not available for Bursa, Kırklareli and İstanbul, or for most of Edirne.</td><td>{have((r) => r[9] !== null)}</td><td><code>hane</code></td></tr>
+        <tr><th>Distance to the district center</th><td>Kilometers, as the survey reported it or, where it did not, as measured on Google Maps in 2016.</td><td>The two are measured differently and should not be compared.</td><td>{have((r) => r[10] !== null)}</td><td><code>ilce_uz</code>, <code>ilce_uz_cal</code></td></tr>
+        {SERVICES.map((s, i) => <tr><th>{s.label}</th><td>{s.about}</td><td>{s.note}</td><td>{have((r) => r[12][i] !== '-')}</td><td><code>{s.key}</code></td></tr>)}
+        <tr class="mv-guide__group"><th colspan="5">From maps</th></tr>
+        <tr><th>Settlement area</th><td>Hectares covered by the houses, traced from Soviet 1:200,000 maps of about 1980.</td><td>The built-up area, not the village’s land or its legal boundary. Good to about 150–300 m.</td><td>{have((r) => r[7] !== null)}</td><td><code>SUM_shp_ar</code></td></tr>
+        <tr><th>Elevation</th><td>Height above the sea, in steps of about 100 m.</td><td>From a modern elevation model (2016).</td><td>{have((r) => r[14] !== null)}</td><td><code>GRIDCODE_1</code></td></tr>
+        {CATEGORIES.map((c, i) => <tr><th>{c.label}</th><td>{c.about} Classes: {c.classes.map((k) => k[1].replace(/^The /, 'the ')).join('; ')}.</td><td>{c.note} Source: <i>{c.source.replace(/, \d+$/, '')}</i>.</td><td>{have((r) => r[13][i] !== '-')}</td><td><code>{c.key}</code></td></tr>)}
+      </tbody>
+    </table>
+  </div>
+  <p class="mv-guide__cite">Source: {CITE}</p>
+</section>
+
+<style is:global>
+  /* global: the card, the legend and the province rows are written by the script, which scoped styles do not reach */
+  .mv { --yes: #d65408; --no: #68635c; --unclear: #7b3fa0; --none: #b9b4aa; }
+  .mv select, .mv input { font: inherit; padding: 0.3rem 0.4rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--bg-surface); color: var(--text); max-width: 100%; }
+  .mv__bar { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: end; font-size: 0.85rem; }
+  .mv__bar label { display: grid; gap: 0.15rem; color: var(--text-muted); }
+  .mv__bar label[hidden] { display: none; }
+  .mv__find { position: relative; flex: 1 1 11rem; }
+  .mv__find input { width: 100%; }
+  .mv__find ul { position: absolute; z-index: 1100; inset: 100% 0 auto 0; min-width: 15rem; margin: 2px 0 0; padding: 0; list-style: none; max-height: 17rem; overflow: auto;
+    background: var(--bg-surface); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: 0 4px 14px rgb(0 0 0 / 0.12); }
+  .mv__find li { margin: 0; padding: 0.4rem 0.6rem; }
+  .mv__find li button { all: unset; display: block; width: 100%; cursor: pointer; }
+  .mv__find li:has(button) { padding: 0; }
+  .mv__find li button { box-sizing: border-box; padding: 0.4rem 0.6rem; }
+  .mv__find li button:hover, .mv__find li button:focus-visible { background: var(--bg-subtle); }
+  .mv__find small { color: var(--text-muted); }
+  .mv__sum { margin: 0.8rem 0 0.6rem; max-width: none; min-height: 1.6em; }
+  .mv__main { display: grid; grid-template-columns: minmax(0, 1fr) 17.5rem; border: 1px solid var(--rule); border-radius: var(--radius); }
+  .mv__map { height: 560px; z-index: 0; background: var(--bg-subtle); }
+  .mv__card { height: 560px; overflow: auto; padding: 0.9rem 1rem; background: var(--bg-surface); border-left: 1px solid var(--rule); font-size: 0.85rem; box-sizing: border-box; }
+  .mv__card h3 { margin: 0; font-size: 1.15rem; }
+  .mv__card h4 { margin: 0.9rem 0 0.25rem; font-size: 0.72rem; font-family: var(--font-sans); letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-muted); }
+  .mv__card p { margin: 0.2rem 0; }
+  .mv__empty { color: var(--text-muted); }
+  .mv__card dl { display: grid; grid-template-columns: 1fr auto; gap: 0.12rem 0.7rem; margin: 0; }
+  .mv__card dt { color: var(--text-muted); }
+  .mv__card dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+  .mv__card dl.wide { grid-template-columns: auto 1fr; }
+  .mv__card dd.off { color: var(--text-muted); font-style: italic; }
+  .mv__flag { border-left: 3px solid var(--no); padding: 0.1rem 0 0.1rem 0.6rem; margin: 0.6rem 0 !important; }
+  .mv__legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin-top: 0.6rem; font-size: 0.8rem; }
+  .mv__legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .mv__legend i { width: 0.75rem; height: 0.75rem; border-radius: 50%; box-sizing: border-box; }
+  .mv__provs h3 { margin: 1.6rem 0 0.35rem; font-size: 1.05rem; }
+  .mv__provs h3 small { font-weight: 400; color: var(--text-muted); font-style: italic; margin-left: 0.3rem; }
+  .mv__note { font-size: 0.88rem; margin: 0 0 0.6rem; }
+  .mv__note:empty { display: none; }
+  .mv__prov { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 15rem minmax(0, 1fr) 11.5rem; gap: 0 0.9rem; align-items: center; width: 100%; padding: 0.35rem 0.4rem; border-top: 1px solid var(--rule); font-size: 0.85rem; cursor: pointer; }
+  .mv__prov:hover { background: var(--bg-subtle); }
+  .mv__prov:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .mv__prov[aria-pressed='true'] { background: var(--bg-subtle); box-shadow: inset 3px 0 0 var(--accent); }
+  .mv__prov small { display: block; color: var(--text-muted); line-height: 1.3; }
+  .mv__strip { display: flex; gap: 2px; height: 14px; }
+  .mv__strip b { min-width: 1px; }
+  .mv__strip b:first-child { border-radius: 3px 0 0 3px; } .mv__strip b:last-child { border-radius: 0 3px 3px 0; }
+  .mv__strip b.none { background: repeating-linear-gradient(135deg, #d9d4ca 0 3px, #f1eee8 3px 6px); }
+  .mv__val { font-variant-numeric: tabular-nums; }
+  .mv__val small { font-size: 0.75rem; }
+  .mv__acts { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 1rem; font-size: 0.85rem; }
+  .mv__acts button { cursor: pointer; font: inherit; font-size: 0.85rem; }
+  @media (max-width: 52rem) {
+    .mv__main { grid-template-columns: minmax(0, 1fr); }
+    .mv__map { height: 400px; }
+    .mv__card { height: auto; max-height: 460px; border-left: 0; border-top: 1px solid var(--rule); }
+    .mv__prov { grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 0.8rem; }
+    .mv__strip { grid-column: 1 / -1; grid-row: 2; }
+    .mv__val { text-align: right; }
+  }
+</style>
+
+<style>
+  .mv-guide { margin: 2.5rem 0; }
+  .mv-guide__scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: var(--radius); }
+  .mv-guide table { border-collapse: collapse; width: 100%; min-width: 46rem; font-size: 0.85rem; }
+  .mv-guide th, .mv-guide td { text-align: left; vertical-align: top; padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--rule); }
+  .mv-guide tbody th { font-weight: 600; min-width: 8rem; }
+  .mv-guide thead th, .mv-guide__group th { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+  .mv-guide__group th { background: var(--bg-subtle); }
+  .mv-guide td:nth-child(4) { font-variant-numeric: tabular-nums; }
+  .mv-guide code { font-size: 0.8em; }
+  .mv-guide__cite { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.8rem; }
+  @media print { .mv-guide__scroll { overflow: visible; border: 0; } }
+</style>
+
+<script>
+  import * as L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+  import { whenNear } from '../lazy';
+  import { BLANKS, CATEGORIES, CITE, ELEVATION, FLAG, PATCHY, SERVICES, YEARS, titled, type Data, type Row } from '../marmara';
+
+  const TILES = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
+  const ATTRIBUTION = 'Tiles &copy; <a href="https://www.esri.com/">Esri</a> - Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    + ' &middot; Villages &copy; <a href="https://doi.org/10.5281/zenodo.18416346">Altınkaya Genel 2026</a>, CC BY 4.0';
+  const OUTLINE_ZOOM = 12;
+  const YES = '#d65408', NO = '#68635c', UNCLEAR = '#7b3fa0', NONE = '#8f8a80', INK = '#23282d';
+  // one hue, light to dark, for population and elevation
+  const RAMP = ['#a9c9e4', '#74a9d2', '#418ac0', '#1a669f', '#0d3f68'];
+  const POP: [number, string][] = [[0, 'under 250'], [250, '250–499'], [500, '500–999'], [1000, '1,000–1,999'], [2000, '2,000 or more']];
+  const HIGH: [number, string][] = [[1, 'under 202 m'], [3, '202–430 m'], [5, '430–672 m'], [7, '672–926 m'], [9, 'over 926 m']];
+
+  type Class = { key: string; label: string; color: string };
+  type View = { v: string; c: string; p: number; a: string; id: number };
+  const START: View = { v: 'elktrk', c: '1', p: 0, a: '', id: 0 };
+  const fmt = (x: number) => x.toLocaleString('en-US');
+  const pct = (a: number, b: number) => { const s = (a / b) * 100; return a && s < 1 ? '<1%' : a < b && s > 99 ? '>99%' : `${Math.round(s)}%`; };
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  // Turkish letters fold to plain ones, so "Söğüt", "sogut" and "SOGUT" find the same village
+  const fold = (s: string) => s.replace(/[ıİ]/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+  const box = document.querySelector<HTMLElement>('[data-mv]');
+  if (box) whenNear(box, () => start(box));
+
+  async function start(root: HTMLElement) {
+    const $ = <T extends HTMLElement = HTMLElement>(name: string) => root.querySelector<T>(`[data-mv-${name}]`)!;
+    const res = await fetch(root.dataset.src!);
+    if (!res.ok) throw new Error(`villages: ${res.status}`);
+    const data: Data = await res.json();
+    const byId = new Map(data.rows.map((r) => [r[0], r]));
+    const names = data.rows.map((r) => fold(r[1]));
+    const view: View = { ...START };
+
+    // --- what a village's value is, and the classes a field has ---
+    const service = (key: string) => SERVICES.find((s) => s.key === key);
+    const category = (key: string) => CATEGORIES.find((c) => c.key === key);
+    const answer = (r: Row, key: string) => r[12][data.services.indexOf(key)];
+    const step = (x: number, steps: [number, string][]) => String(steps.findLastIndex((s) => x >= s[0]));
+    function valueOf(r: Row): string {
+      if (service(view.v)) return answer(r, view.v);
+      if (view.v === 'pop') return r[8] === null ? '-' : step(r[8], POP);
+      if (view.v === 'elev') return r[14] === null ? '-' : step(r[14], HIGH);
+      const v = r[13][data.cats.indexOf(view.v)];
+      return v === '-' ? '-' : v === view.c ? '1' : '0';
+    }
+    function classes(): Class[] {
+      if (service(view.v)) {
+        const out = [{ key: '1', label: 'Yes', color: YES }, { key: '0', label: 'No', color: NO }];
+        return ['yol', 'i_suyu'].includes(view.v) ? [out[0], { key: '2', label: 'Unclear in the source', color: UNCLEAR }, out[1]] : out;
+      }
+      const cat = category(view.v);
+      if (cat) return [{ key: '1', label: cat.classes.find((k) => k[0] === view.c)![1], color: YES }, { key: '0', label: 'Another class', color: '#d8c9ae' }];
+      return (view.v === 'pop' ? POP : HIGH).map((s, i) => ({ key: String(i), label: s[1], color: RAMP[i] }));
+    }
+    const fieldName = () => service(view.v)?.label ?? category(view.v)?.label ?? (view.v === 'pop' ? 'Population' : 'Elevation');
+    const passes = (r: Row) => {
+      if (!view.a) return true;
+      const [key, want] = view.a.split('.');
+      return answer(r, key) === want;
+    };
+    const chosen = () => data.rows.filter((r) => (!view.p || r[4] === view.p) && passes(r));
+
+    // --- map ---
+    const map = L.map($('map'), { preferCanvas: true, zoomSnap: 0.25, maxBounds: [[38.3, 24], [43, 33]], maxBoundsViscosity: 0.7 });
+    L.tileLayer(`${TILES}World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}`, { attribution: ATTRIBUTION, maxZoom: 15, maxNativeZoom: 15 }).addTo(map);
+    L.tileLayer(`${TILES}World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 15, opacity: 0.75, pane: 'overlayPane', zIndex: 1 }).addTo(map);
+    L.control.scale({ imperial: false, position: 'topright' }).addTo(map);
+    const boundsOf = (rows: Row[]) => L.latLngBounds(rows.map((r) => [r[3], r[2]] as [number, number]));
+    const home = boundsOf(data.rows);
+    map.fitBounds(home, { animate: false, padding: [8, 8] });
+    map.setMinZoom(map.getZoom() - 0.5);
+    const dots = new Map<number, L.CircleMarker>();
+    const layer = L.layerGroup().addTo(map);
+    const outlines = L.layerGroup().addTo(map);
+    const ring = L.circleMarker([0, 0], { radius: 11, color: INK, weight: 2.5, fill: false, interactive: false });
+    const radius = () => Math.min(7, Math.max(2.4, 2.4 + (map.getZoom() - 7.5) * 1));
+
+    for (const r of data.rows) {
+      const m = L.circleMarker([r[3], r[2]], { radius: radius() });
+      m.on('click', () => pick(r[0]));
+      m.bindTooltip(() => `<b>${esc(titled(r[1]))}</b><br>${esc(data.provinces[r[4]])}`, { direction: 'top' });
+      dots.set(r[0], m);
+    }
+
+    let shapes: Record<string, number[][][]> | null = null;
+    let asked: Promise<void> | null = null;
+    async function drawOutlines() {
+      outlines.clearLayers();
+      if (map.getZoom() < OUTLINE_ZOOM) return;
+      if (!shapes) {
+        asked ??= fetch(root.dataset.src!.replace('villages', 'outlines')).then(async (q) => {
+          if (!q.ok) throw new Error(`outlines: ${q.status}`);
+          shapes = await q.json();
+        });
+        // without the outlines the dots still work, so a failure only waits for the next move to try again
+        try { await asked; } catch (err) { console.error(err); asked = null; return; }
+        if (map.getZoom() < OUTLINE_ZOOM) return;
+        outlines.clearLayers();
+      }
+      const seen = map.getBounds().pad(0.2);
+      for (const r of data.rows) {
+        if (!seen.contains([r[3], r[2]])) continue;
+        const parts = shapes![r[0]].map((poly) => poly.map((q) => {
+          let x = 0, y = 0;
+          const out: [number, number][] = [];
+          for (let i = 0; i < q.length; i += 2) { x += q[i]; y += q[i + 1]; out.push([y / 1e5, x / 1e5]); }
+          return out;
+        }));
+        L.polygon(parts, { color: INK, weight: 1, opacity: 0.7, fillColor: INK, fillOpacity: 0.08 }).on('click', () => pick(r[0])).addTo(outlines).bringToBack();
+      }
+    }
+    map.on('moveend', () => void drawOutlines());
+    map.on('zoomend', () => { const rad = radius(); for (const m of dots.values()) m.setRadius(rad); });
+
+    // --- drawing ---
+    function draw() {
+      const cls = new Map(classes().map((c) => [c.key, c]));
+      const rows = chosen();
+      layer.clearLayers();
+      // the unrecorded go underneath
+      for (const missing of [true, false]) for (const r of rows) {
+        const c = cls.get(valueOf(r));
+        if (!c !== missing) continue;
+        const m = dots.get(r[0])!;
+        m.setStyle(c
+          ? { stroke: c.color === UNCLEAR, color: INK, weight: 1.2, fill: true, fillColor: c.color, fillOpacity: 0.88 }
+          : { stroke: true, color: NONE, weight: 1, fill: true, fillColor: '#ffffff', fillOpacity: 0.4 });
+        layer.addLayer(m);
+      }
+      drawLegend(); drawSummary(rows); drawProvinces(); drawCard(); save();
+    }
+
+    function drawLegend() {
+      $('legend').innerHTML = classes().map((c) => `<span><i style="background:${c.color};${c.color === UNCLEAR ? `border:1.2px solid ${INK}` : ''}"></i>${esc(c.label)}</span>`).join('')
+        + `<span><i style="border:1.2px solid ${NONE};background:#fff"></i>Not recorded</span>`;
+    }
+
+    /** Whether enough of a province's villages have an answer for its share to mean something. */
+    const complete = (p: string) => {
+      const rows = data.rows.filter((r) => r[4] === Number(p));
+      return rows.filter((r) => valueOf(r) !== '-').length / rows.length >= PATCHY;
+    };
+
+    /** Provinces with some answers for this service but mostly blanks. */
+    const patchyIn = () => Object.keys(data.provinces).filter((p) => p !== '10' && !complete(p) && data.rows.some((r) => r[4] === Number(p) && valueOf(r) !== '-'));
+    const names2 = (list: string[]) => list.map((p) => data.provinces[p]).join(' and ');
+
+    function drawSummary(rows: Row[]) {
+      const s = service(view.v);
+      // a province that left most villages blank would only add its "yes" answers, so it stays out of the overall share
+      const out = s && !view.p ? patchyIn() : [];
+      const known = rows.filter((r) => valueOf(r) !== '-' && !out.includes(String(r[4])));
+      const where = view.p ? ` in ${data.provinces[view.p]}` : '';
+      const [ak, aw] = view.a.split('.');
+      const cond = view.a ? ` ${aw === '1' ? 'with' : 'without'} “${service(ak)!.label.toLowerCase()}”` : '';
+      const head = `<b>${fmt(rows.length)} village${rows.length === 1 ? '' : 's'}</b>${cond}${where}. `;
+      const yes = known.filter((r) => valueOf(r) === '1').length;
+      const unclear = s ? known.filter((r) => valueOf(r) === '2').length : 0;
+      let text = '';
+      if (!known.length) text = `${fieldName()} is not recorded for ${rows.length ? 'any of them' : 'this choice'}.`;
+      else if (s && view.p && patchyIn().includes(String(view.p))) text = `Only ${fmt(known.length)} ${known.length === 1 ? 'has' : 'have'} an answer, and ${fmt(yes)} of those say${yes === 1 ? 's' : ''} “yes”: too few for a percentage.`;
+      else if (s) text = `${fmt(yes)} of the ${fmt(known.length)} with an answer ${s.yes} (${pct(yes, known.length)})${unclear ? `; for another ${fmt(unclear)} the source is unclear` : ''}${out.length ? `, leaving out ${names2(out)}, where most answers are missing` : ''}.`;
+      else if (category(view.v)) text = `${fmt(yes)} of the ${fmt(known.length)} on the map are in “${classes()[0].label}” (${pct(yes, known.length)}).`;
+      else if (view.v === 'pop') {
+        const v = known.map((r) => r[8]!).sort((a, b) => a - b);
+        text = `The median is ${fmt(Math.round((v[(v.length - 1) >> 1] + v[v.length >> 1]) / 2))} people; together they had ${fmt(v.reduce((a, b) => a + b, 0))}.`;
+      } else text = `${pct(known.filter((r) => valueOf(r) === '0').length, known.length)} lay below 202 m.`;
+      $('sum').innerHTML = head + text;
+    }
+
+    function drawProvinces() {
+      const s = service(view.v), cls = classes();
+      const list = Object.keys(data.provinces);
+      const patchy = s ? patchyIn() : [];
+      const word = names2(patchy);
+      // the question is printed per province only where it was put differently
+      const same = s && new Set(Object.values(s.asked).map((q) => q[0])).size === 1;
+      $('provs-title').innerHTML = `${esc(fieldName())}, by province${same ? ` <small lang="tr">${esc(s!.asked[1][0])}</small>` : ''}`;
+      $('note').textContent = [s?.note, category(view.v)?.note,
+        ...patchy.map((p) => BLANKS[p]), patchy.length ? `Don’t compare ${word} with the rest.` : ''].filter(Boolean).join(' ');
+      $('provs').innerHTML = list.map((p) => {
+        const rows = data.rows.filter((r) => r[4] === Number(p) && passes(r));
+        const count = (k: string) => rows.filter((r) => valueOf(r) === k).length;
+        const none = count('-'), known = rows.length - none;
+        const q = s?.asked[Number(p)];
+        const sub = s ? (p === '10' ? 'not surveyed' : known && !same ? `<span lang="tr">${esc(q![0])}</span>${q![1] ? `: ${esc(q![1])}` : ''}` : '') : '';
+        const parts = [...cls.map((c) => ({ n: count(c.key), label: c.label, css: `background:${c.color}`, none: '' })), { n: none, label: 'Not recorded', css: '', none: ' class="none"' }]
+          .filter((x) => x.n).map((x) => `<b${x.none} style="flex:${x.n} 0 0;${x.css}" title="${esc(x.label)}: ${fmt(x.n)} of ${fmt(rows.length)}"></b>`).join('');
+        const val = !rows.length ? 'no such villages' : !known ? 'not recorded'
+          : s || category(view.v) ? (s && !complete(p) ? `${fmt(count('1'))} “yes”<small>${fmt(none)} of ${fmt(rows.length)} blank</small>` : `${pct(count('1'), known)}<small>${fmt(count('1'))} of ${fmt(known)}</small>`)
+          : `${fmt(rows.length)}<small>villages</small>`;
+        return `<button type="button" class="mv__prov" data-p="${p}" aria-pressed="${view.p === Number(p)}"><span>${esc(data.provinces[p])}<small>${sub}</small></span><span class="mv__strip">${parts}</span><span class="mv__val">${val}</span></button>`;
+      }).join('');
+    }
+
+    function drawCard() {
+      const r = byId.get(view.id);
+      ring.remove();
+      if (!r) {
+        $('card').innerHTML = `<p class="mv__empty">Click a village, or find one by name, to read its whole record.</p>`;
+        return;
+      }
+      ring.setLatLng([r[3], r[2]]).addTo(map);
+      const [id, name, , , il, ilce, bck, ha, pop, hh, dist, reported, , , elev, flags] = r;
+      const off = '<dd class="off">not recorded</dd>';
+      const dd = (v: string | null) => (v === null ? off : `<dd>${v}</dd>`);
+      const sub = flags & FLAG.sub ? '' : data.subs[bck];
+      const place = [sub && sub !== 'Merkez' ? `${sub} subdistrict` : '', ilce ? `${data.districts[ilce]} district` : '', data.provinces[il]].filter(Boolean).join(', ');
+      const ANSWER: Record<string, string> = { 1: '<dd>yes</dd>', 0: '<dd>no</dd>', 2: '<dd>unclear</dd>', '-': off };
+      $('card').innerHTML = `<h3>${esc(titled(name))}</h3><p>${esc(place)}</p>`
+        + (flags & FLAG.position ? `<p class="mv__flag">Check the position: this point lies inside another province, more than 50 km from the rest of its district. It may be a different village of the same name.</p>` : '')
+        + `<h4>The village</h4><dl><dt>Population</dt>${dd(pop === null ? null : fmt(pop))}<dt>Households</dt>${dd(hh === null ? null : fmt(hh))}`
+        + `<dt>To the district center</dt>${dd(dist === null ? null : `${dist} km`)}<dt>Built-up area</dt><dd>${fmt(ha)} ha</dd></dl>`
+        + (dist === null ? '' : `<p class="mv__empty">Distance ${reported ? 'as the survey gave it' : 'measured in 2016, not from the survey'}.</p>`)
+        + (flags & FLAG.household ? `<p class="mv__flag">${hh ? `That is ${(pop! / hh).toFixed(1)} people per household, unusual enough to check against the source.` : 'No households but a population: check against the source.'}</p>` : '')
+        + (il === 10 ? '<h4>Survey</h4><p class="mv__empty">İstanbul’s villages were not in the surveys.</p>'
+          : `<h4>Survey, ${YEARS}</h4><dl>${SERVICES.map((s) => `<dt>${s.label}</dt>${ANSWER[answer(r, s.key)]}`).join('')}</dl>`)
+        + `<h4>Surroundings</h4><dl class="wide">${CATEGORIES.map((c) => `<dt>${c.label}</dt>${dd(c.classes.find((k) => k[0] === r[13][data.cats.indexOf(c.key)])?.[1] ?? null)}`).join('')}`
+        + `<dt>Elevation</dt>${dd(elev === null ? null : `${fmt(ELEVATION[elev - 1])}–${fmt(ELEVATION[elev])} m`)}</dl>`
+        + `<p class="mv__empty" style="margin-top:.8rem">Village ${id} in the dataset. Name spelled as recorded.</p>`;
+      $('card').scrollTop = 0;
+    }
+
+    function pick(id: number, fly = false) {
+      view.id = id;
+      const r = byId.get(id)!;
+      drawCard(); save();
+      // not animated: Leaflet drops a move that is asked for while it is still zooming
+      if (fly) map.setView([r[3], r[2]], Math.max(map.getZoom(), OUTLINE_ZOOM), { animate: false });
+    }
+
+    // --- the view in the address: #v=elktrk&p=4&id=123 ---
+    function save() {
+      const q = new URLSearchParams();
+      if (view.v !== START.v) q.set('v', view.v);
+      if (category(view.v)) q.set('c', view.c);
+      if (view.p) q.set('p', String(view.p));
+      if (view.a) q.set('a', view.a);
+      if (view.id) q.set('id', String(view.id));
+      const hash = q.toString();
+      // an address that is not ours, such as the link to the field guide, stays until the visitor changes something
+      if (hash || /^#(v|c|p|a|id)=/.test(location.hash)) history.replaceState(null, '', hash ? `#${hash}` : location.pathname + location.search);
+    }
+    function read() {
+      const q = new URLSearchParams(location.hash.slice(1));
+      const v = q.get('v') ?? '', a = q.get('a') ?? '', p = Number(q.get('p')), id = Number(q.get('id'));
+      Object.assign(view, START);
+      if (service(v) || category(v) || v === 'pop' || v === 'elev') view.v = v;
+      const cat = category(view.v);
+      if (cat) view.c = cat.classes.some((k) => k[0] === q.get('c')) ? q.get('c')! : cat.classes[0][0];
+      if (data.provinces[p]) view.p = p;
+      const [ak, aw] = a.split('.');
+      if (service(ak) && (aw === '0' || aw === '1')) view.a = a;
+      if (byId.has(id)) view.id = id;
+    }
+
+    // --- controls ---
+    const sel = { v: $<HTMLSelectElement>('var'), c: $<HTMLSelectElement>('class'), p: $<HTMLSelectElement>('prov'), a: $<HTMLSelectElement>('and') };
+    function sync() {
+      const cat = category(view.v);
+      sel.v.value = view.v; sel.p.value = String(view.p); sel.a.value = view.a;
+      $('class-box').hidden = !cat;
+      if (cat) { sel.c.replaceChildren(...cat.classes.map((k) => new Option(k[1], k[0]))); sel.c.value = view.c; }
+    }
+    function frame() {
+      const rows = view.p ? data.rows.filter((r) => r[4] === view.p && !(r[15] & FLAG.position)) : data.rows;
+      map.fitBounds(view.p ? boundsOf(rows) : home, { padding: [12, 12] });
+    }
+    sel.v.addEventListener('change', () => { view.v = sel.v.value; view.c = category(view.v)?.classes[0][0] ?? '1'; sync(); draw(); });
+    sel.c.addEventListener('change', () => { view.c = sel.c.value; draw(); });
+    sel.p.addEventListener('change', () => { view.p = Number(sel.p.value); draw(); frame(); });
+    sel.a.addEventListener('change', () => { view.a = sel.a.value; draw(); });
+    $('provs').addEventListener('click', (e) => {
+      const p = Number((e.target as HTMLElement).closest<HTMLElement>('[data-p]')?.dataset.p);
+      if (!p) return;
+      view.p = view.p === p ? 0 : p;
+      sync(); draw(); frame();
+      $('provs').querySelector<HTMLElement>(`[data-p="${p}"]`)?.focus();
+    });
+
+    const find = $<HTMLInputElement>('find'), hits = $('hits');
+    find.addEventListener('input', () => {
+      const q = fold(find.value.trim());
+      hits.hidden = q.length < 2;
+      if (hits.hidden) return;
+      const found = names.flatMap((nm, i) => { const at = nm.indexOf(q); return at < 0 ? [] : [[at ? 1 : 0, nm.length, i]]; }).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      hits.innerHTML = found.slice(0, 30).map(([, , i]) => {
+        const r = data.rows[i];
+        return `<li><button type="button" data-id="${r[0]}">${esc(titled(r[1]))} <small>${esc([data.districts[r[5]], data.provinces[r[4]]].filter(Boolean).join(', '))}</small></button></li>`;
+      }).join('') || '<li><small>No village by that name. Names are spelled as in the survey, sometimes differently from today.</small></li>';
+      if (found.length > 30) hits.insertAdjacentHTML('beforeend', `<li><small>and ${fmt(found.length - 30)} more; type a longer name</small></li>`);
+    });
+    hits.addEventListener('click', (e) => {
+      const id = Number((e.target as HTMLElement).closest<HTMLElement>('[data-id]')?.dataset.id);
+      if (!id) return;
+      hits.hidden = true; find.value = titled(byId.get(id)![1]);
+      // a village the filters hide would be ringed with no dot under it
+      if (!chosen().some((r) => r[0] === id)) { view.p = 0; view.a = ''; sync(); draw(); }
+      pick(id, true);
+    });
+    find.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); hits.querySelector<HTMLElement>('button')?.click(); }
+      if (e.key === 'Escape') hits.hidden = true;
+    });
+    document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.mv__find')) hits.hidden = true; });
+
+    const say = (t: string) => { $('said').textContent = t; setTimeout(() => { if ($('said').textContent === t) $('said').textContent = ''; }, 5000); };
+    $('csv').addEventListener('click', () => {
+      const rows = chosen();
+      const cell = (x: unknown) => { const s = x === null || x === undefined ? '' : String(x); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+      const WORD: Record<string, string> = { 1: 'yes', 0: 'no', 2: 'unclear', '-': '' };
+      const head = ['casenumber', 'village', 'province', 'district', 'longitude', 'latitude', 'population', 'households', 'district_center_km', 'distance_from', 'built_up_ha',
+        ...SERVICES.map((s) => s.label.toLowerCase().replace(/\W+/g, '_')), ...CATEGORIES.map((c) => c.label.toLowerCase().replace(/\W+/g, '_')), 'elevation_m', 'check'];
+      const body = rows.map((r) => [r[0], r[1], data.provinces[r[4]], data.districts[r[5]], r[2], r[3], r[8], r[9], r[10], r[10] === null ? '' : r[11] ? 'survey' : 'measured 2016', r[7],
+        ...SERVICES.map((s) => WORD[answer(r, s.key)]), ...CATEGORIES.map((c) => c.classes.find((k) => k[0] === r[13][data.cats.indexOf(c.key)])?.[1]),
+        r[14] === null ? '' : `${ELEVATION[r[14] - 1]}-${ELEVATION[r[14]]}`, [r[15] & FLAG.position ? 'position' : '', r[15] & FLAG.household ? 'household size' : ''].filter(Boolean).join('; ')]);
+      // the credit travels with the data, in a last column that a spreadsheet or a script can drop
+      const csv = '\ufeff' + [[...head, 'source'], ...body.map((b, i) => [...b, i ? '' : `${CITE} Codes replaced by words, coordinates and checks added at portfolio.kazoulidis.com.`])].map((l) => l.map(cell).join(',')).join('\r\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      a.download = `marmara-villages-${rows.length}.csv`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+      say(`${fmt(rows.length)} villages saved.`);
+    });
+    $('link').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(location.href); say('Link copied.'); } catch { say('Copy the address from the address bar.'); }
+    });
+    $('reset').addEventListener('click', () => { Object.assign(view, START); find.value = ''; sync(); draw(); map.fitBounds(home, { padding: [8, 8] }); });
+    window.addEventListener('hashchange', () => { if (/^#(v|c|p|a|id)=/.test(location.hash)) { read(); sync(); draw(); if (view.id) pick(view.id, true); else frame(); } });
+
+    read(); sync(); draw();
+    if (view.id) pick(view.id, true); else if (view.p) frame();
+  }
+</script>
