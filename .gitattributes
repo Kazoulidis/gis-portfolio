@@ -23,3 +23,4 @@
 *.jpeg binary
 *.webp binary
 *.pdf  binary
+*.bin  binary
