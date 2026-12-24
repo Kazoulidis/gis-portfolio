@@ -34,8 +34,8 @@ const projects = defineCollection({
     // Keep these to about eight: the list shows ten, and the build stops if
     // more than ten are featured.
     featured: z.boolean().default(false),
-    // Puts a featured project ahead of the newer ones: 1 leads, 2 follows. The
-    // rest come after, newest first.
+    // Puts a project ahead of the newer ones, on the About page and in its own
+    // tab: 1 leads, 2 follows. The rest come after in their usual order.
     featuredOrder: z.number().optional(),
     // Which sub-tab this project appears under. The allowed values come from
     // `projectCategories` in src/site.ts; an unrecognised one fails the build

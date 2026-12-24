@@ -1,6 +1,6 @@
 ---
 title: 'A Sentinel-2 Ground Segment in Miniature: ESA''s Zarr Products over Thessaloniki'
-summary: 'Four months of Sentinel-2 over the Axios delta and Thessaloniki, read from ESA''s new EOPF Zarr products and run through the steps of a ground segment: ingest with lineage, product QA against the specification, a check of the migration from Zarr v2 to Zarr3, monthly cloud-free composites, a STAC catalog with checksums, and a release gate in pytest. The pixels survive the migration bit for bit. The catalogs do less well: one still serves a superseded product with 1.8 million pixels of lost data, its sun elevations are zenith angles, and 10 products are missing.'
+summary: 'Can ESA''s new Sentinel-2 format be trusted? I checked four months of images over Thessaloniki. The pixels are identical in both versions of the format, but the catalogs have wrong sun angles, 10 missing products and one outdated image with 1.8 million damaged pixels.'
 date: 2026-12-04
 category: 'other'
 fields: ['remote-sensing']

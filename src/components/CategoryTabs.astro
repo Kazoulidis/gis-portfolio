@@ -46,7 +46,7 @@ const fields = projectFields.filter((field) => published.some((project) => proje
   }
   </div>
 </nav>
-<nav class="subnav subnav--fields" aria-label="Areas of study">
+<nav class="subnav subnav--fields" aria-label="Areas of study" data-area-tabs>
   <span class="subnav__label">Area:</span>
   <div class="subnav__links">
   {
@@ -62,3 +62,12 @@ const fields = projectFields.filter((field) => published.some((project) => proje
   }
   </div>
 </nav>
+
+<script is:inline>
+  // On a phone the areas scroll sideways: bring the current one into view.
+  (() => {
+    const row = document.querySelector('[data-area-tabs] .subnav__links');
+    const current = row?.querySelector('[aria-current]');
+    if (current) row.scrollLeft = current.offsetLeft - row.offsetLeft - 24;
+  })();
+</script>

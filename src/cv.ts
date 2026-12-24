@@ -12,6 +12,10 @@
 export const summary =
   "Spatial Planning and Development Engineer (5-year integrated master's, MSc equivalent, Aristotle University of Thessaloniki) who processes, checks and maps geospatial data in Python, QGIS and ArcGIS Pro. Projects cover satellite imagery, radar ground movement (InSAR), GNSS, multibeam bathymetry and interactive web maps, checked against independent sources where possible. Author of GRAVEL, a method that places road emissions on individual road segments, presented at a scientific conference. Experience in EU research projects and census fieldwork. EU citizen, category B driver's license. Greek (native), English (C2, ECPE), German (A2).";
 
+/** The shorter paragraph at the top of the About page. The full summary is in the PDF. */
+export const intro =
+  "I process, check and map geospatial data in Python, QGIS and ArcGIS Pro, from satellite imagery and radar to GNSS, bathymetry and interactive web maps. I developed GRAVEL, a method that places road emissions on individual road segments, and presented it at a scientific conference. EU citizen with a five-year integrated master's (MSc equivalent) from the Aristotle University of Thessaloniki.";
+
 /** Newest first. */
 export const roles = [
   {

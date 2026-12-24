@@ -13,8 +13,8 @@ image: '/images/gravel-demo-wide.webp'
 imageFull: '/images/gravel-demo-full.webp'
 imageLabel: 'The web app'
 imageAlt: 'The GRAVEL web app: the run monitor showing the pipeline as a diagram of stages from the road network and TomTom report through traffic, vehicle classes and emission bounds to the uncertainty per road, each marked done or reused, beside a table of the stages and how long each took'
-thumbnail: '/images/gravel-demo-square.webp'
-thumbnailAlt: 'The GRAVEL pipeline as a diagram of stages, from speeds on roads and traffic per road to the central estimate and uncertainty'
+thumbnail: '/images/gravel-london-square.webp'
+thumbnailAlt: 'The roads of London shaded by their CO2 per kilometer: pale orange side streets and dark red main roads around the empty curve of the Thames'
 links:
   - label: 'Live demo: gravel.kazoulidis.com'
     href: 'https://gravel.kazoulidis.com'
@@ -29,8 +29,7 @@ dataSource:
 
 **[Open the live demo](https://gravel.kazoulidis.com)**
 
-> **Work in progress.** GRAVEL is still being developed: the method, its validation
-> and the demo are changing, and some parts of the demo may not work yet.
+GRAVEL is still being developed, so the figures below may change as the method improves.
 
 Emission inventories such as CAMS give road-transport emissions per grid cell,
 about 10 km across. Air-quality and planning work needs them on the roads
@@ -44,9 +43,38 @@ The only input a user provides is a TomTom Traffic Stats report for the study
 area. Every other input is public: the CAMS inventory, the Overture Maps road
 network, national inventory tables, and traffic counts.
 
-GRAVEL continues my [diploma thesis](https://ikee.lib.auth.gr/record/374793),
+GRAVEL continues my [diploma thesis](/projects/school-diploma-thesis-emissions-downscaling),
 which did the same for Thessaloniki from taxi GPS records. I presented it at
 the 2nd Scientific Conference on Spatial Planning and Development (ΕΣΧΣΑ 2026).
+
+## Results so far
+
+I have run GRAVEL for **39 cities on five continents** and for all of Greece, for July 2026. Twelve
+of the cities, from Thessaloniki and London to Delhi and São Paulo, are the main case studies. The
+other 27, in the United States, France, Germany and the Netherlands, are there to compare the method
+with other emission maps. The traffic model learns from public counts in **49 countries**.
+
+<figure>
+  <img src="/images/gravel-london-co2.webp" alt="Map of London and its surroundings with every road shaded by its CO2 per kilometer per day: side streets pale orange at about 0.01 tonnes, main roads red, and the motorways and the M25 ring darkest at more than 1 tonne" width="1400" height="1562" loading="lazy" />
+  <figcaption>Road CO₂ on 843,112 road segments in and around London, July 2026.</figcaption>
+</figure>
+
+London is a good test, because the city keeps its own detailed emission inventory. The table shows
+how much of the road CO₂ each method puts in the wrong square kilometer, compared with that inventory:
+
+| Method | In the wrong km² |
+| --- | --- |
+| CAMS, as published | 38% |
+| Shared by road length | 35% |
+| Shared by road length and GRAVEL's traffic | 10% |
+| **GRAVEL** | **14%** |
+| **GRAVEL, without any UK data** | **25%** |
+
+- **The last row is the fairest test.** The London inventory uses some of the same traffic counts as
+  GRAVEL, so I ran it again without any UK data, as if London had none of its own.
+- **Traffic alone comes closer than the full method.** GRAVEL also accounts for speed and cold
+  starts. Its traffic estimate is still too high on slow roads and too low on fast ones, and
+  adjusting for speed makes that error larger. Better traffic estimates are the next step.
 
 ## The pipeline
 

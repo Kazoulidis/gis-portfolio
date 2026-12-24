@@ -5,6 +5,7 @@ import PinIcon from '../components/PinIcon.astro';
 import { site, projectCategories, projectsHref } from '../site';
 import {
   summary,
+  intro,
   roles,
   degrees,
   conferences,
@@ -15,7 +16,7 @@ import {
   plainTitle,
 } from '../cv';
 import { getCollection } from 'astro:content';
-import { isInList, isListed, untilPublic } from '../projects';
+import { byFeaturedOrder, isInList, isListed, untilPublic } from '../projects';
 
 // The newest work, whatever it happens to be - not a hand-picked list, so this
 // stays current on its own as projects are added. Categories opt in via the
@@ -46,10 +47,7 @@ const candidates = (
       isInList({ data }) && Boolean(data.thumbnail) && homepageCategories.includes(data.category),
   )
 ).sort((a, b) => madeOn(b).valueOf() - madeOn(a).valueOf());
-const rank = ({ data }: { data: { featuredOrder?: number } }) => data.featuredOrder ?? Infinity;
-const featured = candidates
-  .filter((entry) => entry.data.featured)
-  .sort((a, b) => (rank(a) === rank(b) ? 0 : rank(a) - rank(b)));
+const featured = candidates.filter((entry) => entry.data.featured).sort(byFeaturedOrder);
 const featuredListed = featured.filter(isListed).length;
 // Any beyond ten would drop off the list without a word.
 if (featuredListed > SHOWN) {
@@ -127,7 +125,7 @@ const fullDate = (d: Date) =>
         </div>
       </div>
 
-      <p class="lede">{summary}</p>
+      <p class="lede">{intro}</p>
 
       {
         site.cv && (

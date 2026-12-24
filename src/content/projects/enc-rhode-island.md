@@ -1,6 +1,6 @@
 ---
 title: 'Checking a Nautical Chart: Rhode Island in S-57 and S-102'
-summary: 'NOAA''s electronic navigational charts of Rhode Island, read from S-57 in Python and run through the checks a chart producer runs on the data and on its release; set against NOAA''s 2023 multibeam survey of the Sakonnet River; and the survey written out as an S-102 bathymetric surface. Four of the 49 cells turn out to be cancellations; in the Sakonnet the charted depths still come from a 1962 survey, and the new survey is deeper at 92% of them. NOAA''s own S-102 for the same cells, checked here too, already carries the new survey.'
+summary: 'NOAA''s electronic charts of Rhode Island, checked in Python the way a chart producer would. In the Sakonnet River the charts still use a 1962 survey, and NOAA''s 2023 survey is deeper at 92% of the charted depths. I also exported the new survey as an S-102 surface.'
 date: 2026-12-02
 category: 'other'
 fields: ['bathymetry', 'cartography']

@@ -72,12 +72,20 @@ export const projectYear = (project: Project) => project.data.date.getUTCFullYea
 export const yearsOf = (projects: Project[]) =>
   [...new Set(projects.map(projectYear))].sort((a, b) => b - a);
 
+/** Sorts projects with a `featuredOrder` first, lowest number leading; 0 for any other pair. */
+export const byFeaturedOrder = (a: Project, b: Project) => {
+  const [x, y] = [a, b].map(({ data }) => data.featuredOrder ?? Infinity);
+  return x === y ? 0 : x - y;
+};
+
 /** A category's projects in its display order. */
 export const sortForCategory = (projects: Project[], category: ProjectCategory) =>
-  [...projects].sort((a, b) =>
-    category.order === 'asc'
-      ? a.data.date.valueOf() - b.data.date.valueOf()
-      : b.data.date.valueOf() - a.data.date.valueOf(),
+  [...projects].sort(
+    (a, b) =>
+      byFeaturedOrder(a, b) ||
+      (category.order === 'asc'
+        ? a.data.date.valueOf() - b.data.date.valueOf()
+        : b.data.date.valueOf() - a.data.date.valueOf()),
   );
 
 /**

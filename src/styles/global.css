@@ -422,6 +422,32 @@ hr {
   white-space: nowrap;
 }
 
+/* On a phone the eleven areas filled a screen before the first project, so they
+   share one line that scrolls sideways. The links that run off the edge show
+   there is more. */
+@media (max-width: 40rem) {
+  .subnav--origin,
+  .subnav--fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .subnav--fields .subnav__links {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-right: calc(50% - 50vw);
+    padding-right: 1.5rem;
+  }
+
+  .subnav--fields .subnav__links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .subnav--fields a {
+    margin-bottom: 0;
+  }
+}
+
 /* Marks a draft on the dev server; production builds never contain one. */
 .draft-flag {
   display: inline-block;
