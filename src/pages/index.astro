@@ -46,9 +46,17 @@ const candidates = (
       isInList({ data }) && Boolean(data.thumbnail) && homepageCategories.includes(data.category),
   )
 ).sort((a, b) => madeOn(b).valueOf() - madeOn(a).valueOf());
-const featured = candidates.filter((entry) => entry.data.featured);
+const rank = ({ data }: { data: { featuredOrder?: number } }) => data.featuredOrder ?? Infinity;
+const featured = candidates
+  .filter((entry) => entry.data.featured)
+  .sort((a, b) => (rank(a) === rank(b) ? 0 : rank(a) - rank(b)));
+const featuredListed = featured.filter(isListed).length;
+// Any beyond ten would drop off the list without a word.
+if (featuredListed > SHOWN) {
+  throw new Error(`${featuredListed} projects are featured, but the About page shows ${SHOWN}.`);
+}
 const others = candidates.filter((entry) => !entry.data.featured);
-const newestListed = new Set(others.filter(isListed).slice(0, SHOWN - featured.filter(isListed).length));
+const newestListed = new Set(others.filter(isListed).slice(0, SHOWN - featuredListed));
 const recent = [...featured, ...others.filter((entry) => newestListed.has(entry) || !isListed(entry))];
 
 // The sidebar card switches between two sets of its own: the featured

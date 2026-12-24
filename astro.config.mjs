@@ -21,7 +21,7 @@ export default defineConfig({
   // /polygons (the day's prompt) is the short link printed on the Day 3 (2026)
   // sheet: the full project URL does not fit on one line at the sheet's 9 pt.
   redirects: {
-    '/projects': '/projects/30-day-map-challenge',
+    '/projects': '/projects/misc',
     '/polygons': '/projects/30dmc-2026-day-03-polygons',
   },
 

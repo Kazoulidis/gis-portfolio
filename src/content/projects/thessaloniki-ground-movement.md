@@ -1,6 +1,6 @@
 ---
 title: 'Ground Movement at Thessaloniki from Satellite Radar'
-summary: 'Vertical ground movement from 1,812 pairs of Sentinel-1 radar images, 2016 to 2023. The airport keeps sinking about 12 mm a year, while Kalochori, which was sinking too, stopped around 2020. Click the map to see the history of any point.'
+summary: 'Vertical ground movement from 1,812 pairs of Sentinel-1 radar images, 2016 to 2023. The airport sank about 12 mm a year over that time, while Kalochori, which was sinking too, stopped around 2020. Click the map to see the history of any point.'
 date: 2026-12-24
 featured: true
 category: 'misc'

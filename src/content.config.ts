@@ -31,7 +31,12 @@ const projects = defineCollection({
     created: z.coerce.date().optional(),
     // Pinned to the top of "Selected projects" on the About page, whatever its
     // date, so the surveying work stays in view after newer maps push it down.
+    // Keep these to about eight: the list shows ten, and the build stops if
+    // more than ten are featured.
     featured: z.boolean().default(false),
+    // Puts a featured project ahead of the newer ones: 1 leads, 2 follows. The
+    // rest come after, newest first.
+    featuredOrder: z.number().optional(),
     // Which sub-tab this project appears under. The allowed values come from
     // `projectCategories` in src/site.ts; an unrecognised one fails the build
     // rather than quietly hiding the project. Defaults to 'misc'.

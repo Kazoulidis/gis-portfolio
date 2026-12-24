@@ -61,6 +61,16 @@ export const site = {
  */
 export const projectCategories = [
   {
+    // The slug predates the label; it stays so that links to the page keep working.
+    slug: 'misc',
+    label: 'Main projects',
+    blurb: 'My larger research and personal projects.',
+    link: null,
+    order: 'desc',
+    homepage: true,
+    byYear: false,
+  },
+  {
     slug: '30-day-map-challenge',
     label: '30 Day Map Challenge',
     blurb:
@@ -77,15 +87,6 @@ export const projectCategories = [
     slug: 'school',
     label: 'School',
     blurb: 'Coursework, thesis work, and projects from my studies.',
-    link: null,
-    order: 'desc',
-    homepage: true,
-    byYear: false,
-  },
-  {
-    slug: 'misc',
-    label: 'Miscellaneous',
-    blurb: 'Everything else - client work, experiments, and one-off maps.',
     link: null,
     order: 'desc',
     homepage: true,
