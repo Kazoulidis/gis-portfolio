@@ -39,8 +39,8 @@ const projects = defineCollection({
     featuredOrder: z.number().optional(),
     // Which sub-tab this project appears under. The allowed values come from
     // `projectCategories` in src/site.ts; an unrecognised one fails the build
-    // rather than quietly hiding the project. Defaults to 'misc'.
-    category: z.enum(projectCategorySlugs).default('misc'),
+    // rather than quietly hiding the project. Defaults to 'other'.
+    category: z.enum(projectCategorySlugs).default('other'),
     // Areas of study (src/site.ts `projectFields`): any number, each a tab of its own.
     fields: z.array(z.enum(projectFieldSlugs)).default([]),
     // Free text: "Thessaloniki, Greece", "MSc thesis", "Client work".

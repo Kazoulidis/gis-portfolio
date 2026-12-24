@@ -3,7 +3,7 @@ title: 'Marmara Village Explorer: 4,021 Villages, 1967 and 1973'
 summary: 'An open dataset of 4,021 villages around the Sea of Marmara, put into plain words on an interactive map. Pick a service, a province or a village and see what the surveys of 1967 and 1973 recorded, how the question was asked, and where the answer is missing rather than “no”.'
 date: 2026-12-22
 featured: true
-category: 'misc'
+category: 'other'
 fields: ['society', 'culture']
 context: 'Personal project'
 draft: false

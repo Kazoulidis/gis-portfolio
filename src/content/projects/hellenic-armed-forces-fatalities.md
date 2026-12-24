@@ -3,7 +3,7 @@ title: 'Recorded Hellenic Armed Forces Fatalities by Birthplace'
 summary: 'Seventeen maps of where the Hellenic Armed Forces'' fallen were born, across sixteen conflicts from the founding of the Greek state in 1830 to the peacekeeping mission to Somalia in 1993.'
 date: 2026-08-21
 created: 2026-08-21
-category: 'misc'
+category: 'other'
 fields: ['society', 'culture']
 context: 'Personal project'
 tags: ['ArcGIS Pro', 'Leaflet', 'GDAL/OGR']

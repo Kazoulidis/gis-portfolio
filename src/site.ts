@@ -61,9 +61,8 @@ export const site = {
  */
 export const projectCategories = [
   {
-    // The slug predates the label; it stays so that links to the page keep working.
-    slug: 'misc',
-    label: 'Main projects',
+    slug: 'other',
+    label: 'Other',
     blurb: 'My larger research and personal projects.',
     link: null,
     order: 'desc',

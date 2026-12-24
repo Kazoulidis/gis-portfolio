@@ -5,7 +5,7 @@ date: 2026-10-06
 created: 2026-10-06
 featured: true
 featuredOrder: 1
-category: 'misc'
+category: 'other'
 fields: ['transport', 'energy-environment']
 context: 'Research · Sole author · Presented at the 2nd Scientific Conference on Spatial Planning and Development (ΕΣΧΣΑ 2026)'
 tags: ['Python', 'FastAPI', 'React', 'Docker', 'Emissions', 'CAMS', 'Overture Maps', 'TomTom', 'Monte Carlo']

@@ -21,7 +21,9 @@ export default defineConfig({
   // /polygons (the day's prompt) is the short link printed on the Day 3 (2026)
   // sheet: the full project URL does not fit on one line at the sheet's 9 pt.
   redirects: {
-    '/projects': '/projects/misc',
+    '/projects': '/projects/other',
+    // The tab's address before it was renamed.
+    '/projects/misc': '/projects/other',
     '/polygons': '/projects/30dmc-2026-day-03-polygons',
   },
 

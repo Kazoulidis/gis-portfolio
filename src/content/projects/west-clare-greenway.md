@@ -3,7 +3,7 @@ title: 'West Clare Greenway: 355 Plots Checked against the Order'
 summary: 'A land referencing check of a compulsory purchase order in Ireland: all 355 plots found on the signed maps, and every plot measured against its printed area. Fourteen areas differ by a factor of two or more, six of them by about ten.'
 date: 2026-12-23
 featured: true
-category: 'misc'
+category: 'other'
 fields: ['geodesy', 'transport']
 context: 'Personal project'
 draft: false
