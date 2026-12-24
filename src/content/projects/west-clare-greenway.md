@@ -32,6 +32,12 @@ downloads:
   - label: 'Plot table'
     href: '/downloads/west-clare-greenway-plots.csv'
     note: 'CSV · 38 kB'
+  - label: 'Query log'
+    href: '/downloads/west-clare-greenway-query-log.pdf'
+    note: 'PDF · 4 pages with maps · 2.2 MB'
+  - label: 'Sample plot plan, Lisdeen'
+    href: '/downloads/west-clare-greenway-plot-plan.pdf'
+    note: 'PDF · A4 at 1:1,000 · 688 kB'
 ---
 
 To build a greenway on the old West Clare Railway between Kilrush and Kilkee, Clare County
@@ -47,10 +53,11 @@ independent exercise, not work for the council.
   six of them by about ten. Together they are printed as 2.04 ha and measure 0.99 ha.
 - **One of them repeats its neighbor's figure.** Plot 225/226a.102 is printed with the same area as
   226a.101, but on the map it measures about a sixth of that.
-- **Most of the rest agree.** 294 plots match their printed areas, and without the fourteen the land
+- **Most of the rest agree.** 295 plots match their printed areas, and without the fourteen the land
   measures 25.92 ha against 26.06 ha in the order.
 
-I don't know why the fourteen differ; the table lists each one.
+I don't know why the fourteen differ. The query log records each one with a map, its evidence and a question,
+and the sample plot plan shows three of them over the registered parcels.
 
 ## How I checked it
 
@@ -59,6 +66,6 @@ the council's 2025 draft drawings of the same area, to within 0.7 m. I then trac
 around every plot, measured the area inside and compared it with the order. I looked at each of
 the fourteen again, on the map and in the order.
 
-The other 47 plots are marked as not settled. Most are tiny, or strips a meter or two wide, or share
+The other 46 plots are marked as not settled. Most are tiny, or strips a meter or two wide, or share
 a line too faint to follow, and a few differ by less than a factor of two. The order also names owners and
 occupiers; I left all names out.

@@ -155,13 +155,13 @@
 322d.103,permanent,Carrowncalla South,Private Road,Roads,7,0.0476,480,agrees,52.64239,-9.535512,
 322d.104,permanent,Carrowncalla South,Public Road,Roads,7,0.0689,695,agrees,52.642913,-9.541376,
 323a.101,permanent,Carrowncalla South,Abandoned Railway,Abandoned railway,7,0.5611,5652,agrees,52.640912,-9.533726,
-402a.101,permanent,Carrowncalla South,Abandoned Railway,Abandoned railway,7,0.2725,2752,agrees,52.638843,-9.530235,
+402a.101,permanent,Carrowncalla South,Abandoned Railway,Abandoned railway,7,0.2725,2750,agrees,52.638843,-9.530235,
 402a.102,permanent,Carrowncalla South,Abandoned Railway,Abandoned railway,7 8,0.1652,438,differs,52.637433,-9.527473,measured 438 ± 12 m²: printed 3.8 times too large
-402b.101,permanent,Carrowncalla South,Agricultural,Farmland,7 8,0.0019,,not settled,52.637983,-9.528496,
+402b.101,permanent,Carrowncalla South,Agricultural,Farmland,7 8,0.0019,18,agrees,52.637983,-9.528496,
 402b.102,permanent,Carrowncalla South,Agricultural,Farmland,8,0.0484,520,agrees,52.636478,-9.526369,
 402b.108,permanent,Carrowncalla South,Agricultural,Farmland,8,0.0041,36,agrees,52.635983,-9.525867,
 403a.101,permanent,Carrowncalla South,Abandoned Railway,Abandoned railway,7 8,0.0510,,not settled,52.637853,-9.528153,
-403b.101,permanent,Carrowncalla South,Agricultural,Farmland,7 8,0.0419,93,differs,52.637785,-9.528109,measured 93 ± 13 m²: printed 4.5 times too large
+403b.101,permanent,Carrowncalla South,Agricultural,Farmland,7 8,0.0419,96,differs,52.637785,-9.528109,measured 96 ± 11 m²: printed 4.4 times too large
 404a.101,permanent,Carrowncalla South,Hut,Other,7 8,0.0021,21,agrees,52.63709,-9.527004,
 404a.102,permanent,Carrowncalla South,Abandoned Railway,Abandoned railway,7 8,0.1218,1246,agrees,52.636821,-9.526676,
 408a.101,permanent,Carrowncalla South,Agricultural,Farmland,8,0.0440,442,agrees,52.63521,-9.524995,
