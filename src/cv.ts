@@ -10,7 +10,7 @@
 
 /** The summary paragraph at the top of the CV. */
 export const summary =
-  "Spatial Planning and Development Engineer (5-year integrated master's, MSc equivalent, Aristotle University of Thessaloniki) who processes, checks and maps geospatial data in Python, QGIS and ArcGIS Pro. Projects cover satellite imagery, GNSS, multibeam bathymetry and interactive web maps, checked against independent sources where possible. Author of GRAVEL, a method that places road emissions on individual road segments, presented at a scientific conference. Experience in EU research projects and census fieldwork. EU citizen, category B driver's license. Greek (native), English (C2, ECPE), German (A2).";
+  "Spatial Planning and Development Engineer (5-year integrated master's, MSc equivalent, Aristotle University of Thessaloniki) who processes, checks and maps geospatial data in Python, QGIS and ArcGIS Pro. Projects cover satellite imagery, radar ground movement (InSAR), GNSS, multibeam bathymetry and interactive web maps, checked against independent sources where possible. Author of GRAVEL, a method that places road emissions on individual road segments, presented at a scientific conference. Experience in EU research projects and census fieldwork. EU citizen, category B driver's license. Greek (native), English (C2, ECPE), German (A2).";
 
 /** Newest first. */
 export const roles = [
@@ -134,7 +134,8 @@ export const skills = [
       'Digital Terrain Models (DTM)',
       '3D modeling',
       'ESA SNAP',
-      'Sentinel-2 and MODIS',
+      'Sentinel-1 InSAR time series',
+      'Sentinel-2, Sentinel-3 and MODIS',
       'Copernicus satellite data',
     ],
   },
