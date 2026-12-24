@@ -27,7 +27,7 @@ dataSource:
   - label: 'Nevada Geodetic Laboratory - MIDAS velocities and daily station positions'
     href: 'https://geodesy.unr.edu/'
   - label: 'EUREF Permanent GNSS Network - TUC2 observations (via BKG)'
-    href: 'https://epncb.eu/'
+    href: 'https://epncb.oma.be/'
   - label: 'CODE (IGS MGEX) - multi-GNSS final orbits, clocks and biases'
     href: 'https://www.aiub.unibe.ch/research/code___analysis_center/'
   - label: 'IGS - antenna calibrations (igs20.atx)'

@@ -26,7 +26,7 @@ downloads:
     note: 'Cloud-Optimized GeoTIFF · EPSG:2100 · 2.5 MB'
   - label: 'Ground and tie points, with residuals'
     href: '/downloads/photogrammetry-philippi-points.csv'
-    note: 'CSV · 11 kB'
+    note: 'CSV · 10 kB'
   - label: 'Exposure stations, with their precision'
     href: '/downloads/photogrammetry-philippi-exposures.csv'
     note: 'CSV · 1 kB'
