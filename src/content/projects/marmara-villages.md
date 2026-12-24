@@ -1,6 +1,6 @@
 ---
 title: 'Marmara Village Explorer: 4,021 Villages, 1967 and 1973'
-summary: 'An interactive map of 4,021 villages around the Sea of Marmara, from the village surveys of 1967 and 1973: who had electricity, a school, a road or a telephone, and where the answer was never recorded.'
+summary: 'An open dataset of 4,021 villages around the Sea of Marmara, put into plain words on an interactive map. Pick a service, a province or a village and see what the surveys of 1967 and 1973 recorded, how the question was asked, and where the answer is missing rather than “no”.'
 date: 2026-12-22
 featured: true
 category: 'misc'
@@ -48,7 +48,11 @@ downloads:
 In 1967 and 1973 the provinces of Türkiye published yearbooks with a table of their
 villages: population, schools, roads, drinking water, telephones. Özlem Altınkaya Genel of
 the University of Groningen transcribed them for the Marmara Region and published them as
-open data. This explorer is an independent project built on that dataset.
+open data.
+
+The dataset comes as a map file and a table of codes, with Turkish field names. The explorer
+turns the codes into words, so anyone curious about a village can read its record in the
+browser. It is an independent project, not connected to the author or the university.
 
 ## A blank is not a “no”
 
@@ -56,9 +60,27 @@ The explorer keeps three answers apart: yes, no, and not recorded. In Çanakkale
 villages with an answer had a telephone, but only 43 of its 569 villages have an answer.
 The rest are drawn as empty circles, and the province is left out of the overall figure.
 
-The provinces also worded some questions differently. Bursa, Edirne and Kırklareli counted
-only water supplies *built by the state*, so their lower share is partly the wording. Each
-province's own question is shown next to its bar.
+## The same column, different questions
+
+Drinking water has almost no blanks, and still cannot be compared directly. Bursa, Edirne
+and Kırklareli counted only water supplies *built by the state*. Bilecik recorded a *new
+installation*. The rest asked simply about drinking water. Leaving out the unclear answers,
+33% of the villages in the first three provinces have a “yes”, against 70% in the others,
+and part of that gap may be the wording.
+
+The explorer shows each province's own question under its name, in Turkish and English, next
+to its bar.
+
+## Made to be reused
+
+- **The field guide** under the map gives each field's meaning, what to be careful about,
+  how many villages have a value, and its name in the original file.
+- **Every view has its own address.** The link holds the field, the filters and the village,
+  so a footnote can point to exactly what the reader should see.
+- **Downloads are in words.** The table has “yes”, “no” and “Farmland” instead of codes, the
+  original village numbers to join it back, and the citation inside the file.
+- **There is no server or database behind it.** The browser reads two small files, so there
+  is little to maintain once a project ends.
 
 ## Electrification of Marmara
 

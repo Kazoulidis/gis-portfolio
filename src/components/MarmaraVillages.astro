@@ -65,7 +65,7 @@ const have = (test: (r: Data['rows'][number]) => boolean) => share(data.rows.fil
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
 
-<details class="mv-guide" id="field-guide">
+<details class="mv-guide" id="field-guide" open>
   <summary>Field guide: what each field means</summary>
   <p>What each field means, in plain words. “Answered” is the share of the {n.toLocaleString('en-US')} villages with a value; the rest are blank in the dataset, which is not the same as “no”.</p>
   <div class="mv-guide__scroll" tabindex="0" role="region" aria-label="Field guide table">
@@ -151,7 +151,8 @@ const have = (test: (r: Data['rows'][number]) => boolean) => share(data.rows.fil
 <style>
   .mv-guide { margin: 1.5rem 0; }
   .mv-guide summary { cursor: pointer; font-weight: 600; width: fit-content; }
-  .mv-guide__scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: var(--radius); }
+  .mv-guide__scroll { overflow: auto; max-height: 27rem; border: 1px solid var(--rule); border-radius: var(--radius); }
+  .mv-guide thead th { position: sticky; top: 0; z-index: 1; background: var(--bg-surface); box-shadow: 0 1px 0 var(--rule); }
   .mv-guide table { border-collapse: collapse; width: 100%; min-width: 46rem; font-size: 0.85rem; }
   .mv-guide th, .mv-guide td { text-align: left; vertical-align: top; padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--rule); }
   .mv-guide tbody th { font-weight: 600; min-width: 8rem; }
@@ -160,7 +161,7 @@ const have = (test: (r: Data['rows'][number]) => boolean) => share(data.rows.fil
   .mv-guide td:nth-child(4) { font-variant-numeric: tabular-nums; }
   .mv-guide code { font-size: 0.8em; }
   .mv-guide__cite { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.8rem; }
-  @media print { .mv-guide__scroll { overflow: visible; border: 0; } }
+  @media print { .mv-guide__scroll { overflow: visible; max-height: none; border: 0; } }
 </style>
 
 <script>
