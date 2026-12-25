@@ -1,5 +1,5 @@
 ---
-title: 'GRAVEL: Road-Transport Emissions on Every Road Segment'
+title: 'GRAVEL: Global Road Allocation of Vehicle Emissions to Links'
 summary: 'A global method that places the CAMS road-transport emissions on every road segment, by vehicle class and gas, with uncertainty ranges. Presented at ΕΣΧΣΑ 2026. Try the live demo: choose a region and watch a run go through the pipeline.'
 date: 2026-10-06
 created: 2026-10-06
@@ -33,8 +33,7 @@ GRAVEL is still being developed, so the figures below may change as the method i
 
 Emission inventories such as CAMS give road-transport emissions per grid cell,
 about 10 km across. Air-quality and planning work needs them on the roads
-themselves. GRAVEL (Global Road Allocation of Vehicle Emissions to Links)
-shares each cell's emissions over every road segment in it, by vehicle class
+themselves. GRAVEL shares each cell's emissions over every road segment in it, by vehicle class
 (cars, light commercial vehicles, heavy vehicles and buses, motorcycles) and by
 gas (CO₂, CH₄, N₂O, and SO₂ as a total). Each road gets a monthly central value,
 a Monte Carlo range and an envelope of what the evidence allows.
