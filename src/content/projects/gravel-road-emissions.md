@@ -9,12 +9,14 @@ category: 'other'
 fields: ['transport', 'energy-environment']
 context: 'Research · Sole author · Presented at the 2nd Scientific Conference on Spatial Planning and Development (ΕΣΧΣΑ 2026)'
 tags: ['Python', 'FastAPI', 'React', 'Docker', 'Emissions', 'CAMS', 'Overture Maps', 'TomTom', 'Monte Carlo']
-image: '/images/gravel-demo-wide.webp'
-imageFull: '/images/gravel-demo-full.webp'
-imageLabel: 'The web app'
-imageAlt: 'The GRAVEL web app: the run monitor showing the pipeline as a diagram of stages from the road network and TomTom report through traffic, vehicle classes and emission bounds to the uncertainty per road, each marked done or reused, beside a table of the stages and how long each took'
 thumbnail: '/images/gravel-london-square.webp'
-thumbnailAlt: 'The roads of London shaded by their CO2 per kilometer: pale orange side streets and dark red main roads around the empty curve of the Thames'
+thumbnailAlt: 'The roads of central London shaded by their CO2 per kilometer over a gray OpenStreetMap base map: pale orange side streets and dark red main roads around the curve of the Thames'
+pdf:
+  src: '/downloads/gravel-abstract-en.pdf'
+  label: 'Abstract, updated December 2026 (PDF)'
+map: '/data/gravel-cities.json'
+mapComponent: 'gravel-cities'
+mapCaption: 'Road CO₂ in the twelve main cities, July 2026. Pick a city, then switch to the original CAMS grid to see what GRAVEL starts from. The dashed line is the study area. Click the map to zoom with the wheel.'
 links:
   - label: 'Live demo: gravel.kazoulidis.com'
     href: 'https://gravel.kazoulidis.com'
@@ -23,6 +25,8 @@ dataSource:
     href: 'https://eccad.sedoo.fr/'
   - label: 'Overture Maps Foundation - transportation (road segments)'
     href: 'https://overturemaps.org/'
+  - label: 'OpenStreetMap contributors - base map'
+    href: 'https://www.openstreetmap.org/copyright'
   - label: 'TomTom Traffic Stats - speeds per road for the study area (the user''s own report)'
     href: 'https://www.tomtom.com/products/traffic-stats/'
 ---
@@ -54,8 +58,8 @@ other 27, in the United States, France, Germany and the Netherlands, are there t
 with other emission maps. The traffic model learns from public counts in **49 countries**.
 
 <figure>
-  <img src="/images/gravel-london-co2.webp" alt="Map of London and its surroundings with every road shaded by its CO2 per kilometer per day: side streets pale orange at about 0.01 tonnes, main roads red, and the motorways and the M25 ring darkest at more than 1 tonne" width="1400" height="1562" loading="lazy" />
-  <figcaption>Road CO₂ on 843,112 road segments in and around London, July 2026.</figcaption>
+  <img src="/images/gravel-twelve-cities.webp" alt="Twelve small maps at the same scale, one for each main city, with every road shaded by its CO2 per kilometer per day: side streets pale orange, main roads red and the busiest motorways darkest" width="1600" height="2400" loading="lazy" />
+  <figcaption>The twelve main cities at the same scale and colors, July 2026. Each square is 30 km across. Gray is outside the study area.</figcaption>
 </figure>
 
 London is a good test, because the city keeps its own detailed emission inventory. The table shows

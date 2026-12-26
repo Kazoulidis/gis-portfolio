@@ -1,0 +1,35 @@
+---
+/**
+ * A PDF on the page, folded away until the reader opens it. The file is fetched only then, by the script: loading="lazy" alone still
+ * fetches it inside a closed <details>. Phones often cannot show a PDF in a page, so the link under it stays.
+ */
+interface Props {
+  src: string;
+  label: string;
+}
+const { src, label } = Astro.props;
+---
+
+<details class="pdf">
+  <summary>{label}</summary>
+  <iframe data-src={`${src}#navpanes=0&view=FitH`} title={label}></iframe>
+  <p><a href={src} target="_blank" rel="noopener">Open the PDF in a new tab</a></p>
+</details>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('.pdf').forEach((d) => d.addEventListener('toggle', () => {
+    const frame = d.querySelector('iframe')!;
+    if (d.open && !frame.src) frame.src = frame.dataset.src!;
+  }));
+</script>
+
+<style>
+  .pdf { margin: 2rem 0; max-width: none; }
+  .pdf summary { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); cursor: pointer; list-style: none; }
+  .pdf summary::-webkit-details-marker { display: none; }
+  .pdf summary::before { content: ''; width: 0.4rem; height: 0.4rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform 0.15s; }
+  .pdf[open] summary::before { transform: rotate(45deg) translate(-0.1rem, -0.1rem); }
+  .pdf summary:hover { color: var(--accent); }
+  .pdf iframe { display: block; width: 100%; height: min(85vh, 900px); margin-top: 0.5rem; border: 1px solid var(--rule); border-radius: var(--radius); background: #fff; }
+  .pdf p { margin: 0.4rem 0 0; font-size: 0.85rem; }
+</style>

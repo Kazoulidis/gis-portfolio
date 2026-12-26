@@ -3,6 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectMap from '../../components/ProjectMap.astro';
 import ZoomableImage from '../../components/ZoomableImage.astro';
+import PdfViewer from '../../components/PdfViewer.astro';
 import HexbinPointMap from '../../components/HexbinPointMap.astro';
 import RailwayMap from '../../components/RailwayMap.astro';
 import ProtectedAreasMap from '../../components/ProtectedAreasMap.astro';
@@ -43,6 +44,7 @@ import ShakingMap from '../../components/ShakingMap.astro';
 import MarmaraVillages from '../../components/MarmaraVillages.astro';
 import GreenwayPlots from '../../components/GreenwayPlots.astro';
 import GroundMovement from '../../components/GroundMovement.astro';
+import GravelCities from '../../components/GravelCities.astro';
 import { projectCategories } from '../../site';
 import { hasPage, isPublic } from '../../projects';
 import { challengePrompt, plainTitle } from '../../cv';
@@ -94,6 +96,7 @@ const CUSTOM_MAPS: Record<string, (props: any) => any> = {
   'marmara-villages': MarmaraVillages,
   'greenway-plots': GreenwayPlots,
   'ground-movement': GroundMovement,
+  'gravel-cities': GravelCities,
 };
 
 // Challenge drafts get their page too: unlisted, reachable by link but kept off
@@ -197,6 +200,8 @@ const formattedDate = date.toLocaleDateString('en-GB', {
         <ZoomableImage src={image} full={project.data.imageFull} alt={imageAlt ?? ''} label={project.data.imageLabel} />
       )
     }
+
+    {project.data.pdf && <PdfViewer {...project.data.pdf} />}
 
     {
       CustomMap && (map || layers) ? (

@@ -1,0 +1,116 @@
+---
+/**
+ * Road CO2 of GRAVEL's twelve main cities over OpenStreetMap, with the CAMS grid it starts from.
+ *
+ * `src`: gravel-cities.json, written by Datasets/Other/GRAVEL_City_Maps/prep/data.py: outline, CAMS cells and figures of each city. The
+ * roads are pictures, public/data/gravel/<city>/<zoom>/<x>_<y>.webp (prep/tiles.py), 512 px for a 256 px tile, zooms 9 to 12.
+ */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+interface Props {
+  src: string;
+  caption?: string;
+}
+const { src, caption } = Astro.props;
+const cities: { id: string; name: string }[] = JSON.parse(readFileSync(join(process.cwd(), 'public', src), 'utf8'));
+---
+
+<figure class="map-figure">
+  <div class="gc" data-gc data-src={src}>
+    <div class="gc__bar">
+      <fieldset><legend>City</legend>{cities.map((c, i) => <button type="button" data-gc-city={c.id} aria-pressed={i === 0 ? 'true' : 'false'}>{c.name}</button>)}</fieldset>
+      <fieldset><legend>CO₂ shown as</legend><button type="button" data-gc-show="roads" aria-pressed="true">GRAVEL roads</button><button type="button" data-gc-show="cells" aria-pressed="false">Original CAMS grid</button></fieldset>
+      <fieldset><legend>Background</legend><button type="button" data-gc-base aria-pressed="true">OpenStreetMap</button></fieldset>
+    </div>
+    <div class="gc__map" data-gc-map role="application" aria-label="Map of road CO2 in twelve cities"></div>
+    <div class="gc__legend">
+      <span class="gc__scale" data-gc-legend="roads">0.01<i aria-hidden="true"></i>3 or more tonnes of CO₂ per km of road per day</span>
+      <span class="gc__scale" data-gc-legend="cells" hidden>0.3<i aria-hidden="true"></i>10 or more tonnes of CO₂ per km² per day</span>
+    </div>
+    <p class="gc__line" data-gc-line aria-live="polite"></p>
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style is:global>
+  /* global: Leaflet and the script write into these elements */
+  .gc__bar { display: flex; flex-wrap: wrap; gap: 0.7rem 1.6rem; margin-bottom: 0.8rem; font-size: 0.85rem; }
+  .gc__bar fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .gc__bar legend { padding: 0; margin-bottom: 0.25rem; color: var(--text-muted); }
+  .gc__bar button { font: inherit; cursor: pointer; padding: 0.3rem 0.65rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--bg-surface); color: var(--text); }
+  .gc__bar button:hover { background: var(--bg-subtle); }
+  .gc__bar button[aria-pressed='true'] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 600; }
+  .gc__map { height: 620px; z-index: 0; background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); }
+  /* OpenStreetMap's own colors would fight the roads: gray and faded */
+  .gc__map .gc__osm { filter: grayscale(1) contrast(0.85) brightness(1.08); opacity: 0.6; }
+  .gc__legend { margin-top: 0.6rem; font-size: 0.8rem; }
+  .gc__scale { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; }
+  .gc__scale[hidden] { display: none; }
+  .gc__scale i { width: 11rem; height: 0.8rem; background: linear-gradient(90deg, #f9cfae, #f4a582 25%, #dd6b4d 50%, #b0281f 75%, #5c0a14); }
+  .gc__line { margin: 0.5rem 0 0; max-width: none; font-size: 0.9rem; }
+  .gc__tip { font: 0.8rem var(--font-sans); }
+  @media (max-width: 52rem) { .gc__map { height: 430px; } }
+</style>
+
+<script>
+  import * as L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+  import { whenNear } from '../lazy';
+
+  type City = { id: string; name: string; country: string; roads: number; tonnes: number; mainKm: number; mainCo2: number; area: [number, number][]; cells: [number, number, number][] };
+  const RAMP = [[249, 207, 174], [244, 165, 130], [221, 107, 77], [176, 40, 31], [92, 10, 20]];
+  // log scale, 0.3 to 10 tonnes per km2 a day
+  const color = (v: number) => {
+    const t = Math.min(Math.max(Math.log(v / 0.3) / Math.log(10 / 0.3), 0), 1) * 4, k = Math.min(Math.floor(t), 3);
+    return `rgb(${RAMP[k].map((c, i) => Math.round(c + (RAMP[k + 1][i] - c) * (t - k))).join(' ')})`;
+  };
+
+  const el = document.querySelector<HTMLElement>('[data-gc]');
+  if (el) whenNear(el.querySelector('[data-gc-map]')!, () => start(el));
+
+  async function start(root: HTMLElement) {
+    const res = await fetch(root.dataset.src!);
+    if (!res.ok) throw new Error(`${root.dataset.src}: ${res.status}`);
+    const cities: City[] = await res.json();
+    const map = L.map(root.querySelector<HTMLElement>('[data-gc-map]')!, { scrollWheelZoom: false, minZoom: 9, maxZoom: 14, zoomSnap: 0.5 });
+    map.attributionControl.addAttribution('CO₂: <a href="https://gravel.kazoulidis.com">GRAVEL</a>, from CAMS-GLOB-ANT v6.2 &middot; Roads: <a href="https://overturemaps.org/">Overture Maps</a>, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors');
+    const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, className: 'gc__osm' }).addTo(map);
+    L.control.scale({ imperial: false, position: 'topright' }).addTo(map);
+    map.on('click', () => map.scrollWheelZoom.enable());
+    map.on('mouseout', () => map.scrollWheelZoom.disable());
+
+    let city = cities[0], show = 'roads', shown = L.layerGroup().addTo(map);
+    const folder = root.dataset.src!.replace('gravel-cities.json', 'gravel');
+    const press = (list: NodeListOf<HTMLElement>, on: (b: HTMLElement) => boolean) => list.forEach((b) => b.setAttribute('aria-pressed', String(on(b))));
+    const cityButtons = root.querySelectorAll<HTMLElement>('[data-gc-city]'), showButtons = root.querySelectorAll<HTMLElement>('[data-gc-show]');
+
+    function draw() {
+      shown.clearLayers();
+      const outline = L.polygon(city.area, { color: '#23282d', weight: 1.5, dashArray: '5 4', fill: false, interactive: false });
+      if (show === 'roads') {
+        shown.addLayer(L.tileLayer(`${folder}/${city.id}/{z}/{x}_{y}.webp`, { minZoom: 9, maxNativeZoom: 12, maxZoom: 14, bounds: outline.getBounds().pad(-0.001), zIndex: 2 }));
+      } else {
+        for (const [x, y, v] of city.cells) {
+          shown.addLayer(L.rectangle([[y, x], [y + 0.1, x + 0.1]], { color: '#fff', weight: 1, fillColor: color(v), fillOpacity: 0.72 })
+            .bindTooltip(`${v < 1 ? v : v.toFixed(1)} tonnes of CO₂ per km² per day`, { sticky: true, className: 'gc__tip' }));
+        }
+      }
+      shown.addLayer(outline);
+      press(cityButtons, (b) => b.dataset.gcCity === city.id);
+      press(showButtons, (b) => b.dataset.gcShow === show);
+      root.querySelectorAll<HTMLElement>('[data-gc-legend]').forEach((l) => { l.hidden = l.dataset.gcLegend !== show; });
+      root.querySelector('[data-gc-line]')!.innerHTML = `<strong>${city.name}, ${city.country}:</strong> ${city.tonnes.toLocaleString('en-US')} tonnes of road CO₂ a day on ${city.roads.toLocaleString('en-US')} road segments. `
+        + `Motorways, trunk and primary roads are ${city.mainKm}% of the road length and carry ${city.mainCo2}% of the CO₂.`;
+    }
+    // not animated: the cities are thousands of kilometers apart
+    const go = () => map.fitBounds(L.latLngBounds(city.area), { padding: [6, 6], animate: false });
+    cityButtons.forEach((b) => b.addEventListener('click', () => { city = cities.find((c) => c.id === b.dataset.gcCity)!; go(); draw(); }));
+    showButtons.forEach((b) => b.addEventListener('click', () => { show = b.dataset.gcShow!; draw(); }));
+    root.querySelector('[data-gc-base]')!.addEventListener('click', (e) => {
+      const on = !map.hasLayer(osm); if (on) osm.addTo(map); else osm.remove();
+      (e.currentTarget as HTMLElement).setAttribute('aria-pressed', String(on));
+    });
+    go(); draw();
+  }
+</script>

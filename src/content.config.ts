@@ -121,6 +121,9 @@ const projects = defineCollection({
       .optional(),
     mapCaption: z.string().optional(),
 
+    // A PDF to read on the page, folded away until it is opened.
+    pdf: z.object({ src: z.string(), label: z.string() }).optional(),
+
     // Who produced the underlying data. Kept separate from `links` because
     // provenance is a credit, not a "see also" - in GIS work it is often the
     // first thing a knowledgeable reader looks for. `href` is optional; some
