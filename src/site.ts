@@ -17,8 +17,7 @@ export const site = {
   phone: '+30 697 385 7887',
   location: 'Thessaloniki, Greece',
   linkedin: 'https://www.linkedin.com/in/kazoulidis',
-  // No GitHub on the CV; the link hides itself while this is null.
-  github: null,
+  github: 'https://github.com/Kazoulidis',
   // Drop the file at public/cv.pdf, or set to null to hide the CV links.
   cv: '/cv.pdf',
   // Self-hosted Umami (in the portfolio stack on the VPS). The tracker is only
