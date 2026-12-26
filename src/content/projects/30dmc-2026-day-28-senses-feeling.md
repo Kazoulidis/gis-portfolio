@@ -6,6 +6,7 @@ created: 2026-11-26
 category: '30-day-map-challenge'
 fields: ['hazards']
 context: '#30DayMapChallenge 2026 · Day 28'
+cardText: '#30DayMapChallenge 2026 · The shaking each place in Greece should expect about once in 475 years'
 tags: ['ArcGIS Pro', 'Python', 'Leaflet', 'Earthquakes', 'Hazard']
 image: '/images/30dmc-2026-day-28-wide.webp'
 imageFull: '/images/30dmc-2026-day-28-full.webp'

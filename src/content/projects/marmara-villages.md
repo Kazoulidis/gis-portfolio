@@ -6,6 +6,7 @@ featured: true
 category: 'other'
 fields: ['society', 'culture']
 context: 'Personal project'
+cardText: 'Personal project · Pick a village and see what two surveys recorded about its schools, roads, water and telephones'
 draft: false
 tags: ['Historical GIS', 'Georeferencing', 'FAIR data', 'Data documentation', 'Spatial statistics', 'Python', 'GeoPandas', 'ArcGIS Pro', 'TypeScript', 'Leaflet']
 image: '/images/marmara-villages-wide.webp'

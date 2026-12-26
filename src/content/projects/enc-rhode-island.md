@@ -5,6 +5,7 @@ date: 2026-12-02
 category: 'other'
 fields: ['bathymetry', 'cartography']
 context: 'Personal project'
+cardText: 'Personal project · NOAA''s charts checked in Python and compared with a newer, often deeper survey'
 featured: true
 tags: ['Python', 'GDAL', 'S-57', 'S-100', 'S-102', 'Hydrography', 'Data validation', 'ArcGIS Pro', 'Leaflet']
 image: '/images/enc-rhode-island-wide.webp'

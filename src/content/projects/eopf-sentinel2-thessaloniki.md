@@ -5,6 +5,7 @@ date: 2026-12-04
 category: 'other'
 fields: ['remote-sensing']
 context: 'Personal project'
+cardText: 'Personal project · Four months of images in ESA''s new format, checked for errors in Python'
 featured: true
 tags: ['Python', 'Sentinel-2', 'Zarr', 'STAC', 'Cloud-Optimized GeoTIFF', 'Data validation', 'pytest', 'Earth observation', 'Leaflet']
 image: '/images/eopf-thessaloniki-wide.webp'

@@ -40,6 +40,9 @@ const projects = defineCollection({
     // How long the project stays in the About page's projects box, instead of
     // the usual 3 seconds.
     cardSeconds: z.number().positive().optional(),
+    // The small print under the title in that box, in place of `context`. About
+    // 100 characters, so the slides fill the same space.
+    cardText: z.string().max(130).optional(),
     // Which sub-tab this project appears under. The allowed values come from
     // `projectCategories` in src/site.ts; an unrecognised one fails the build
     // rather than quietly hiding the project. Defaults to 'other'.

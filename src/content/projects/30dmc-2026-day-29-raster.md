@@ -6,6 +6,7 @@ created: 2026-11-22
 category: '30-day-map-challenge'
 fields: ['remote-sensing', 'hazards']
 context: '#30DayMapChallenge 2026 · Day 29'
+cardText: '#30DayMapChallenge 2026 · Twenty-five fire seasons in Greece: which land burned, and on which slopes'
 tags: ['ArcGIS Pro', 'Python', 'Leaflet', 'Wildfire', 'Remote sensing']
 image: '/images/30dmc-2026-day-29-wide.webp'
 imageFull: '/images/30dmc-2026-day-29-full.webp'

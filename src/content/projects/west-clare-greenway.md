@@ -6,6 +6,7 @@ featured: true
 category: 'other'
 fields: ['geodesy', 'transport']
 context: 'Personal project'
+cardText: 'Personal project · An Irish land order checked against its nine signed maps: 14 printed areas do not match'
 draft: false
 tags: ['Land referencing', 'CPO', 'Irish Transverse Mercator', 'Georeferencing', 'Quality control', 'Python', 'GeoPandas', 'ArcGIS Pro', 'TypeScript', 'Leaflet']
 image: '/images/west-clare-greenway-wide.webp'

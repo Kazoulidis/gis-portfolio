@@ -7,6 +7,7 @@ created: 2026-10-24
 category: '30-day-map-challenge'
 fields: ['geodesy']
 context: '#30DayMapChallenge 2026 · Day 1'
+cardText: '#30DayMapChallenge 2026 · 212 GNSS stations show Crete moving 3 cm a year to the south-west'
 tags: ['ArcGIS Pro', 'RTKLIB', 'GNSS', 'PPP', 'Python']
 image: '/images/30dmc-2026-day-01-wide.webp'
 imageFull: '/images/30dmc-2026-day-01-full.webp'

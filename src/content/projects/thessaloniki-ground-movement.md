@@ -6,6 +6,7 @@ featured: true
 category: 'other'
 fields: ['remote-sensing', 'geodesy', 'hazards']
 context: 'Personal project'
+cardText: 'Personal project · From 2016 to 2023 the airport sank about 12 mm a year, seen from Sentinel-1'
 draft: false
 tags: ['InSAR', 'Sentinel-1', 'Time series', 'GNSS', 'Error analysis', 'Python', 'NumPy', 'SciPy', 'ArcGIS Pro', 'TypeScript', 'Leaflet']
 image: '/images/thessaloniki-ground-movement-wide.webp'

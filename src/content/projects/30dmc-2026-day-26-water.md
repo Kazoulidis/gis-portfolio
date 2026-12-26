@@ -7,6 +7,7 @@ featured: true
 category: '30-day-map-challenge'
 fields: ['bathymetry']
 context: '#30DayMapChallenge 2026 · Day 26'
+cardText: '#30DayMapChallenge 2026 · 105 million echo soundings turned into a detailed 3D model of the sea floor'
 tags: ['ArcGIS Pro', 'Python', 'Three.js', 'Bathymetry', 'Hydrography']
 image: '/images/30dmc-2026-day-26-wide.webp'
 imageFull: '/images/30dmc-2026-day-26-full.webp'

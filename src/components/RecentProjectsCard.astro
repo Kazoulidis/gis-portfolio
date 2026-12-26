@@ -57,7 +57,7 @@ const sets = [
                     decoding="async"
                   />
                   <span class="recent-card__title">{plainTitle(project.data.title)}</span>
-                  {project.data.context && <span class="recent-card__context">{project.data.context}</span>}
+                  {(project.data.cardText ?? project.data.context) && <span class="recent-card__context">{project.data.cardText ?? project.data.context}</span>}
                 </a>
               ))}
             </div>

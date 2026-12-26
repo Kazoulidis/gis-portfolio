@@ -5,6 +5,7 @@ date: 2026-11-30
 category: '30-day-map-challenge'
 fields: ['transport', 'cartography']
 context: '#30DayMapChallenge 2026 · Day 30'
+cardText: '#30DayMapChallenge 2026 · The metro as it runs today and as the 2040 plan would grow it'
 tags: ['Hand-drawn', 'Python', 'Georeferencing', 'Leaflet', 'Public transport']
 image: '/images/30dmc-2026-day-30-wide.webp'
 imageFull: '/images/30dmc-2026-day-30-full.webp'
