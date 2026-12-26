@@ -16,6 +16,7 @@ export const site = {
   // Shown on the Contact page only. `null` hides it.
   phone: '+30 697 385 7887',
   location: 'Thessaloniki, Greece',
+  locationMap: 'https://www.openstreetmap.org/#map=11/40.6403/22.9343',
   linkedin: 'https://www.linkedin.com/in/kazoulidis',
   github: 'https://github.com/Kazoulidis',
   // Drop the file at public/cv.pdf, or set to null to hide the CV links.
