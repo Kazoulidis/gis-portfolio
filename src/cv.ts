@@ -10,7 +10,7 @@
 
 /** The summary paragraph at the top of the CV. */
 export const summary =
-  "Spatial Planning and Development Engineer (5-year integrated master's, MSc equivalent, Aristotle University of Thessaloniki) who processes, checks and maps geospatial data in Python, QGIS and ArcGIS Pro. Projects cover satellite imagery, radar ground movement (InSAR), GNSS, multibeam bathymetry and interactive web maps, checked against independent sources where possible. Author of GRAVEL, a method that places road emissions on individual road segments, presented at a scientific conference. Experience in EU research projects and census fieldwork. EU citizen, category B driver's license. Greek (native), English (C2, ECPE), German (A2).";
+  "Spatial Planning and Development Engineer (5-year integrated master's, MSc equivalent, Aristotle University of Thessaloniki) who processes, checks and maps geospatial data in Python, QGIS and ArcGIS Pro. Projects cover satellite imagery, radar ground movement (InSAR), GNSS, multibeam bathymetry and interactive web maps, checked against independent sources where possible. Author of GRAVEL, a method that places road emissions on individual road segments, presented at a scientific conference. Experience in research projects and census fieldwork. EU citizen, category B driver's license. Greek (native), English (C2, ECPE), German (A2).";
 
 /** The shorter paragraph at the top of the About page. The full summary is in the PDF. */
 export const intro =
@@ -57,7 +57,7 @@ export const conferences: { date: string; title: string; org: string; body: stri
   {
     date: 'Oct 2026',
     title: 'Presenter',
-    org: '2nd Scientific Conference on Spatial Planning and Development (ESXSA2026)',
+    org: '2nd Scientific Conference on Spatial Planning and Development (ΕΣΧΣΑ 2026)',
     body: 'Presented the "GRAVEL" road emissions estimation methodology. A Python pipeline that places road emissions on every road segment, run for 39 cities on five continents and all of Greece, with traffic counts from 49 countries.',
     links: [
       { label: 'About GRAVEL', href: '/projects/gravel-road-emissions' },
@@ -124,7 +124,7 @@ export const skills = [
   },
   {
     heading: 'Surveying & Hydrography',
-    items: ['Total station, leveling and GNSS', 'GNSS processing (RTKLIB)', 'Multibeam processing and IHO S-44 checks', 'AutoCAD'],
+    items: ['Total station, leveling and GNSS (field exercises)', 'GNSS processing (RTKLIB)', 'Multibeam processing and IHO S-44 checks', 'AutoCAD'],
   },
   // Languages are their own section on the About page rather than a skills
   // group, so they are deliberately absent here.
