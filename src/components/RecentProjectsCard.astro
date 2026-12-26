@@ -4,7 +4,7 @@
  * projects, one at a time. Each slide links to its project page. Two buttons
  * under it switch between the featured projects and the most recent ones.
  *
- * Cycles every few seconds, pauses while the pointer or keyboard focus is on
+ * Cycles every few seconds (a project can ask for longer with `cardSeconds`), pauses while the pointer or keyboard focus is on
  * it or the tab is hidden, and never moves on its own for readers who ask for
  * reduced motion; the dots switch slides by hand either way. Without
  * JavaScript the first featured project shows and still links.
@@ -42,6 +42,7 @@ const sets = [
                   href={`/projects/${project.id}`}
                   aria-hidden={i === 0 ? undefined : 'true'}
                   tabindex={i === 0 && s === 0 ? undefined : -1}
+                  data-seconds={project.data.cardSeconds}
                   data-umami-event="recent-card"
                   data-umami-event-project={project.id}
                   data-umami-event-set={set.key}
@@ -103,7 +104,7 @@ const sets = [
 }
 
 <script>
-  const INTERVAL = 3000;
+  const SECONDS = 3;
 
   type Set = {
     root: HTMLElement;
@@ -111,6 +112,7 @@ const sets = [
     current: number;
     on: boolean;
     moves: boolean;
+    seconds: () => number;
     show: (index: number) => void;
   };
 
@@ -122,11 +124,14 @@ const sets = [
     let focused = false;
     let active: Set;
 
-    const stop = () => window.clearInterval(timer);
+    const stop = () => window.clearTimeout(timer);
     const start = () => {
       stop();
       if (active?.moves && !reduced && !hovered && !focused && !document.hidden)
-        timer = window.setInterval(() => active.show(active.current + 1), INTERVAL);
+        timer = window.setTimeout(() => {
+          active.show(active.current + 1);
+          start();
+        }, active.seconds() * 1000);
     };
 
     // One carousel per set; only the one on screen moves.
@@ -148,6 +153,7 @@ const sets = [
         current: 0,
         on: false,
         moves: slides.length > 1,
+        seconds: () => Number(slides[set.current].dataset.seconds) || SECONDS,
         show(index) {
           set.current = (index + slides.length) % slides.length;
           slides.forEach((slide, i) => {

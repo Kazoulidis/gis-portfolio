@@ -37,6 +37,9 @@ const projects = defineCollection({
     // Puts a project ahead of the newer ones, on the About page and in its own
     // tab: 1 leads, 2 follows. The rest come after in their usual order.
     featuredOrder: z.number().optional(),
+    // How long the project stays in the About page's projects box, instead of
+    // the usual 3 seconds.
+    cardSeconds: z.number().positive().optional(),
     // Which sub-tab this project appears under. The allowed values come from
     // `projectCategories` in src/site.ts; an unrecognised one fails the build
     // rather than quietly hiding the project. Defaults to 'other'.
