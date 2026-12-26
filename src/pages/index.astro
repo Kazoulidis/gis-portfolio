@@ -213,12 +213,14 @@ const fullDate = (d: Date) =>
           </article>
         ))
       }
+
+      {certifications.length > 0 && <h2 class="section">Certificates</h2>}
       {
         certifications.map((cert) => (
           <article class="entry">
             {cert.date ? <div class="entry__date">{cert.date}</div> : <div class="entry__date" />}
             <div class="entry__body">
-              <h3 class="entry__title">{cert.title}</h3>
+              <h3 class="entry__title">{cert.href ? <a href={cert.href} target="_blank" rel="noopener">{cert.title}</a> : cert.title}</h3>
               <p class="entry__org">{cert.org}</p>
             </div>
           </article>
@@ -253,14 +255,6 @@ const fullDate = (d: Date) =>
 
     <aside class="sidebar">
       <RecentProjectsCard featured={featured} recent={newest} shown={SHOWN} />
-      <h3>Contact</h3>
-      <ul>
-        <li><a href={`mailto:${site.email}`}>Email</a></li>
-        {site.linkedin && <li><a href={site.linkedin}>LinkedIn</a></li>}
-        {site.github && <li><a href={site.github}>GitHub</a></li>}
-        <li>{site.location}</li>
-      </ul>
-
       {
         skills.map((group) => (
           <>
@@ -273,6 +267,14 @@ const fullDate = (d: Date) =>
           </>
         ))
       }
+
+      <h3>Contact</h3>
+      <ul>
+        <li><a href={`mailto:${site.email}`}>Email</a></li>
+        {site.linkedin && <li><a href={site.linkedin}>LinkedIn</a></li>}
+        {site.github && <li><a href={site.github}>GitHub</a></li>}
+        <li><a href={site.locationMap}>{site.location}</a></li>
+      </ul>
     </aside>
   </div>
 

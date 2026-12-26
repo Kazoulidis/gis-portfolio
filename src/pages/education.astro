@@ -6,7 +6,7 @@ import { degrees, certifications } from '../cv';
 
 <BaseLayout
   title="Education"
-  description={`Education and certifications of ${site.name}.`}
+  description={`Education and certificates of ${site.name}.`}
 >
   <h1>Education</h1>
 
@@ -38,12 +38,12 @@ import { degrees, certifications } from '../cv';
   {
     certifications.length > 0 && (
       <>
-        <h2 class="section">Certifications & training</h2>
+        <h2 class="section">Certificates</h2>
         {certifications.map((cert) => (
           <article class="entry">
             {cert.date && <div class="entry__date">{cert.date}</div>}
             <div class="entry__body">
-              <h3 class="entry__title">{cert.title}</h3>
+              <h3 class="entry__title">{cert.href ? <a href={cert.href} target="_blank" rel="noopener">{cert.title}</a> : cert.title}</h3>
               <p class="entry__org">{cert.org}</p>
             </div>
           </article>

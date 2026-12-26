@@ -23,7 +23,7 @@ export const roles = [
     title: 'Research Associate',
     org: 'Urban and Regional Innovation Research Unit (URENIO)',
     points: [
-      'Collected and documented European policies regarding the green transition, digital transformation, and regional innovation for EU research project deliverables.',
+      'Collected and documented European policies regarding the green transition, digital transformation, and regional innovation for research project deliverables.',
       'Developed thematic maps and geospatial datasets, performing quality and consistency checks prior to final submission.',
     ],
   },
@@ -47,7 +47,7 @@ export const degrees = [
     body: '',
     points: [
       'Diploma Thesis: Achieved a 10/10 grade on the research of spatial downscaling of road transport emission grid data to road network level using GPS Floating Car Data (FCD) and Python.',
-      'Related Coursework: Achieved 10/10 grades in main GIS and spatial analysis modules, such as Geoinformatics Applications, Photogrammetry, Databases, Digital Design, and Urban Planning.',
+      'Related Coursework: Achieved 10/10 grades in Geoinformatics Applications, Databases, Photogrammetry, Statistics and Urban Planning.',
     ],
   },
 ];
@@ -71,11 +71,12 @@ export const conferences: { date: string; title: string; org: string; body: stri
  * proficiency certificate lives under Languages, where a reader looking for it
  * will actually be. Both pages hide the heading while this is empty.
  */
-export const certifications: { date: string; title: string; org: string }[] = [
+export const certifications: { date: string; title: string; org: string; href?: string }[] = [
   {
     date: 'Dec 2026',
     title: 'Fundamentals of Remote Sensing',
     org: 'NASA Applied Remote Sensing Training (ARSET) Program, certificate of completion',
+    href: '/downloads/nasa-arset-fundamentals-of-remote-sensing.pdf',
   },
 ];
 
@@ -96,64 +97,34 @@ export const interests = [
   },
 ];
 
-/** The sidebar groups, in the CV's order. */
+/** The sidebar groups, in the CV's order but for programming, which goes second here. Kept short: the projects show the rest. */
 export const skills = [
-  {
-    heading: 'Surveying, Geodesy & Hydrography',
-    items: [
-      'Total station and traversing',
-      'Leveling and trigonometric heighting',
-      'GNSS processing (RTKLIB)',
-      'GNSS PPP and station velocities',
-      'Handheld GPS field data collection',
-      'Multibeam bathymetry processing and IHO S-44 QC',
-      'Coordinate systems and transformations',
-      'Cadastral and land readjustment calculations (EGSA87)',
-      'AutoCAD',
-    ],
-  },
   {
     heading: 'GIS & Cartography',
     items: [
       'ArcGIS Pro',
       'QGIS',
       'GDAL/OGR',
-      'Raster and vector processing',
-      'Viewshed and terrain analysis',
-      'Network analysis',
-      'SWAN wave modeling',
+      'Network, terrain and viewshed analysis',
       'Map layout and symbology',
-      'Urban and regional planning, land-use surveys',
-    ],
-  },
-  {
-    heading: 'Photogrammetry & Remote Sensing',
-    items: [
-      'Agisoft Metashape',
-      'ERDAS Imagine',
-      'Aerial triangulation and orthophotos',
-      'Satellite image orthorectification and pan-sharpening',
-      'Supervised classification and NDVI',
-      'Point clouds',
-      'Digital Terrain Models (DTM)',
-      '3D modeling',
-      'ESA SNAP',
-      'Sentinel-1 InSAR time series',
-      'Sentinel-2, Sentinel-3 and MODIS',
-      'Copernicus satellite data',
+      'Urban and regional planning',
     ],
   },
   {
     heading: 'Programming & Data',
-    items: [
-      'Python (NumPy, SciPy, geopandas, shapely, rasterio, pyproj, GDAL, arcpy, scikit-learn, osmnx)',
-      'SQL and PostGIS',
-      'Data quality control',
-    ],
+    items: ['Python (geopandas, rasterio, shapely, NumPy, SciPy, scikit-learn)', 'SQL and PostGIS', 'Git', 'Data quality control'],
+  },
+  {
+    heading: 'Remote Sensing & Photogrammetry',
+    items: ['Sentinel-1 InSAR time series', 'Sentinel-2, Sentinel-3 and MODIS', 'ESA SNAP', 'ERDAS Imagine', 'Agisoft Metashape'],
   },
   {
     heading: 'Web & Tools',
-    items: ['Leaflet', 'MapLibre GL', 'three.js', 'WMS/WFS', 'Git', 'Docker', 'Linux', 'Nginx', 'Microsoft Office'],
+    items: ['Leaflet, MapLibre GL and three.js', 'WMS/WFS', 'Docker, Linux and Nginx', 'Microsoft Office'],
+  },
+  {
+    heading: 'Surveying & Hydrography',
+    items: ['Total station, leveling and GNSS', 'GNSS processing (RTKLIB)', 'Multibeam processing and IHO S-44 checks', 'AutoCAD'],
   },
   // Languages are their own section on the About page rather than a skills
   // group, so they are deliberately absent here.
