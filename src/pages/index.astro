@@ -9,7 +9,7 @@ import {
   roles,
   degrees,
   conferences,
-  certifications,
+  training,
   languages,
   interests,
   skills,
@@ -214,14 +214,14 @@ const fullDate = (d: Date) =>
         ))
       }
 
-      {certifications.length > 0 && <h2 class="section">Certificates</h2>}
+      {training.length > 0 && <h2 class="section">Training</h2>}
       {
-        certifications.map((cert) => (
+        training.map((course) => (
           <article class="entry">
-            {cert.date ? <div class="entry__date">{cert.date}</div> : <div class="entry__date" />}
+            {course.date ? <div class="entry__date">{course.date}</div> : <div class="entry__date" />}
             <div class="entry__body">
-              <h3 class="entry__title">{cert.href ? <a href={cert.href} target="_blank" rel="noopener">{cert.title}</a> : cert.title}</h3>
-              <p class="entry__org">{cert.org}</p>
+              <h3 class="entry__title">{course.href ? <a href={course.href} target="_blank" rel="noopener">{course.title}</a> : course.title}</h3>
+              <p class="entry__org">{course.org}</p>
             </div>
           </article>
         ))

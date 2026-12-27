@@ -67,16 +67,23 @@ export const conferences: { date: string; title: string; org: string; body: stri
 ];
 
 /**
- * Newest first. The date column is dropped when a date is empty. The English
+ * Courses, with "certificate" only where there is one. Newest first. The date
+ * column is dropped when a date is empty. The English
  * proficiency certificate lives under Languages, where a reader looking for it
  * will actually be. Both pages hide the heading while this is empty.
  */
-export const certifications: { date: string; title: string; org: string; href?: string }[] = [
+export const training: { date: string; title: string; org: string; href?: string }[] = [
   {
     date: 'Dec 2026',
     title: 'Fundamentals of Remote Sensing',
     org: 'NASA Applied Remote Sensing Training (ARSET) Program, certificate of completion',
     href: '/downloads/nasa-arset-fundamentals-of-remote-sensing.pdf',
+  },
+  {
+    date: 'Dec 2026',
+    title: 'Online Drone Training Course',
+    org: 'ESJF (European Jewish Cemeteries Initiative) with DroneUA, drone technology and photogrammetry',
+    href: 'https://esjf.thinkific.com/products/courses/course',
   },
 ];
 
