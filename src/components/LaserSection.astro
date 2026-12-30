@@ -20,16 +20,20 @@ const { src, caption } = Astro.props;
       <button type="button" data-ls-line="nassau" aria-pressed="false">Trinity College and Nassau Street</button>
       <button type="button" data-ls-line="long" aria-pressed="false">North to south, 950 m</button>
     </div>
-    <div class="ls__map" data-ls-map role="application" aria-label="Map of central Dublin with a line that can be moved to cut a cross-section"></div>
-    <div class="ls__profile">
-      <div class="ls__chart" data-ls-chart><p class="ls__soft" data-loading>Loading the laser heights…</p></div>
-      <p class="ls__read" data-ls-read aria-live="polite"></p>
-    </div>
-    <div class="ls__legend">
-      <span class="ls__soft">In the section:</span>
-      <span><i style="background:#b0492a"></i>ground</span><span><i style="background:#bdb8ae"></i>buildings, trees, vehicles</span><span><i style="background:#6f9fbd"></i>river</span><span><i style="background:#8d8373"></i>bridges</span>
-      <span class="ls__soft">On the map:</span>
-      <span><i class="ls__dot"></i>survey site, click for its error</span>
+    <div class="ls__main">
+      <div class="ls__map" data-ls-map role="application" aria-label="Map of central Dublin with a line that can be moved to cut a cross-section"></div>
+      <div class="ls__profile">
+        <div class="ls__chart" data-ls-chart><p class="ls__soft" data-loading>Loading the laser heights…</p></div>
+        <p class="ls__read" data-ls-read aria-live="polite"></p>
+        <div class="ls__legend">
+          <span class="ls__soft">In the section:</span>
+          <span><i style="background:#b0492a"></i>ground</span><span><i style="background:#bdb8ae"></i>buildings, trees, vehicles</span><span><i style="background:#6f9fbd"></i>river</span><span><i style="background:#8d8373"></i>bridges</span>
+        </div>
+        <div class="ls__legend">
+          <span class="ls__soft">On the map:</span>
+          <span><i class="ls__dot"></i>survey site, click for its error</span>
+        </div>
+      </div>
     </div>
   </div>
   {caption && <figcaption>{caption}</figcaption>}
@@ -41,13 +45,14 @@ const { src, caption } = Astro.props;
   .ls__bar button { font: inherit; cursor: pointer; padding: 0.3rem 0.65rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--bg-surface); color: var(--text); }
   .ls__bar button:hover { background: var(--bg-subtle); }
   .ls__bar button[aria-pressed='true'] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 600; }
-  .ls__map { height: 440px; z-index: 0; border: 1px solid var(--rule); border-radius: var(--radius) var(--radius) 0 0; background: var(--bg-subtle); }
-  .ls__profile { padding: 0.6rem 0.8rem; border: 1px solid var(--rule); border-top: 0; border-radius: 0 0 var(--radius) var(--radius); background: var(--bg-surface); }
+  .ls__main { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--bg-surface); }
+  .ls__map { aspect-ratio: 1; align-self: start; z-index: 0; background: var(--bg-subtle); }
+  .ls__profile { padding: 0.6rem 0.8rem; border-left: 1px solid var(--rule); }
   .ls__chart { min-height: 210px; touch-action: pan-y; }
   .ls__chart svg { display: block; width: 100%; height: 210px; }
   .ls__chart text { font: 11px var(--font-sans); fill: var(--text-muted); }
   .ls__chart text.ls__end { font-weight: 700; fill: var(--text); }
-  .ls__read { margin: 0.3rem 0 0; min-height: 2.7em; font-size: 0.85rem; }
+  .ls__read { margin: 0.3rem 0 0; min-height: 5.4em; font-size: 0.85rem; }
   .ls__soft { color: var(--text-muted); }
   .ls__map .ls__handle { display: grid; place-items: center; box-sizing: border-box; border: 2px solid #23232a; border-radius: 50%; background: #fff; color: #23232a; font: 700 13px var(--font-sans); cursor: grab; box-shadow: 0 1px 4px rgb(0 0 0 / 35%); }
   .ls__map .ls__handle:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -55,7 +60,10 @@ const { src, caption } = Astro.props;
   .ls__legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
   .ls__legend i { width: 1.2rem; height: 0.8rem; box-sizing: border-box; }
   .ls__legend i.ls__dot { width: 0.75rem; height: 0.75rem; border: 2px solid #fff; border-radius: 50%; background: #b02828; box-shadow: 0 0 0 1px #b02828; }
-  @media (max-width: 52rem) { .ls__map { height: 340px; } }
+  @media (max-width: 52rem) {
+    .ls__main { grid-template-columns: minmax(0, 1fr); }
+    .ls__profile { border-left: 0; border-top: 1px solid var(--rule); }
+  }
 </style>
 
 <script>
@@ -89,16 +97,23 @@ const { src, caption } = Astro.props;
     const chart = root.querySelector<HTMLElement>('[data-ls-chart]')!, read = root.querySelector<HTMLElement>('[data-ls-read]')!, frame = root.querySelector<HTMLElement>('[data-ls-map]')!;
 
     // positions on the map are meters east and north of the square's corner
-    const map = L.map(frame, { crs: L.CRS.Simple, scrollWheelZoom: false, zoomSnap: 0.25, minZoom: -2, maxZoom: 3, maxBounds: [[-150, -150], [size + 150, size + 150]] });
+    const map = L.map(frame, { crs: L.CRS.Simple, scrollWheelZoom: false, zoomSnap: 0, maxZoom: 3, maxBounds: [[0, 0], [size, size]], maxBoundsViscosity: 1, bounceAtZoomLimits: false });
     const square = L.latLngBounds([0, 0], [size, size]), at = ([e, n]: XY) => L.latLng(n - N0, e - E0);
-    map.fitBounds(square, { animate: false });                       // a view first: without one Leaflet does not draw the handles
+// the whole square is the furthest view out, whatever the size of the frame
+    const whole = () => map.fitBounds(square, { animate: false });
+    const fit = () => {
+      const out = !map.options.minZoom || map.getZoom() <= map.options.minZoom + 0.01;
+      map.options.minZoom = -5; map.invalidateSize({ animate: false }); const z = map.getBoundsZoom(square);
+      if (out) whole(); map.setMinZoom(z);
+    };
+    whole(); fit(); new ResizeObserver(fit).observe(frame);
     L.imageOverlay(`${stem}-map.webp`, square, { alt: 'Height of the ground in color, with buildings, trees and vehicles in relief' }).addTo(map);
     map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>').addAttribution('Laser points: <a href="https://doi.org/10.17609/N8MQ0N">Laefer et al. 2017</a>, CC BY 4.0');
     L.control.scale({ imperial: false, position: 'topright' }).addTo(map);
     map.on('click', () => map.scrollWheelZoom.enable()); map.on('mouseout', () => map.scrollWheelZoom.disable());
     const signed = (v: number) => `${Math.abs(v).toFixed(1)} cm ${v > 0 ? 'above' : 'below'}`;
     for (const s of meta.sites) L.circleMarker(at(s.xy), { radius: 7, color: '#fff', weight: 2, fillColor: '#b02828', fillOpacity: 1 }).addTo(map)
-      .bindPopup(`<b>${s.name}</b><br>The laser ground is ${signed(s.mean)} the surveyed heights, on average over ${s.points} points.`);
+      .bindPopup(`<b>${s.name}</b><br>The laser ground is ${signed(s.mean)} the surveyed heights, on average over ${s.points} points.`, frame.clientWidth < 400 ? { maxWidth: 116, closeButton: false } : {});
 
     const lines: Record<string, [XY, XY]> = { ...meta.lines, long: [[E0 + 470, N0 + 975], [E0 + 440, N0 + 25]] };
     const line = L.polyline([], { color: INK, weight: 3, interactive: false }).addTo(map), spot = L.circleMarker([0, 0], { radius: 6, color: '#fff', weight: 2, fillColor: INK, fillOpacity: 1, interactive: false });
@@ -154,8 +169,7 @@ const { src, caption } = Astro.props;
     };
     chart.addEventListener('pointermove', point); chart.addEventListener('pointerdown', point);
     function pick(name: string) {
-      const [a, b] = lines[name].map(at); A.setLatLng(a); B.setLatLng(b); buttons.forEach((o) => o.setAttribute('aria-pressed', String(o.dataset.lsLine === name))); draw();
-      map.fitBounds(L.latLngBounds([a, b]), { animate: false, padding: [40, 40], maxZoom: 1.5 });
+      const [a, b] = lines[name].map(at); A.setLatLng(a); B.setLatLng(b); buttons.forEach((o) => o.setAttribute('aria-pressed', String(o.dataset.lsLine === name))); draw(); whole();
     }
     buttons.forEach((b) => b.addEventListener('click', () => pick(b.dataset.lsLine!)));
     let width = chart.clientWidth; new ResizeObserver(() => { if (chart.clientWidth !== width) { width = chart.clientWidth; draw(); } }).observe(chart);
