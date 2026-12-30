@@ -1,0 +1,164 @@
+---
+/**
+ * One square kilometer of Dublin from laser points: draw a line across it and see the cross-section.
+ *
+ * `src`: dublin-laser-scan.json, written by Datasets/Other/Dublin_Laser_Scan/prep/page_data.py. Next to it, the map picture and two 0.5 m grids as
+ * PNG, all in the Irish Grid, north up: -top.png (red: highest point, 0.25 m steps from -2 m; green: what it is) and -ground.png (red * 256 + green:
+ * height of the ground in cm from -2 m, 0 = not ground). The map is drawn in grid meters (no basemap), so lengths are exact.
+ */
+interface Props {
+  src: string;
+  caption?: string;
+}
+const { src, caption } = Astro.props;
+---
+
+<figure class="map-figure">
+  <div class="ls" data-ls data-src={src}>
+    <div class="ls__bar" role="group" aria-label="Ready-made cross-sections">
+      <button type="button" data-ls-line="liffey" aria-pressed="true">The Liffey and its quays</button>
+      <button type="button" data-ls-line="nassau" aria-pressed="false">Trinity College and Nassau Street</button>
+      <button type="button" data-ls-line="long" aria-pressed="false">North to south, 950 m</button>
+    </div>
+    <div class="ls__map" data-ls-map role="application" aria-label="Map of central Dublin with a line that can be moved to cut a cross-section"></div>
+    <div class="ls__profile">
+      <div class="ls__chart" data-ls-chart><p class="ls__soft" data-loading>Loading the laser heights…</p></div>
+      <p class="ls__read" data-ls-read aria-live="polite"></p>
+    </div>
+    <div class="ls__legend">
+      <span class="ls__soft">In the section:</span>
+      <span><i style="background:#b0492a"></i>ground</span><span><i style="background:#bdb8ae"></i>buildings, trees, vehicles</span><span><i style="background:#6f9fbd"></i>river</span><span><i style="background:#8d8373"></i>bridges</span>
+      <span class="ls__soft">On the map:</span>
+      <span><i class="ls__dot"></i>survey site, click for its error</span>
+    </div>
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style is:global>
+  /* global: Leaflet and the script write into these elements */
+  .ls__bar { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.8rem; font-size: 0.85rem; }
+  .ls__bar button { font: inherit; cursor: pointer; padding: 0.3rem 0.65rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--bg-surface); color: var(--text); }
+  .ls__bar button:hover { background: var(--bg-subtle); }
+  .ls__bar button[aria-pressed='true'] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 600; }
+  .ls__map { height: 440px; z-index: 0; border: 1px solid var(--rule); border-radius: var(--radius) var(--radius) 0 0; background: var(--bg-subtle); }
+  .ls__profile { padding: 0.6rem 0.8rem; border: 1px solid var(--rule); border-top: 0; border-radius: 0 0 var(--radius) var(--radius); background: var(--bg-surface); }
+  .ls__chart { min-height: 210px; touch-action: pan-y; }
+  .ls__chart svg { display: block; width: 100%; height: 210px; }
+  .ls__chart text { font: 11px var(--font-sans); fill: var(--text-muted); }
+  .ls__chart text.ls__end { font-weight: 700; fill: var(--text); }
+  .ls__read { margin: 0.3rem 0 0; min-height: 2.7em; font-size: 0.85rem; }
+  .ls__soft { color: var(--text-muted); }
+  .ls__map .ls__handle { display: grid; place-items: center; box-sizing: border-box; border: 2px solid #23232a; border-radius: 50%; background: #fff; color: #23232a; font: 700 13px var(--font-sans); cursor: grab; box-shadow: 0 1px 4px rgb(0 0 0 / 35%); }
+  .ls__map .ls__handle:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .ls__legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.9rem; margin-top: 0.6rem; font-size: 0.8rem; }
+  .ls__legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .ls__legend i { width: 1.2rem; height: 0.8rem; box-sizing: border-box; }
+  .ls__legend i.ls__dot { width: 0.75rem; height: 0.75rem; border: 2px solid #fff; border-radius: 50%; background: #b02828; box-shadow: 0 0 0 1px #b02828; }
+  @media (max-width: 52rem) { .ls__map { height: 340px; } }
+</style>
+
+<script>
+  import * as L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+  import { whenNear } from '../lazy';
+
+  type XY = [number, number];
+  type Meta = { origin: XY; size: number; cells: number; sites: { name: string; xy: XY; points: number; mean: number }[]; lines: Record<string, [XY, XY]> };
+  type Sample = { s: number; top: number; kind: number; ground: number | null };
+  const NAMES = ['the ground', 'a building, tree or vehicle', 'the river', 'a bridge', 'something low, such as a wall or a car'];
+  const FILL = ['#bdb8ae', '#bdb8ae', '#6f9fbd', '#8d8373', '#bdb8ae'], RED = '#b0492a', INK = '#23232a';
+
+  const el = document.querySelector<HTMLElement>('[data-ls]');
+  if (el) whenNear(el.querySelector('[data-ls-map]')!, () => start(el));
+
+  async function grid(url: string, cells: number) {
+    const r = await fetch(url); if (!r.ok) throw new Error(`${url}: ${r.status}`);
+    const bitmap = await createImageBitmap(await r.blob(), { colorSpaceConversion: 'none' });
+    const canvas = document.createElement('canvas'); canvas.width = canvas.height = cells;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true })!; ctx.drawImage(bitmap, 0, 0);
+    const d = ctx.getImageData(0, 0, cells, cells).data, out = new Uint16Array(cells * cells);
+    for (let i = 0; i < out.length; i++) out[i] = d[i * 4] * 256 + d[i * 4 + 1];
+    return out;
+  }
+
+  async function start(root: HTMLElement) {
+    const src = root.dataset.src!, stem = src.replace('.json', ''), r = await fetch(src); if (!r.ok) throw new Error(`${src}: ${r.status}`);
+    const meta: Meta = await r.json(), { origin: [E0, N0], size, cells } = meta;
+    const [top, ground] = await Promise.all([grid(`${stem}-top.png`, cells), grid(`${stem}-ground.png`, cells)]);
+    const chart = root.querySelector<HTMLElement>('[data-ls-chart]')!, read = root.querySelector<HTMLElement>('[data-ls-read]')!, frame = root.querySelector<HTMLElement>('[data-ls-map]')!;
+
+    // positions on the map are meters east and north of the square's corner
+    const map = L.map(frame, { crs: L.CRS.Simple, scrollWheelZoom: false, zoomSnap: 0.25, minZoom: -2, maxZoom: 3, maxBounds: [[-150, -150], [size + 150, size + 150]] });
+    const square = L.latLngBounds([0, 0], [size, size]), at = ([e, n]: XY) => L.latLng(n - N0, e - E0);
+    map.fitBounds(square, { animate: false });                       // a view first: without one Leaflet does not draw the handles
+    L.imageOverlay(`${stem}-map.webp`, square, { alt: 'Height of the ground in color, with buildings, trees and vehicles in relief' }).addTo(map);
+    map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>').addAttribution('Laser points: <a href="https://doi.org/10.17609/N8MQ0N">Laefer et al. 2017</a>, CC BY 4.0');
+    L.control.scale({ imperial: false, position: 'topright' }).addTo(map);
+    map.on('click', () => map.scrollWheelZoom.enable()); map.on('mouseout', () => map.scrollWheelZoom.disable());
+    const signed = (v: number) => `${Math.abs(v).toFixed(1)} cm ${v > 0 ? 'above' : 'below'}`;
+    for (const s of meta.sites) L.circleMarker(at(s.xy), { radius: 7, color: '#fff', weight: 2, fillColor: '#b02828', fillOpacity: 1 }).addTo(map)
+      .bindPopup(`<b>${s.name}</b><br>The laser ground is ${signed(s.mean)} the surveyed heights, on average over ${s.points} points.`);
+
+    const lines: Record<string, [XY, XY]> = { ...meta.lines, long: [[E0 + 470, N0 + 975], [E0 + 440, N0 + 25]] };
+    const line = L.polyline([], { color: INK, weight: 3, interactive: false }).addTo(map), spot = L.circleMarker([0, 0], { radius: 6, color: '#fff', weight: 2, fillColor: INK, fillOpacity: 1, interactive: false });
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-ls-line]')];
+    const handle = (name: string) => {
+      const m = L.marker([0, 0], { draggable: true, autoPan: true, keyboard: true, title: `Move end ${name}`, alt: `End ${name} of the cross-section. Use the arrow keys to move it.`, icon: L.divIcon({ className: 'ls__handle', html: name, iconSize: [28, 28] }) }).addTo(map);
+      const moved = () => { buttons.forEach((b) => b.setAttribute('aria-pressed', 'false')); draw(); };
+      m.on('drag', moved);
+      m.getElement()!.addEventListener('keydown', (ev) => {
+        const step = ({ ArrowUp: [5, 0], ArrowDown: [-5, 0], ArrowLeft: [0, -5], ArrowRight: [0, 5] } as Record<string, XY>)[ev.key]; if (!step) return;
+        ev.preventDefault(); ev.stopPropagation(); const p = m.getLatLng(); m.setLatLng([p.lat + step[0], p.lng + step[1]]); moved();
+      });
+      return m;
+    };
+    const A = handle('A'), B = handle('B');
+    const keep = (m: L.Marker) => { const p = m.getLatLng(), c = (v: number) => Math.min(size - 0.5, Math.max(0.5, v)); if (c(p.lat) !== p.lat || c(p.lng) !== p.lng) m.setLatLng([c(p.lat), c(p.lng)]); return m.getLatLng(); };
+    let data: Sample[] = [], length = 0, X = (_: number) => 0, back = (_: number) => 0;
+
+    function sample(y: number, x: number) {
+      const k = Math.min(cells - 1, Math.floor(((size - y) / size) * cells)) * cells + Math.min(cells - 1, Math.floor((x / size) * cells)), t = top[k], g = ground[k];
+      return { top: (t >> 8) / 4 - 2, kind: t & 255, ground: g ? g / 100 - 2 : null };
+    }
+    function draw() {
+      const a = keep(A), b = keep(B); line.setLatLngs([a, b]); spot.remove();
+      length = Math.hypot(b.lat - a.lat, b.lng - a.lng);
+      const n = Math.max(2, Math.ceil(length / 0.5) + 1); data = [];
+      for (let i = 0; i < n; i++) { const u = i / (n - 1); data.push({ s: u * length, ...sample(a.lat + (b.lat - a.lat) * u, a.lng + (b.lng - a.lng) * u) }); }
+      const W = Math.max(280, chart.clientWidth), H = 210, left = 34, right = 10, up = 18, down = 24, high = Math.max(20, ...data.map((d) => d.top)) + 2, low = -1;
+      X = (s) => left + (s / Math.max(length, 1)) * (W - left - right); back = (px) => ((px - left) / (W - left - right)) * length;
+      const Y = (v: number) => up + ((high - v) / (high - low)) * (H - up - down), flat = Y(low), step = high > 45 ? 20 : 10;
+      let bars = '', red = '', pen = false;
+      for (let i = 0, j = 0; i < n; i = j) {                          // one shape for each run of the same kind
+        while (j < n && FILL[data[j].kind] === FILL[data[i].kind]) j++;
+        const run = data.slice(i, Math.min(j + 1, n));
+        bars += `<path fill="${FILL[data[i].kind]}" d="M${X(run[0].s).toFixed(1)} ${flat}${run.map((d) => `L${X(d.s).toFixed(1)} ${Y(d.top).toFixed(1)}`).join('')}V${flat}Z"/>`;
+      }
+      for (const d of data) { if (d.ground === null) { pen = false; continue; } red += `${pen ? 'L' : 'M'}${X(d.s).toFixed(1)} ${Y(d.ground).toFixed(1)}`; pen = true; }
+      const ticks = [50, 100, 200].find((t) => length / t <= (W < 500 ? 4 : 8)) ?? 500, exact = (X(length) - X(0)) / length, taller = ((flat - up) / (high - low)) / exact;
+      chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cross-section ${Math.round(length)} m long">`
+        + bars + Array.from({ length: Math.floor(high / step) + 1 }, (_, i) => i * step).map((v) => `<line x1="${left}" x2="${W - right}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)" stroke-width="0.7"/><text x="${left - 5}" y="${Y(v) + 4}" text-anchor="end">${v} m</text>`).join('')
+        + `<path fill="none" stroke="${RED}" stroke-width="2.5" d="${red}"/>`
+        + Array.from({ length: Math.floor(length / ticks) }, (_, i) => (i + 1) * ticks).filter((v) => X(length) - X(v) > 38).map((v) => `<text x="${X(v)}" y="${H - 6}" text-anchor="middle">${v} m</text>`).join('')
+        + `<text class="ls__end" x="${left}" y="${H - 6}">A</text><text class="ls__end" x="${W - right}" y="${H - 6}" text-anchor="end">B</text><line data-cursor y1="${up}" y2="${flat}" stroke="${INK}" stroke-dasharray="3 3" visibility="hidden"/></svg>`;
+      const g = data.filter((d) => d.ground !== null).map((d) => d.ground!), lo = Math.min(...g), hi = Math.max(...g);
+      read.textContent = `${Math.round(length)} m long. ` + (g.length ? `The ground runs from ${lo.toFixed(1)} to ${hi.toFixed(1)} m above sea level. ` : 'No ground on this line. ')
+        + (taller > 1.15 ? `Heights are drawn ${taller < 10 ? taller.toFixed(1) : Math.round(taller)} times taller than lengths. ` : '') + 'Move over the section to read it.';
+    }
+    const point = (ev: PointerEvent) => {
+      const box = chart.getBoundingClientRect(), s = back(ev.clientX - box.left), d = data[Math.round((s / length) * (data.length - 1))]; if (!d) return;
+      const a = A.getLatLng(), b = B.getLatLng(), u = d.s / length; spot.setLatLng([a.lat + (b.lat - a.lat) * u, a.lng + (b.lng - a.lng) * u]).addTo(map);
+      const c = chart.querySelector('[data-cursor]')!; c.setAttribute('x1', String(X(d.s))); c.setAttribute('x2', String(X(d.s))); c.setAttribute('visibility', 'visible');
+      read.textContent = `${Math.round(d.s)} m from A: ` + (d.kind === 0 && d.ground !== null ? `the ground, ${d.ground.toFixed(2)} m above sea level.` : d.kind === 2 ? 'the river.' : `${NAMES[d.kind]}, with its top ${d.top.toFixed(1)} m above sea level.`);
+    };
+    chart.addEventListener('pointermove', point); chart.addEventListener('pointerdown', point);
+    function pick(name: string) {
+      const [a, b] = lines[name].map(at); A.setLatLng(a); B.setLatLng(b); buttons.forEach((o) => o.setAttribute('aria-pressed', String(o.dataset.lsLine === name))); draw();
+      map.fitBounds(L.latLngBounds([a, b]), { animate: false, padding: [40, 40], maxZoom: 1.5 });
+    }
+    buttons.forEach((b) => b.addEventListener('click', () => pick(b.dataset.lsLine!)));
+    let width = chart.clientWidth; new ResizeObserver(() => { if (chart.clientWidth !== width) { width = chart.clientWidth; draw(); } }).observe(chart);
+    pick('liffey');
+  }
+</script>
