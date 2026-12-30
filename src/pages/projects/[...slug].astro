@@ -45,6 +45,7 @@ import MarmaraVillages from '../../components/MarmaraVillages.astro';
 import GreenwayPlots from '../../components/GreenwayPlots.astro';
 import GroundMovement from '../../components/GroundMovement.astro';
 import GravelCities from '../../components/GravelCities.astro';
+import WildfireRisk from '../../components/WildfireRisk.astro';
 import { projectCategories } from '../../site';
 import { hasPage, isPublic } from '../../projects';
 import { challengePrompt, plainTitle } from '../../cv';
@@ -97,6 +98,7 @@ const CUSTOM_MAPS: Record<string, (props: any) => any> = {
   'greenway-plots': GreenwayPlots,
   'ground-movement': GroundMovement,
   'gravel-cities': GravelCities,
+  'wildfire-risk': WildfireRisk,
 };
 
 // Challenge drafts get their page too: unlisted, reachable by link but kept off

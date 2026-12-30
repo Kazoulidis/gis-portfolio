@@ -1,0 +1,205 @@
+---
+/**
+ * Wildfire risk in mainland Portugal, 2020-2026: the map made on 1 January of each year, and the fires that followed.
+ *
+ * `src`: portugal-wildfire-risk.json, written by Datasets/Other/Portugal_Wildfire/prep/page_data.py, with the grid and each year's scores. Next
+ * to it, one gray PNG per year (Web Mercator; a pixel's value is the cell's rank in whole percent, 0 = no value, 101 = water) and one GeoJSON
+ * per year with the outlines of its fires of 1 km² or more. Both are fetched when a year is first shown.
+ */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+interface Props {
+  src: string;
+  caption?: string;
+}
+const { src, caption } = Astro.props;
+const { years }: { years: Record<string, unknown> } = JSON.parse(readFileSync(join(process.cwd(), 'public', src), 'utf8'));
+const list = Object.keys(years);
+---
+
+<figure class="map-figure">
+  <div class="wf" data-wf data-src={src}>
+    <div class="wf__bar">
+      <fieldset><legend>Risk map and fires of</legend>{list.map((y) => <button type="button" data-wf-year={y} aria-pressed={y === list.at(-1) ? 'true' : 'false'}>{y}</button>)}</fieldset>
+      <label><input type="checkbox" data-wf-fires checked /> Show what burned</label>
+    </div>
+    <div class="wf__main">
+      <div class="wf__map" data-wf-map role="application" aria-label="Map of wildfire risk in mainland Portugal"></div>
+      <aside class="wf__card" data-wf-card aria-live="polite"><p class="wf__soft" data-loading>Loading the map…</p></aside>
+    </div>
+    <div class="wf__legend">
+      <span class="wf__soft">Share of the land, by risk:</span>
+      <span><i style="background:#faeed0"></i>lowest 50%</span><span><i style="background:#f6cb80"></i>next 30%</span><span><i style="background:#e47e34"></i>next 10%</span><span><i style="background:#9e2214"></i>top 10%</span>
+      <span><i class="wf__line"></i>burned that year (fires of 1 km² or more)</span>
+    </div>
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style is:global>
+  /* global: Leaflet and the script write into these elements */
+  .wf__bar { display: flex; flex-wrap: wrap; align-items: end; gap: 0.7rem 1.6rem; margin-bottom: 0.8rem; font-size: 0.85rem; }
+  .wf__bar fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .wf__bar legend { padding: 0; margin-bottom: 0.25rem; color: var(--text-muted); }
+  .wf__bar label { padding: 0.3rem 0; cursor: pointer; }
+  .wf__bar button, .wf__back { font: inherit; cursor: pointer; padding: 0.3rem 0.65rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--bg-surface); color: var(--text); }
+  .wf__bar button:hover, .wf__back:hover { background: var(--bg-subtle); }
+  .wf__bar button[aria-pressed='true'] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 600; }
+  .wf__main { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; border: 1px solid var(--rule); border-radius: var(--radius); }
+  .wf__map { height: 640px; z-index: 0; background: var(--bg-subtle); }
+  .wf__map.leaflet-container { cursor: crosshair; }
+  .wf__near img.wf__cells { image-rendering: pixelated; }
+  .wf__card { height: 640px; overflow: auto; box-sizing: border-box; padding: 0.9rem 1rem; background: var(--bg-surface); border-left: 1px solid var(--rule); font-size: 0.85rem; }
+  .wf__card h3 { margin: 0; font-size: 1.15rem; }
+  .wf__card h4 { margin: 1rem 0 0.3rem; font-size: 0.85rem; }
+  .wf__card p { margin: 0.35rem 0; }
+  .wf__soft { color: var(--text-muted); }
+  .wf__card svg { display: block; width: 100%; max-width: 22rem; height: auto; }
+  .wf__card svg text { font: 10px var(--font-sans); fill: var(--text-muted); }
+  .wf__card svg text.wf__on { fill: var(--text); font-weight: 600; }
+  .wf__key { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; }
+  .wf__key span, .wf__legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .wf__key i { width: 0.7rem; height: 0.7rem; }
+  .wf__list { list-style: none; margin: 0; padding: 0; }
+  .wf__list button { display: flex; justify-content: space-between; gap: 0.8rem; width: 100%; padding: 0.35rem 0; border: 0; border-bottom: 1px solid var(--rule); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .wf__list button:hover { background: var(--bg-subtle); }
+  .wf__list span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .wf__legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.9rem; margin-top: 0.6rem; font-size: 0.8rem; }
+  .wf__legend i { width: 1.2rem; height: 0.8rem; border: 1px solid var(--rule); box-sizing: border-box; }
+  .wf__legend i.wf__line { border: 1.5px solid #23232a; background: none; }
+  @media (max-width: 52rem) {
+    .wf__main { grid-template-columns: minmax(0, 1fr); }
+    .wf__map { height: 520px; }
+    .wf__card { height: auto; border-left: 0; border-top: 1px solid var(--rule); }
+  }
+</style>
+
+<script>
+  import * as L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+  import type { FeatureCollection, MultiPolygon } from 'geojson';
+  import { whenNear } from '../lazy';
+
+  type Score = { km2: number; ours: number; official: number; fires: number };
+  type Meta = { cols: number; rows: number; bounds: [[number, number], [number, number]]; years: Record<string, Score> };
+  type Fire = { start: string; place: string; km2: number; top: number };
+  type Year = { rank: Uint8Array; picture: string; fires: FeatureCollection<MultiPolygon, Fire> };
+  const TILES = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
+  const ATTRIBUTION = 'Tiles &copy; <a href="https://www.esri.com/">Esri</a> - Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    + ' &middot; Fires: <a href="https://geocatalogo.icnf.pt/">ICNF</a> 2020–2025, <a href="https://forest-fire.emergency.copernicus.eu/">EFFIS</a> 2026';
+  // the sheet's classes: the upper edge in percent, the color, the name
+  const CLASSES: [number, [number, number, number], string][] = [[50, [250, 238, 208], 'Among the lowest 50%'], [80, [246, 203, 128], 'Moderate'], [90, [228, 126, 52], 'High'], [100, [158, 34, 20], 'Among the riskiest 10%']];
+  const OURS = '#9e2214', OFFICIAL = '#96918a', INK = '#23232a';
+  const date = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
+  const area = (v: number) => `${v.toLocaleString('en-US', { maximumFractionDigits: v < 10 ? 1 : 0 })} km²`;
+
+  const el = document.querySelector<HTMLElement>('[data-wf]');
+  if (el) whenNear(el.querySelector('[data-wf-map]')!, () => start(el));
+
+  async function start(root: HTMLElement) {
+    const src = root.dataset.src!, stem = src.replace('.json', '');
+    const get = async (url: string) => { const r = await fetch(url); if (!r.ok) throw new Error(`${url}: ${r.status}`); return r; };
+    const meta: Meta = await (await get(src)).json();
+    const { cols, rows, years } = meta, all = Object.keys(years), bounds = L.latLngBounds(meta.bounds);
+    const card = root.querySelector<HTMLElement>('[data-wf-card]')!, frame = root.querySelector<HTMLElement>('[data-wf-map]')!;
+    const map = L.map(frame, { scrollWheelZoom: false, minZoom: 6, maxZoom: 14, zoomSnap: 0.25 });
+    map.fitBounds(bounds, { paddingTopLeft: [8, 8], paddingBottomRight: [8, frame.clientWidth < 480 ? 62 : 42] });
+    L.tileLayer(`${TILES}World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 14, attribution: ATTRIBUTION }).addTo(map);
+    L.control.scale({ imperial: false, position: 'topright' }).addTo(map);
+    map.on('click', () => map.scrollWheelZoom.enable());
+    map.on('mouseout', () => map.scrollWheelZoom.disable());
+    const thickness = () => (map.getZoom() < 8 ? 0.8 : map.getZoom() < 10 ? 1.4 : 2);
+    // square cells once a cell is larger than a pixel; smoothed further out, so that no cells are skipped
+    const near = () => frame.classList.toggle('wf__near', map.getZoom() >= 9);
+    near();
+
+    const loaded: Record<string, Promise<Year>> = {};
+    const load = (year: string) => (loaded[year] ??= (async () => {
+      const [blob, fires] = await Promise.all([get(`${stem}-${year}.png`).then((r) => r.blob()), get(`${stem}-fires-${year}.geojson`).then((r) => r.json())]);
+      const bitmap = await createImageBitmap(blob, { colorSpaceConversion: 'none' });
+      const canvas = document.createElement('canvas'); canvas.width = cols; canvas.height = rows;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true })!; ctx.drawImage(bitmap, 0, 0);
+      const img = ctx.getImageData(0, 0, cols, rows), d = img.data, rank = new Uint8Array(cols * rows);
+      for (let i = 0; i < rank.length; i++) {
+        const v = rank[i] = d[i * 4], o = i * 4;
+        if (v === 0 || v > 100) { d[o + 3] = 0; continue; }
+        const c = CLASSES[v <= 50 ? 0 : v <= 80 ? 1 : v <= 90 ? 2 : 3][1];
+        d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2];
+      }
+      ctx.putImageData(img, 0, 0);
+      return { rank, picture: canvas.toDataURL(), fires };
+    })().catch((err) => { delete loaded[year]; throw err; }));
+
+    let year = all.at(-1)!, now = await load(year), spot: L.LatLng | null = null, open: Fire | null = null;
+    const layer = L.imageOverlay(now.picture, bounds, { className: 'wf__cells', opacity: 0.88, alt: 'Risk class of each square' }).addTo(map);
+    L.tileLayer(`${TILES}World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 14, pane: 'overlayPane', zIndex: 2 }).addTo(map);
+    const outlines = L.geoJSON<Fire, MultiPolygon>(now.fires, { interactive: false, style: { color: INK, weight: thickness(), fill: false } }).addTo(map);
+    map.on('zoomend', () => { near(); outlines.setStyle({ weight: thickness() }); });
+    const pin = L.circleMarker([0, 0], { radius: 6, color: INK, weight: 2, fillColor: '#fff', fillOpacity: 0.9, interactive: false });
+
+    const inside = ({ lat, lng }: L.LatLng, rings: number[][][]) => rings.reduce((odd, ring) => {
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [xi, yi] = ring[i], [xj, yj] = ring[j];
+        if (yi > lat !== yj > lat && lng < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) odd = !odd;
+      }
+      return odd;
+    }, false);
+    const about = (f: Fire) => `<p><b>${f.place}, ${date(f.start)}:</b> ${area(f.km2)} burned. ${f.top}% of it lay in the riskiest 10% of the land.</p>`;
+
+    function chart() {
+      const W = 300, H = 132, Y = (v: number) => 108 - (v / 65) * 92, step = (W - 26) / all.length;
+      return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Share of the burned area inside the riskiest 10% of land. ${all.map((y) => `${y}: this map ${Math.round(years[y].ours)}%, official map ${Math.round(years[y].official)}%`).join('; ')}">`
+        + [0, 20, 40, 60].map((v) => `<line x1="26" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="22" y="${Y(v) + 3.5}" text-anchor="end">${v}%</text>`).join('')
+        + all.map((y, i) => {
+          const x = 26 + i * step + (step - 30) / 2, on = y === year, s = years[y];
+          return `<g opacity="${on ? 1 : 0.4}"><rect x="${x}" y="${Y(s.ours)}" width="14" height="${108 - Y(s.ours)}" fill="${OURS}"/><rect x="${x + 16}" y="${Y(s.official)}" width="14" height="${108 - Y(s.official)}" fill="${OFFICIAL}"/></g>`
+            + (on ? `<text class="wf__on" x="${x + 7}" y="${Y(s.ours) - 3}" text-anchor="middle">${Math.round(s.ours)}</text><text class="wf__on" x="${x + 23}" y="${Y(s.official) - 3}" text-anchor="middle">${Math.round(s.official)}</text>` : '')
+            + `<text${on ? ' class="wf__on"' : ''} x="${x + 15}" y="122" text-anchor="middle">${y}</text>`;
+        }).join('') + '</svg>';
+    }
+    function show() {
+      const s = years[year];
+      if (spot) {
+        const [[south, west], [north, east]] = meta.bounds, merc = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+        const c = Math.floor(((spot.lng - west) / (east - west)) * cols), r = Math.floor(((merc(north) - merc(spot.lat)) / (merc(north) - merc(south))) * rows);
+        const v = c >= 0 && c < cols && r >= 0 && r < rows ? now.rank[r * cols + c] : 0;
+        const hits = now.fires.features.filter((f) => f.geometry.coordinates.some((p) => inside(spot!, p)));
+        card.innerHTML = (v === 0 ? '<h3>Outside the map</h3><p>The map covers the land of mainland Portugal.</p>' : v > 100 ? '<h3>Water</h3><p>Lakes and rivers have no risk value.</p>'
+          : `<h3>${CLASSES[v <= 50 ? 0 : v <= 80 ? 1 : v <= 90 ? 2 : 3][2]}</h3><p>On January 1, ${year}, this 250 m square was rated riskier than about ${v - 1}% of the land.</p>`
+            + (hits.length ? '' : `<p>No fire of 1 km² or more burned here in ${year}.</p>`))
+          + hits.map((f) => about(f.properties)).join('')
+          + `<p class="wf__soft">${spot.lat.toFixed(4)}° N, ${Math.abs(spot.lng).toFixed(4)}° W.${v > 0 && v <= 100 ? ' Pick another year above to see this spot then.' : ''}</p><button type="button" class="wf__back">Back to ${year}</button>`;
+        card.querySelector('.wf__back')!.addEventListener('click', () => { spot = null; pin.remove(); show(); });
+      } else {
+        const lead = s.ours >= s.official ? `against ${Math.round(s.official)}% for the official hazard map` : `while the official hazard map did better, with ${Math.round(s.official)}%`;
+        card.innerHTML = `<h3>${year}</h3><p>${area(s.km2)} burned. The riskiest 10% of the land held ${Math.round(s.ours)}% of it, ${lead}.</p>`
+          + `<h4>Burned area inside the riskiest 10%</h4><p class="wf__key"><span><i style="background:${OURS}"></i>This map</span><span><i style="background:${OFFICIAL}"></i>Official map</span></p>${chart()}`
+          + `<h4>Largest fires of ${year}</h4><ul class="wf__list">${now.fires.features.slice(0, 5).map((f, i) => `<li><button type="button" data-fire="${i}"><span>${f.properties.place}, ${date(f.properties.start)}</span><span>${area(f.properties.km2)}</span></button></li>`).join('')}</ul>`
+          + (open ? about(open) : '<p class="wf__soft">Pick a fire to go to it, or click the map for the risk at any spot.</p>');
+        card.querySelectorAll<HTMLButtonElement>('[data-fire]').forEach((b) => b.addEventListener('click', () => {
+          const f = now.fires.features[Number(b.dataset.fire)]; open = f.properties; show();
+          // not animated: Leaflet drops a move that is asked for while it is still zooming
+          map.fitBounds(L.geoJSON(f).getBounds(), { animate: false, padding: [30, 30], maxZoom: 12 });
+          card.querySelector<HTMLButtonElement>(`[data-fire="${b.dataset.fire}"]`)?.focus({ preventScroll: true });
+        }));
+      }
+    }
+
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-wf-year]')];
+    buttons.forEach((b) => b.addEventListener('click', async () => {
+      const want = b.dataset.wfYear!; year = want;
+      buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      try {
+        const next = await load(want);
+        if (year !== want) return;                                    // another year was picked while this one was loading
+        now = next; open = null; layer.setUrl(now.picture); outlines.clearLayers(); outlines.addData(now.fires); outlines.setStyle({ weight: thickness() }); show();
+      } catch (err) {
+        console.error(err); if (year === want) card.innerHTML = '<p role="status">This year’s map could not be loaded.</p>';
+      }
+    }));
+    root.querySelector<HTMLInputElement>('[data-wf-fires]')!.addEventListener('change', (e) => { if ((e.target as HTMLInputElement).checked) outlines.addTo(map); else outlines.remove(); });
+    map.on('click', ({ latlng }) => { spot = latlng; pin.setLatLng(latlng).addTo(map); show(); });
+    show();
+  }
+</script>
