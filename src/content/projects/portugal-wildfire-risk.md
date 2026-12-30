@@ -46,7 +46,7 @@ downloads:
     note: 'JPEG · 7016 × 4961 · 5.3 MB'
   - label: 'Square map'
     href: '/downloads/portugal-wildfire-risk-map-square.jpg'
-    note: 'JPEG · 4724 × 4724 · 3.0 MB'
+    note: 'JPEG · 4724 × 4724 · 3.7 MB'
   - label: 'Risk map of 2026'
     href: '/downloads/portugal-wildfire-risk-2026.tif'
     note: 'GeoTIFF · 250 m, EPSG:3763, percent of land with a lower risk · 5.2 MB'
