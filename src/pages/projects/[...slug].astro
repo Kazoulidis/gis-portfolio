@@ -35,6 +35,7 @@ import SaintsMap from '../../components/SaintsMap.astro';
 import CoordsMap from '../../components/CoordsMap.astro';
 import WineMap from '../../components/WineMap.astro';
 import SlimeTimelapse from '../../components/SlimeTimelapse.astro';
+import SheetPlayer from '../../components/SheetPlayer.astro';
 import HiddenMapPlayer from '../../components/HiddenMapPlayer.astro';
 import WhatBurnsMap from '../../components/WhatBurnsMap.astro';
 import SeabedModel from '../../components/SeabedModel.astro';
@@ -76,6 +77,7 @@ const CUSTOM_MAPS: Record<string, (props: any) => any> = {
   'countdown-reveal': CountdownReveal,
   'plato-rules': RuleMap,
   'vein-route': VeinRoute,
+  'vein-sheet': VeinRoute,
   'fm-dial': DialMap,
   'exact-map': ExactMap,
   'wave-dial': WaveDial,
@@ -86,6 +88,7 @@ const CUSTOM_MAPS: Record<string, (props: any) => any> = {
   'smell-map': SmellMap,
   'solar-hexagons': SolarHexMap,
   'saints-map': SaintsMap,
+  'sheet-player': SheetPlayer,
   'greek-coordinates': CoordsMap,
   'wine-pdos': WineMap,
   'slime-timelapse': SlimeTimelapse,
@@ -198,9 +201,9 @@ const formattedDate = date.toLocaleDateString('en-GB', {
       )
     }
 
-    {/* The swipe already shows the printed map, so it would only repeat here. */}
+    {/* These maps already show the printed map, so it would only repeat here. */}
     {
-      image && mapComponent !== 'chart-swipe' && (
+      image && !['chart-swipe', 'sheet-player', 'vein-sheet'].includes(mapComponent ?? '') && (
         <ZoomableImage src={image} full={project.data.imageFull} alt={imageAlt ?? ''} label={project.data.imageLabel} />
       )
     }
@@ -209,7 +212,7 @@ const formattedDate = date.toLocaleDateString('en-GB', {
 
     {
       CustomMap && (map || layers) ? (
-        <CustomMap src={map} layers={layers} caption={mapCaption} />
+        <CustomMap src={map} layers={layers} caption={mapCaption} image={image} imageFull={project.data.imageFull} imageAlt={imageAlt} />
       ) : (
         mapLayers && <ProjectMap layers={mapLayers} caption={mapCaption} />
       )

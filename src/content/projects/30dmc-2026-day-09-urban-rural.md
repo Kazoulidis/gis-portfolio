@@ -44,6 +44,9 @@ a neighbor, that neighbor to the next, and so on until the chain reaches Athens
 or Thessaloniki. Each line then carries everyone living upstream of it. A hamlet
 is a hair-thin line, and the lines grow as they gather villages and towns.
 
+A larger version, redrawn as an A2 sheet, is
+[The Veins of Greece](/projects/veins-of-greece).
+
 ## How the lines are chosen
 
 The lines are not roads. They are the cheapest chains through neighboring

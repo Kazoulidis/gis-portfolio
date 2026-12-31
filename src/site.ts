@@ -70,6 +70,15 @@ export const projectCategories = [
     byYear: false,
   },
   {
+    slug: 'competitions',
+    label: 'Competitions',
+    blurb: 'Maps prepared for map design competitions, as printed sheets and interactive pages.',
+    link: null,
+    order: 'desc',
+    homepage: true,
+    byYear: false,
+  },
+  {
     slug: '30-day-map-challenge',
     label: '30 Day Map Challenge',
     blurb:

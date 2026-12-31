@@ -1,0 +1,168 @@
+---
+/**
+ * A printed sheet that can draw its own map: the A2 sheet of "A Map You Can Hear". It opens finished, and can be zoomed. "Play the
+ * map" empties its picture and the recording fills it in again as it plays, in the sheet's own frame; the panel "Where it hides"
+ * fills at every pitch. When the map has been heard, the finished sheet fades back in, with its place names.
+ *
+ * Layers, bottom to top: the live picture (two canvases), the sheet without its picture (blended with `lighten`: its ground is
+ * near black, so only its type and lines show), the finished sheet, which is hidden only while the map is drawn (`is-live`).
+ *
+ * `src`: 30dmc-2026-day-25-spectro.json, as HiddenMapPlayer. The frame's numbers are those of poster_data.py and poster_layout.py
+ * (CaGIS_2026_Hear/prep), in mm on the 420 x 594 sheet.
+ */
+import ZoomableImage from './ZoomableImage.astro';
+
+interface Props { src: string; image: string; imageFull?: string; imageAlt?: string; caption?: string }
+const { src, image, imageFull, imageAlt = '', caption } = Astro.props;
+const blank = image.replace('-wide.', '-blank.');
+---
+
+<figure class="map-figure sp" data-sp data-src={src}>
+  <div class="sp__sheet">
+    <canvas class="sp__map" data-sp-map aria-hidden="true"></canvas>
+    <canvas class="sp__panel" data-sp-panel aria-hidden="true"></canvas>
+    <img class="sp__blank" data-sp-blank data-src={blank} alt="" decoding="async" />
+    <div class="sp__done" data-sp-done><ZoomableImage src={image} full={imageFull} alt={imageAlt} label="A2 sheet" /></div>
+  </div>
+  <div class="sp__bar">
+    <button type="button" class="sp__play" data-sp-play disabled><span data-sp-icon aria-hidden="true">&#9654;</span> <span data-sp-label>Play the map</span></button>
+    <input type="range" class="sp__scrub" data-sp-scrub min="0" max="342" step="0.1" value="0" aria-label="Position in the recording" disabled />
+    <span class="sp__time" data-sp-time>0:00</span>
+    <button type="button" class="sp__reveal" data-sp-reveal hidden>Show the finished sheet</button>
+  </div>
+  <p class="sp__error" data-sp-error role="status" hidden></p>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  /* the map part of the sheet, and the bar under it, fit the window */
+  .sp { max-width: max(320px, min(100%, (100vh - 90px) * 0.87)); margin: 2rem auto; }
+  .sp__sheet { position: relative; aspect-ratio: 420 / 594; background: rgb(8 6 15); isolation: isolate; overflow: hidden; }
+  .sp__sheet > canvas, .sp__blank, .sp__done { position: absolute; }
+  .sp__map { left: 0; top: 0; width: 100%; height: calc(482 / 594 * 100%); }
+  .sp__panel { left: calc(151 / 420 * 100%); top: calc(497 / 594 * 100%); width: calc(118 / 420 * 100%); height: calc(56 / 594 * 100%); }
+  .sp__blank { inset: 0; width: 100%; height: 100%; max-width: none; mix-blend-mode: lighten; border: 0; }
+  .sp__done { inset: 0; transition: opacity 2s; }
+  .is-live .sp__done { opacity: 0; visibility: hidden; transition: none; }
+  .sp__done :global(details), .sp__done :global(figure) { margin: 0; max-width: none; border: 0; }
+  .sp__done :global(summary) { display: none; }
+  .sp__done :global(.zoomable__open) { display: block; width: 100%; padding: 0; border: 0; border-radius: 0; }
+  .sp__done :global(.zoomable__open img) { display: block; width: 100%; height: auto; border: 0; border-radius: 0; }
+  .sp__bar { position: sticky; bottom: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.7rem; margin-inline: -2px; padding: 0.55rem 2px; background: var(--bg); }
+  .sp__bar button { font: inherit; font-size: 0.85rem; min-height: 2rem; padding: 0.2rem 0.6rem; border: 1px solid var(--rule, #d9d4c8); background: transparent; color: inherit; cursor: pointer; }
+  .sp__bar button:disabled { opacity: 0.5; cursor: default; }
+  .sp__bar .sp__play { min-width: 8.2rem; font-size: 0.95rem; padding: 0.3rem 0.9rem; background: #f8765c; border-color: #f8765c; border-radius: 3px; color: #14070f; }
+  .sp__bar .sp__play:hover:not(:disabled) { background: #fd9a6a; border-color: #fd9a6a; }
+  .sp__bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sp__scrub { flex: 1; min-width: 6rem; }
+  .sp__time { font-size: 0.85rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sp__error { margin: 0.3rem 0; font-size: 0.85rem; }
+  @media (prefers-reduced-motion: reduce) { .sp__done { transition: none; } }
+</style>
+
+<script>
+  import { whenNear } from '../lazy';
+
+  type Meta = { audio: string; duration: number; fft: number; dbMin: number; dbMax: number; dbMinFull: number; dbMaxFull: number; map: { start: number; end: number }; magma: string };
+  // the sheet's frame: seconds across its 420 mm, hertz up from 112 mm to its top edge at 594 mm (Greek Grid, 1:2,400,000)
+  const MM_S = 2.4 / 14.307692307692308, MM_HZ = 2.4 / 99.44444444444444 * 1000;
+  const T0 = 5 + (58.8 - 97.8) / 14.307692307692308, T1 = T0 + 420 * MM_S;
+  const F0 = 10000 + (3421.6 - 3772) / 99.44444444444444 * 1000 + 112 * MM_HZ, F1 = F0 + 482 * MM_HZ;
+  const PPS = 24, GROUND = [8, 6, 15];
+
+  const root = document.querySelector<HTMLElement>('[data-sp]');
+  if (root) whenNear(root, () => start(root));
+
+  async function start(root: HTMLElement) {
+    const $ = <T extends HTMLElement>(n: string) => root.querySelector<T>(`[data-sp-${n}]`)!;
+    const play = $<HTMLButtonElement>('play'), scrub = $<HTMLInputElement>('scrub'), time = $('time'), reveal = $<HTMLButtonElement>('reveal'), error = $('error'), icon = $('icon'), label = $('label');
+    const blank = $<HTMLImageElement>('blank'); blank.src = blank.dataset.src!;
+    let live = false;                                                       // drawing from the sound, not showing the finished sheet
+    const setLive = (on: boolean) => { live = on; root.classList.toggle('is-live', on); reveal.hidden = false; reveal.textContent = on ? 'Show the finished sheet' : 'Draw it again'; };
+    const meta: Meta = await fetch(root.dataset.src!).then((r) => r.json());
+    const lut = new Uint8Array(768);
+    for (let i = 0; i < 768; i++) lut[i] = Math.max(GROUND[i % 3], parseInt(meta.magma.slice(i * 2, i * 2 + 2), 16));
+
+    /** One live picture: seconds t0-t1 across, hertz f0-f1 up. */
+    function picture(canvas: HTMLCanvasElement, t0: number, t1: number, f0: number, f1: number, rows: number, lo: number, hi: number) {
+      const w = canvas.width = Math.round((t1 - t0) * PPS); canvas.height = rows;
+      const g = canvas.getContext('2d')!, col = new ImageData(1, rows), bins = new Int32Array(rows * 2), k = 255 / (hi - lo);
+      return {
+        clear: () => g.clearRect(0, 0, w, rows),
+        tune: (nyquist: number, n: number) => {
+          for (let r = 0; r < rows; r++) {
+            const a = Math.min(n - 1, Math.floor((f1 - (f1 - f0) * (r + 1) / rows) / nyquist * n));
+            bins[r * 2] = a; bins[r * 2 + 1] = Math.min(n, Math.max(a + 1, Math.floor((f1 - (f1 - f0) * r / rows) / nyquist * n)));
+          }
+        },
+        paint: (db: Float32Array, from: number, to: number) => {
+          const x0 = Math.round((from - t0) * PPS), x1 = Math.round((to - t0) * PPS);
+          if (x1 < 0 || x0 >= w) return;
+          for (let r = 0; r < rows; r++) {
+            let v = -Infinity;
+            for (let b = bins[r * 2]; b < bins[r * 2 + 1]; b++) if (db[b] > v) v = db[b];
+            const o = r * 4, l = Math.max(0, Math.min(255, Math.round((v - lo) * k))) * 3;
+            col.data[o] = lut[l]; col.data[o + 1] = lut[l + 1]; col.data[o + 2] = lut[l + 2];
+            // the picture steps back behind the title, as on the sheet
+            col.data[o + 3] = f1 === F1 ? 255 * (1 - 0.72 * Math.max(0, Math.min(1, (594 - 482 * r / rows - 526) / 16))) : 255;
+          }
+          for (let x = Math.max(0, x0); x <= Math.min(w - 1, x1); x++) g.putImageData(col, x, 0);
+        },
+      };
+    }
+    const pictures = [
+      picture($<HTMLCanvasElement>('map'), T0, T1, F0, F1, 1000, meta.dbMin, meta.dbMax),
+      picture($<HTMLCanvasElement>('panel'), 0, 75, 0, 22050, 300, meta.dbMinFull, meta.dbMaxFull),
+    ];
+
+    const audio = new Audio(); audio.preload = 'none'; audio.src = meta.audio;
+    const heard = new Uint8Array(80 * PPS);
+    let ac: AudioContext | null = null, analyser: AnalyserNode, db: Float32Array<ArrayBuffer>, last = -1, timer = 0;
+    function setup() {
+      ac = new AudioContext({ sampleRate: 44100 });                         // the recording's own rate: the pitches land where the map was drawn
+      analyser = ac.createAnalyser(); analyser.fftSize = meta.fft; analyser.smoothingTimeConstant = 0;
+      ac.createMediaElementSource(audio).connect(analyser); analyser.connect(ac.destination);
+      db = new Float32Array(analyser.frequencyBinCount);
+      for (const p of pictures) p.tune(ac.sampleRate / 2, db.length);
+    }
+    const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+    const show = () => { time.textContent = `${mmss(audio.currentTime)} / ${mmss(Math.round(meta.duration))}`; scrub.value = String(audio.currentTime); };
+    function listen() {
+      show();
+      const x = Math.floor(audio.currentTime * PPS);
+      if (x >= heard.length || x === last) return;
+      analyser.getFloatFrequencyData(db);
+      if (db[db.length >> 1] > -Infinity) {
+        const from = last >= 0 && x > last && x - last <= 2 * PPS ? last + 1 : x;   // fills the gap a slow moment leaves
+        for (const p of pictures) p.paint(db, from / PPS, x / PPS);
+        heard.fill(1, from, x + 1);
+      }
+      last = x;
+      if (live && audio.currentTime >= meta.map.end) {
+        const a = meta.map.start * PPS, b = meta.map.end * PPS; let n = 0;
+        for (let i = a; i < b; i++) n += heard[i];
+        if (n > 0.95 * (b - a)) setLive(false);                              // when it has been heard, not when someone has skipped past it
+      }
+    }
+    async function toggle() {
+      if (!audio.paused) { audio.pause(); return; }
+      try {
+        if (!ac) setup();
+        if (audio.currentTime === 0 || audio.ended) draw();
+        await ac!.resume(); await audio.play(); error.hidden = true;
+      } catch (err) { console.error(err); error.hidden = false; error.textContent = 'The recording could not be played here.'; }
+    }
+    function draw() { heard.fill(0); for (const p of pictures) p.clear(); last = -1; setLive(true); }
+    const seek = (t: number) => { audio.currentTime = t; last = -1; show(); };
+    audio.addEventListener('play', () => { icon.innerHTML = '&#10074;&#10074;'; label.textContent = 'Pause'; clearInterval(timer); timer = window.setInterval(listen, 1000 / PPS / 2); });
+    for (const e of ['pause', 'ended']) audio.addEventListener(e, () => { icon.innerHTML = '&#9654;'; label.textContent = 'Play'; clearInterval(timer); show(); });
+    play.addEventListener('click', toggle);
+    scrub.addEventListener('input', () => seek(Number(scrub.value)));
+    reveal.addEventListener('click', () => {
+      if (live) { setLive(false); return; }
+      draw(); seek(0); if (audio.paused) void toggle();
+    });
+    scrub.max = String(meta.duration); play.disabled = scrub.disabled = false; show();
+    (window as any).__sp = { audio, heard, frame: [T0, T1, F0, F1] };
+  }
+</script>

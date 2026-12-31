@@ -10,28 +10,49 @@
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import ZoomableImage from './ZoomableImage.astro';
 
 interface Props {
   src: string;
   caption?: string;
+  image?: string;
+  imageFull?: string;
+  imageAlt?: string;
 }
 interface Place { label: string; i: number }
-interface Meta { data: string; picture: string; alt: string; size: number; width: number; height: number; places: Place[] }
+interface Meta {
+  data: string; picture?: string; alt?: string; size?: number; width?: number; height?: number; places: Place[];
+  /** Only when the map is a whole printed sheet: the sheet and its Kastellorizo box in the settlements' units, and the share of its height below the map. */
+  view?: number[]; foot?: number; inset?: { box: number[]; shift: number[] };
+}
 
-const { src, caption } = Astro.props;
+const { src, caption, image, imageFull, imageAlt = '' } = Astro.props;
 const meta: Meta = JSON.parse(readFileSync(join(process.cwd(), 'public', src), 'utf-8'));
+const sheet = Boolean(meta.view && image);
+const view = meta.view ?? [0, 0, meta.size!, meta.size!];
+const inset = meta.inset;
 ---
 
 <figure class="map-figure">
-  <div class="veins" data-veins data-src={meta.data} data-size={meta.size} data-start={meta.places[0].i}>
+  <div class:list={['veins', { 'veins--sheet': sheet }]} data-veins data-src={meta.data} data-view={view.join(' ')} data-foot={meta.foot ?? 0} data-inset={inset && [...inset.box, ...inset.shift].join(' ')} data-start={meta.places[0].i}>
     <div class="veins__map" data-veins-map>
-      <img src={meta.picture} alt={meta.alt} width={meta.width} height={meta.height} loading="lazy" decoding="async" />
-      <svg viewBox={`0 0 ${meta.size} ${meta.size}`} aria-hidden="true">
-        <polyline data-veins-halo fill="none" stroke="#fff" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width: 5px" />
-        <polyline data-veins-route fill="none" stroke="#111" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width: 2px" />
-        <circle data-veins-point r="50" fill="#111" stroke="#fff" stroke-width="20" visibility="hidden" />
+      {sheet
+        ? <ZoomableImage src={image!} full={imageFull} alt={imageAlt} label="A2 sheet" />
+        : <img src={meta.picture} alt={meta.alt} width={meta.width} height={meta.height} loading="lazy" decoding="async" />}
+      <svg viewBox={view.join(' ')} aria-hidden="true">
+        {[null, ...(inset ? [inset] : [])].map((box) => (
+          <g clip-path={box ? 'url(#veins-inset)' : undefined}>
+            <g transform={box ? `translate(${box.shift.join(' ')})` : undefined}>
+              <polyline data-veins-halo fill="none" stroke="#fff" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width: 5px" />
+              <polyline data-veins-route fill="none" stroke="#111" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width: 2px" />
+              <circle data-veins-point r="50" fill="#111" stroke="#fff" stroke-width="20" visibility="hidden" />
+            </g>
+          </g>
+        ))}
+        {inset && <clipPath id="veins-inset"><rect x={inset.box[0]} y={inset.box[1]} width={inset.box[2]} height={inset.box[3]} /></clipPath>}
       </svg>
     </div>
+    <div class="veins__side">
     <div class="veins__places">
       {meta.places.map((p) => <button type="button" data-i={p.i}>{p.label}</button>)}
     </div>
@@ -45,6 +66,8 @@ const meta: Meta = JSON.parse(readFileSync(join(process.cwd(), 'public', src), '
       <p data-veins-line></p>
       <p data-veins-via></p>
     </div>
+    {sheet && <button type="button" class="veins__zoom" data-veins-zoom>Open the sheet to read it up close</button>}
+    </div>
   </div>
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
@@ -56,15 +79,17 @@ const meta: Meta = JSON.parse(readFileSync(join(process.cwd(), 'public', src), '
 
   for (const box of document.querySelectorAll<HTMLElement>('[data-veins]')) {
     const map = box.querySelector<HTMLElement>('[data-veins-map]')!;
-    const route = box.querySelector<SVGPolylineElement>('[data-veins-route]')!;
-    const halo = box.querySelector<SVGPolylineElement>('[data-veins-halo]')!;
-    const point = box.querySelector<SVGCircleElement>('[data-veins-point]')!;
+    // drawn twice on the sheet: on its map and in its Kastellorizo box
+    const lines = box.querySelectorAll<SVGPolylineElement>('[data-veins-route], [data-veins-halo]');
+    const dots = box.querySelectorAll<SVGCircleElement>('[data-veins-point]');
     const head = box.querySelector<HTMLElement>('[data-veins-head]')!;
     const line = box.querySelector<HTMLElement>('[data-veins-line]')!;
     const via = box.querySelector<HTMLElement>('[data-veins-via]')!;
     const input = box.querySelector<HTMLInputElement>('[data-veins-search]')!;
     const results = box.querySelector<HTMLElement>('[data-veins-results]')!;
-    const size = Number(box.dataset.size);
+    const [vx, vy, vw, vh] = box.dataset.view!.split(' ').map(Number);
+    const foot = Number(box.dataset.foot);
+    const inset = box.dataset.inset?.split(' ').map(Number);
     let d: Data | null = null;
 
     const cityName = (i: number) => (d!.names[i] === 'Athinai' ? 'Athens' : 'Thessaloniki');
@@ -87,11 +112,12 @@ const meta: Meta = JSON.parse(readFileSync(join(process.cwd(), 'public', src), '
       const chain = [i];
       while (d.parent[chain[chain.length - 1]] >= 0) chain.push(d.parent[chain[chain.length - 1]]);
       const points = chain.map((k) => `${d!.x[k]},${d!.y[k]}`).join(' ');
-      route.setAttribute('points', points);
-      halo.setAttribute('points', points);
-      point.setAttribute('cx', String(d.x[i]));
-      point.setAttribute('cy', String(d.y[i]));
-      point.setAttribute('visibility', 'visible');
+      for (const l of lines) l.setAttribute('points', points);
+      for (const p of dots) {
+        p.setAttribute('cx', String(d.x[i]));
+        p.setAttribute('cy', String(d.y[i]));
+        p.setAttribute('visibility', 'visible');
+      }
       const city = chain[chain.length - 1];
       if (i === city) {
         head.textContent = `${cityName(i)}: ${fmt(d.pop[i])} residents in 2021`;
@@ -111,10 +137,13 @@ const meta: Meta = JSON.parse(readFileSync(join(process.cwd(), 'public', src), '
     };
 
     map.addEventListener('click', (event) => {
-      if (!d) return;
+      if (!d || (event.target as Element).closest('dialog, button')) return;
       const r = map.getBoundingClientRect();
-      const x = ((event.clientX - r.left) / r.width) * size;
-      const y = ((event.clientY - r.top) / r.height) * size;
+      const down = (event.clientY - r.top) / r.height;
+      if (down > 1 - foot) return;                                          // the sheet's text, not its map
+      let x = vx + ((event.clientX - r.left) / r.width) * vw;
+      let y = vy + down * vh;
+      if (inset && x >= inset[0] && x <= inset[0] + inset[2] && y >= inset[1] && y <= inset[1] + inset[3]) { x -= inset[4]; y -= inset[5]; }
       let best = 0;
       let bestDistance = Infinity;
       for (let k = 0; k < d.x.length; k++) {
@@ -123,6 +152,7 @@ const meta: Meta = JSON.parse(readFileSync(join(process.cwd(), 'public', src), '
       }
       show(best);
     });
+    box.querySelector('[data-veins-zoom]')?.addEventListener('click', () => box.querySelector<HTMLButtonElement>('.zoomable__open')!.click());
     box.querySelectorAll<HTMLButtonElement>('.veins__places button').forEach((b) => {
       b.addEventListener('click', () => show(Number(b.dataset.i)));
     });
@@ -177,8 +207,8 @@ const meta: Meta = JSON.parse(readFileSync(join(process.cwd(), 'public', src), '
     background: #fff;
     cursor: crosshair;
   }
-  .veins__map img,
-  .veins__map svg {
+  .veins__map > img,
+  .veins__map > svg {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -228,4 +258,16 @@ const meta: Meta = JSON.parse(readFileSync(join(process.cwd(), 'public', src), '
   .veins__answer { margin-top: 0.8rem; font-size: 0.95rem; min-height: 6.5rem; }
   .veins__answer p { margin: 0 0 0.25rem; }
   .veins__head { font-weight: 600; }
+
+  /* a whole printed sheet, with the controls beside it on a wide window */
+  .veins--sheet .veins__map { max-width: none; aspect-ratio: 420 / 594; border-radius: 0; background: rgb(241 234 220); }
+  .veins--sheet .veins__map :global(details), .veins--sheet .veins__map :global(figure) { margin: 0; max-width: none; }
+  .veins--sheet .veins__map :global(summary) { display: none; }
+  .veins--sheet .veins__map :global(.zoomable__open) { padding: 0; border: 0; border-radius: 0; }
+  .veins--sheet .veins__map :global(.zoomable__open img) { position: static; border: 0; border-radius: 0; }
+  @media (min-width: 900px) {
+    .veins--sheet { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 1.5rem; align-items: start; }
+    .veins--sheet .veins__side { position: sticky; top: 1rem; }
+    .veins--sheet .veins__places { margin-top: 0; }
+  }
 </style>

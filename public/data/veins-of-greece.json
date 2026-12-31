@@ -1,0 +1,56 @@
+{
+ "data": "/data/30dmc-2026-day-09-veins-data.json",
+ "view": [
+  -147.0,
+  -1351.1,
+  8400.0,
+  11880.0
+ ],
+ "foot": 0.1987,
+ "inset": {
+  "box": [
+   7373.0,
+   7568.9,
+   580.0,
+   400.0
+  ],
+  "shift": [
+   -1405.0,
+   1540.0
+  ]
+ },
+ "places": [
+  {
+   "label": "Agkathia, the longest chain",
+   "i": 5268
+  },
+  {
+   "label": "Corfu",
+   "i": 87
+  },
+  {
+   "label": "Ioannina",
+   "i": 23
+  },
+  {
+   "label": "Patras",
+   "i": 2
+  },
+  {
+   "label": "Chania",
+   "i": 39
+  },
+  {
+   "label": "Rhodes",
+   "i": 38
+  },
+  {
+   "label": "Mytilene",
+   "i": 63
+  },
+  {
+   "label": "Kastellorizo",
+   "i": 1586
+  }
+ ]
+}

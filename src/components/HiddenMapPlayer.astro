@@ -36,10 +36,11 @@ const { src, caption } = Astro.props;
 </figure>
 
 <style>
-  .hmp { max-width: 760px; margin: 0 auto; }
+  /* narrower on a low window, so that Greece fits without being squeezed */
+  .hmp { max-width: max(320px, min(760px, 73.5vh)); margin: 0 auto; }
   .hmp__stage { position: relative; width: 100%; background: #000004; border: 1px solid var(--rule, #d9d4c8); }
   .hmp__canvas { display: block; width: 100%; height: auto; }
-  .hmp__wait { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 1rem; text-align: center; color: #ece4d6; font-size: 0.95rem; pointer-events: none; }
+  .hmp__wait { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; max-width: none; padding: 1rem; text-align: center; color: #ece4d6; font-size: 0.95rem; pointer-events: none; }
   .hmp__wait[hidden] { display: none; }
   .hmp__controls { display: flex; align-items: center; gap: 0.7rem; margin-top: 0.55rem; }
   .hmp__play { font: inherit; width: 2.2rem; height: 2rem; border: 1px solid var(--rule, #d9d4c8); background: transparent; cursor: pointer; }
@@ -105,7 +106,7 @@ const { src, caption } = Astro.props;
     const size = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = canvas.parentElement!.clientWidth;
-      const h = Math.min(w * ASPECT, window.innerHeight * 0.75);
+      const h = w * ASPECT;
       canvas.style.height = `${h}px`;
       cw = canvas.width = Math.round(w * dpr); ch = canvas.height = Math.round(h * dpr);
       render();
