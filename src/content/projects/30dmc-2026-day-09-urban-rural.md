@@ -15,10 +15,10 @@ thumbnailAlt: 'Red and blue branching lines across Greece, thickening toward Ath
 downloads:
   - label: 'Full-resolution map'
     href: '/downloads/30dmc-2026-day-09-map.jpg'
-    note: 'JPEG · 7016 × 4961 · 5.4 MB'
+    note: 'JPEG · 7016 × 4961 · 5.5 MB'
   - label: 'Square map'
     href: '/downloads/30dmc-2026-day-09-map-square.jpg'
-    note: 'JPEG · 4724 × 4724 · 3.9 MB'
+    note: 'JPEG · 4724 × 4724 · 4.0 MB'
 map: '/data/30dmc-2026-day-09-veins.json'
 mapComponent: 'vein-route'
 mapCaption: 'Click near any settlement, search for one or pick a place to draw its chain. Names are spelled as in the ELSTAT file. Kastellorizo lies east of this frame, so its chain starts off the map.'
@@ -103,8 +103,10 @@ settlements of 10,000 or more, about half do.
 - **Nobody travels these lines.** Links are between neighbors, and those over the
   sea are not ferry routes. Thickness counts where people live, not trips, and
   the choice of two cities is mine.
-- **Thick lines are capped.** Everything above 1 million residents is drawn at the
-  same 7 pt, or the last links into Athens would swallow Attica.
+- **Thickness is not in proportion.** It grows more slowly than the number of
+  residents, or the last links into Athens would swallow Attica. The heaviest line
+  carries 25 times as many people as a line of 100,000 but is drawn about 6 times
+  as thick. The palest lines carry nobody.
 - **Birthplace is hard to read.** I could not find whether ELSTAT counts the
   hospital or the family home as the place of birth. If it is the hospital, some
   people from villages would count as born elsewhere. Cities are also cut into
