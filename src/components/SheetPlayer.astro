@@ -4,8 +4,7 @@
  * map" empties its picture and the recording fills it in again as it plays, in the sheet's own frame; the panel "Where it hides"
  * fills at every pitch. When the map has been heard, the finished sheet fades back in, with its place names.
  *
- * Two boxes under it: "Names" takes the place names off the finished sheet; "Every pitch" shows the frame from 0 to 22 kHz instead
- * of the map's own 9 to 21, both finished and while it is drawn. Each is another version of the sheet, loaded when first asked for.
+ * The box under it, "Names", takes the place names off the finished sheet: another version of the sheet, loaded when first asked for.
  *
  * Layers, bottom to top: the live picture (canvases), the sheet without its picture (blended with `lighten`: its ground is
  * near black, so only its type and lines show), the finished sheet, which is hidden only while the map is drawn (`is-live`).
@@ -23,10 +22,9 @@ const version = (name: string) => image.replace('-wide.', `-${name}.`);
 <figure class="map-figure sp" data-sp data-src={src}>
   <div class="sp__sheet">
     <canvas class="sp__map" data-sp-map aria-hidden="true"></canvas>
-    <canvas class="sp__map sp__map--every" data-sp-map-every aria-hidden="true"></canvas>
     <canvas class="sp__panel" data-sp-panel aria-hidden="true"></canvas>
-    <img class="sp__blank" data-sp-blank data-src={version('blank')} data-every={version('every-blank')} alt="" decoding="async" />
-    <div class="sp__done" data-sp-done data-every={version('every')} data-every-full={version('every-full')} data-nonames={version('nonames')} data-nonames-full={version('nonames-full')}><ZoomableImage src={image} full={imageFull} alt={imageAlt} label="A2 sheet" /></div>
+    <img class="sp__blank" data-sp-blank data-src={version('blank')} alt="" decoding="async" />
+    <div class="sp__done" data-sp-done data-nonames={version('nonames')} data-nonames-full={version('nonames-full')}><ZoomableImage src={image} full={imageFull} alt={imageAlt} label="A2 sheet" loading="lazy" /></div>
   </div>
   <div class="sp__bar">
     <button type="button" class="sp__play" data-sp-play disabled><span data-sp-icon aria-hidden="true">&#9654;</span> <span data-sp-label>Play the map</span></button>
@@ -35,7 +33,6 @@ const version = (name: string) => image.replace('-wide.', `-${name}.`);
     <button type="button" class="sp__reveal" data-sp-reveal hidden>Show the finished sheet</button>
     <div class="sp__options">
       <label><input type="checkbox" data-sp-names checked disabled /> Names</label>
-      <label><input type="checkbox" data-sp-every disabled /> Every pitch</label>
     </div>
   </div>
   <p class="sp__error" data-sp-error role="status" hidden></p>
@@ -48,8 +45,6 @@ const version = (name: string) => image.replace('-wide.', `-${name}.`);
   .sp__sheet { position: relative; aspect-ratio: 420 / 594; background: rgb(8 6 15); isolation: isolate; overflow: hidden; }
   .sp__sheet > canvas, .sp__blank, .sp__done { position: absolute; }
   .sp__map { left: 0; top: 0; width: 100%; height: calc(482 / 594 * 100%); }
-  .sp__map--every, .is-every .sp__map { visibility: hidden; }
-  .is-every .sp__map--every { visibility: visible; }
   .sp__panel { left: calc(151 / 420 * 100%); top: calc(497 / 594 * 100%); width: calc(118 / 420 * 100%); height: calc(56 / 594 * 100%); }
   .sp__blank { inset: 0; width: 100%; height: 100%; max-width: none; mix-blend-mode: lighten; border: 0; }
   .sp__done { inset: 0; transition: opacity 2s; }
@@ -90,34 +85,28 @@ const version = (name: string) => image.replace('-wide.', `-${name}.`);
   async function start(root: HTMLElement) {
     const $ = <T extends HTMLElement>(n: string) => root.querySelector<T>(`[data-sp-${n}]`)!;
     const play = $<HTMLButtonElement>('play'), scrub = $<HTMLInputElement>('scrub'), time = $('time'), reveal = $<HTMLButtonElement>('reveal'), error = $('error'), icon = $('icon'), label = $('label');
-    const names = $<HTMLInputElement>('names'), every = $<HTMLInputElement>('every'), done = $('done');
+    const names = $<HTMLInputElement>('names'), done = $('done');
     const blank = $<HTMLImageElement>('blank'); blank.src = blank.dataset.src!;
     let live = false;                                                       // drawing from the sound, not showing the finished sheet
-    const setLive = (on: boolean) => { live = on; root.classList.toggle('is-live', on); reveal.hidden = false; reveal.textContent = on ? 'Show the finished sheet' : 'Draw it again'; boxes(); };
-    // the names belong to the finished map: they have nothing to do while it is drawn, or among all the pitches
-    const boxes = () => { names.disabled = live || every.checked; };
+    const setLive = (on: boolean) => { live = on; root.classList.toggle('is-live', on); reveal.hidden = false; reveal.textContent = on ? 'Show the finished sheet' : 'Draw it again'; names.disabled = on; };   // the names belong to the finished map
     const meta: Meta = await fetch(root.dataset.src!).then((r) => r.json());
     const lut = new Uint8Array(768);
     for (let i = 0; i < 768; i++) lut[i] = Math.max(GROUND[i % 3], parseInt(meta.magma.slice(i * 2, i * 2 + 2), 16));
 
-    // the version of the sheet the boxes ask for, in the page and in its zoom viewer
+    // the version of the sheet the box asks for, in the page and in its zoom viewer
     const figure = done.querySelector<HTMLElement>('[data-zoomable]')!, shots = figure.querySelectorAll<HTMLImageElement>('img');
     const first = { src: shots[0].getAttribute('src')!, full: figure.dataset.full! };
     const load = (src: string) => { const i = new Image(); i.src = src; return i.decode(); };
     async function choose() {
-      boxes();
-      const all = every.checked, d = done.dataset;
-      const want = all ? { src: d.every!, full: d.everyFull! } : names.checked ? first : { src: d.nonames!, full: d.nonamesFull! };
-      const under = all ? blank.dataset.every! : blank.dataset.src!;
+      const want = names.checked ? first : { src: done.dataset.nonames!, full: done.dataset.nonamesFull! };
       try {
-        await Promise.all([load(want.src), load(under)]);
-        if (all !== every.checked || (!all && (want === first) !== names.checked)) return;   // changed again meanwhile
-        root.classList.toggle('is-every', all); blank.src = under;
+        await load(want.src);
+        if ((want === first) !== names.checked) return;                      // changed again meanwhile
         for (const i of shots) i.src = want.src;
         figure.dataset.full = want.full; error.hidden = true;
       } catch (err) { console.error(err); error.hidden = false; error.textContent = 'This version of the sheet could not be loaded.'; }
     }
-    names.addEventListener('change', choose); every.addEventListener('change', choose);
+    names.addEventListener('change', choose);
 
     /** One live picture: seconds t0-t1 across, hertz f0-f1 up. */
     function picture(canvas: HTMLCanvasElement, t0: number, t1: number, f0: number, f1: number, rows: number, lo: number, hi: number, title = true) {
@@ -148,7 +137,6 @@ const version = (name: string) => image.replace('-wide.', `-${name}.`);
     }
     const pictures = [
       picture($<HTMLCanvasElement>('map'), T0, T1, F0, F1, 1000, meta.dbMin, meta.dbMax),
-      picture($<HTMLCanvasElement>('map-every'), T0, T1, 0, 22050, 1000, meta.dbMinFull, meta.dbMaxFull),
       picture($<HTMLCanvasElement>('panel'), 0, 75, 0, 22050, 300, meta.dbMinFull, meta.dbMaxFull, false),
     ];
 
@@ -199,7 +187,8 @@ const version = (name: string) => image.replace('-wide.', `-${name}.`);
       if (live) { setLive(false); return; }
       draw(); seek(0); if (audio.paused) void toggle();
     });
-    scrub.max = String(meta.duration); play.disabled = scrub.disabled = names.disabled = every.disabled = false; names.checked = true; every.checked = false; show();
+    document.addEventListener('hear-view', () => audio.pause());              // the switch above it (HearMap.astro)
+    scrub.max = String(meta.duration); play.disabled = scrub.disabled = names.disabled = false; names.checked = true; show();
     (window as any).__sp = { audio, heard, frame: [T0, T1, F0, F1] };
   }
 </script>

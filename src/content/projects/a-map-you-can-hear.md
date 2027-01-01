@@ -1,10 +1,11 @@
 ---
 title: 'A Map You Can Hear'
-summary: 'A 1904 piece for flute and piano with a map of Greece hidden in its first minute, too high and too quiet to notice. The A2 sheet shows the finished picture. Press play, and it draws itself again from the sound.'
+summary: 'A 1904 piece for flute and piano with a map of Greece hidden in its first minute, too high and too quiet to notice. Press play, and the map draws itself again from the sound.'
 date: 2026-12-31
 category: 'competitions'
 fields: ['cartography']
 context: 'Made for the 54th CaGIS Map Design Competition'
+cardText: 'CaGIS map competition · A map of Greece hidden in a flute and piano recording, drawn again as it plays'
 tags: ['ArcGIS Pro', 'Python', 'Signal processing', 'Web Audio', 'Copernicus', 'EMODnet']
 image: '/images/a-map-you-can-hear-a2-wide.webp'
 imageFull: '/images/a-map-you-can-hear-a2-full.webp'
@@ -29,15 +30,18 @@ downloads:
   - label: 'The recording with the hidden map'
     href: '/downloads/30dmc-2026-day-25-recording.flac'
     note: 'FLAC · 5:42 · 14.8 MB · open it in any spectrogram viewer'
-  - label: 'Video of the sheet drawing itself'
+  - label: 'Video of the map drawing itself'
     href: '/downloads/a-map-you-can-hear-video.mp4'
+    note: 'MP4 · 1:26 · with sound · 11 MB'
+  - label: 'Video of the A2 sheet drawing itself'
+    href: '/downloads/a-map-you-can-hear-a2-video.mp4'
     note: 'MP4 · 1:26 · with sound · 24 MB'
 map: '/data/30dmc-2026-day-25-spectro.json'
-mapComponent: 'sheet-player'
+mapComponent: 'hear-map'
 mapCaption: 'Click the sheet to read it up close. Press play, and your browser empties the picture and draws it again from the sound.'
 ---
 
-Press play under the sheet and wait a minute.
+Press play and wait a minute.
 
 It sounds like a recording of *Cantabile et Presto*, which George Enescu wrote in
 1904 for flute and piano, and it is one. But in its first minute, in pitches too
@@ -56,12 +60,12 @@ whose prompt was "Is this a map?".
 
 ## Ways to see it
 
-- **Finished**, the sheet holds the whole minute at 1:2,400,000, with the notes
-  of the flute and the piano left in place around the land.
+- **Finished**, the map holds the whole minute, with the notes of the flute and
+  the piano left in place around the land.
 - **Played**, the picture empties, then fills again as the music goes. The place
   names come back when the last island has played.
-- **Without names**, or **at every pitch**, from the boxes under the sheet. The
-  second shows the flute and the piano in full, with the map far above them.
+- **On the A2 sheet**, from the switch above the map, at 1:2,400,000. It can draw
+  itself too, and a small panel shows where the map hides among all the pitches.
 
 ## How it was made
 

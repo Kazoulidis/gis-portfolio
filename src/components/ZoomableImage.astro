@@ -24,21 +24,23 @@ interface Props {
   alt: string;
   // The fold-away heading; a page whose image is not a print can name it.
   label?: string;
+  // 'lazy' for a picture that starts hidden, which then loads when it is first shown.
+  loading?: 'eager' | 'lazy';
 }
 
-const { src, full, alt, label = 'Printed map' } = Astro.props;
+const { src, full, alt, label = 'Printed map', loading = 'eager' } = Astro.props;
 ---
 
 <details class="project-image" open>
 <summary class="project-image__toggle">{label}</summary>
 <figure class="project-image__figure" data-zoomable data-full={full ?? src}>
   <button type="button" class="zoomable__open" aria-label="Open the map full screen to zoom in">
-    <img src={src} alt={alt} loading="eager" decoding="async" />
+    <img src={src} alt={alt} loading={loading} decoding="async" />
   </button>
 
   <dialog class="zoomable__dialog" aria-label="Map viewer">
     <div class="zoomable__viewport" tabindex="0">
-      <img class="zoomable__img" src={src} alt={alt} draggable="false" />
+      <img class="zoomable__img" src={src} alt={alt} loading={loading} draggable="false" />
     </div>
     <div class="zoomable__toolbar">
       <button type="button" data-action="in" aria-label="Zoom in" title="Zoom in (+)">+</button>
@@ -71,7 +73,9 @@ const { src, full, alt, label = 'Printed map' } = Astro.props;
     let baseH = 0;
 
     const layout = () => {
-      const ratio = img.naturalWidth / img.naturalHeight || 1.4;
+      // a lazy picture may still be on its way here; the one on the page has the same shape
+      const shape = img.naturalWidth ? img : figure.querySelector<HTMLImageElement>('.zoomable__open img')!;
+      const ratio = shape.naturalWidth / shape.naturalHeight || 1.4;
       const vw = viewport.clientWidth;
       const vh = viewport.clientHeight;
       baseW = Math.min(vw, vh * ratio);

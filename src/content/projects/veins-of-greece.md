@@ -5,6 +5,7 @@ date: 2026-12-31
 category: 'competitions'
 fields: ['transport', 'society', 'cartography']
 context: 'Made for the 54th CaGIS Map Design Competition'
+cardText: 'CaGIS map competition · All 13,584 settlements, joined by lines that thicken toward Athens or Thessaloniki'
 tags: ['ArcGIS Pro', 'Python', 'Network analysis', 'Census', 'Cartography']
 image: '/images/veins-of-greece-a2-wide.webp'
 imageFull: '/images/veins-of-greece-a2-full.webp'

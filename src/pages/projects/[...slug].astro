@@ -35,7 +35,7 @@ import SaintsMap from '../../components/SaintsMap.astro';
 import CoordsMap from '../../components/CoordsMap.astro';
 import WineMap from '../../components/WineMap.astro';
 import SlimeTimelapse from '../../components/SlimeTimelapse.astro';
-import SheetPlayer from '../../components/SheetPlayer.astro';
+import HearMap from '../../components/HearMap.astro';
 import HiddenMapPlayer from '../../components/HiddenMapPlayer.astro';
 import WhatBurnsMap from '../../components/WhatBurnsMap.astro';
 import SeabedModel from '../../components/SeabedModel.astro';
@@ -88,7 +88,7 @@ const CUSTOM_MAPS: Record<string, (props: any) => any> = {
   'smell-map': SmellMap,
   'solar-hexagons': SolarHexMap,
   'saints-map': SaintsMap,
-  'sheet-player': SheetPlayer,
+  'hear-map': HearMap,
   'greek-coordinates': CoordsMap,
   'wine-pdos': WineMap,
   'slime-timelapse': SlimeTimelapse,
@@ -203,7 +203,7 @@ const formattedDate = date.toLocaleDateString('en-GB', {
 
     {/* These maps already show the printed map, so it would only repeat here. */}
     {
-      image && !['chart-swipe', 'sheet-player', 'vein-sheet'].includes(mapComponent ?? '') && (
+      image && !['chart-swipe', 'hear-map', 'vein-sheet'].includes(mapComponent ?? '') && (
         <ZoomableImage src={image} full={project.data.imageFull} alt={imageAlt ?? ''} label={project.data.imageLabel} />
       )
     }

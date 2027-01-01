@@ -47,8 +47,8 @@ in pitches too high and too quiet to notice, it carries a shaded map of Greece:
 the mountains, the islands, the seabed and, very faintly, the coasts of the
 countries around it.
 
-A later version, [A Map You Can Hear](/projects/a-map-you-can-hear), draws itself on
-an A2 sheet.
+A later version, [A Map You Can Hear](/projects/a-map-you-can-hear), draws itself in
+a larger view and on an A2 sheet.
 
 I chose the piece after hearing it live, played by Fani Valtadorou (flute)
 and Nikolay Marinov (piano). The recording here is a different one, by
