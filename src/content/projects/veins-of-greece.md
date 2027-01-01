@@ -43,7 +43,7 @@ as they gather villages and towns.
 
 The first version was an A4 sheet for
 [Day 9 of the 30 Day Map Challenge](/projects/30dmc-2026-day-09-urban-rural).
-I drew it again for a wall in December 2026.
+I redrew it at A2 in December 2026 for the competition.
 
 ## What changed at A2
 
@@ -96,8 +96,9 @@ Ioannina, Volos, Mytilene and Patras stayed on the same side each time.
 - **Nobody travels these lines.** Links are between neighbors, and those over the
   sea are not ferry routes. Thickness counts where people live, not trips, and
   the choice of two cities is mine.
-- **Thickness is not in proportion.** It grows more slowly than the number of
-  residents, or the last links into Athens would swallow Attica. The palest lines
-  carry nobody: 1,033 settlements list no residents in 2021.
+- **Thickness is not in proportion.** The line for 1 million residents is about
+  three times as thick as the one for 100,000, not ten. In true proportion, the
+  last links into Athens would swallow Attica. The palest lines carry nobody:
+  1,033 settlements list no residents in 2021.
 - **The total is 224 short.** ELSTAT's figures by settlement add up to that many
   fewer residents than its national total of 10,482,487.

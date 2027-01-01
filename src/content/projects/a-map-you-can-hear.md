@@ -84,7 +84,7 @@ whose prompt was "Is this a map?".
   correcting (the Griffin-Lim method) until the sound drew the image back.
 - **Into the music**: the result was mixed in 36 dB below the music, between
   10 and 19 kHz, where the flute and piano are quietest and the ear is least
-  sensitive. In a listening test the two versions could not be told apart.
+  sensitive. I compared the two versions by ear and could not hear a difference.
 - **For the web**, the recording is an MP3 at 256 kbit/s, the format that
   kept the map sharpest of those tested; AAC, Opus and smaller MP3s blurred it
   more. The lossless FLAC is in the downloads.
