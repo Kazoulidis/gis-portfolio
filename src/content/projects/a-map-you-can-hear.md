@@ -28,22 +28,15 @@ downloads:
   - label: 'The recording with the hidden map'
     href: '/downloads/30dmc-2026-day-25-recording.flac'
     note: 'FLAC · 5:42 · 14.8 MB · open it in any spectrogram viewer'
-  - label: 'Video of the full-screen map'
+  - label: 'Video of the sheet drawing itself'
     href: '/downloads/a-map-you-can-hear-video.mp4'
-    note: 'MP4 · 1:26 · with sound · 9.5 MB'
-  - label: 'Video of the A2 sheet'
-    href: '/downloads/a-map-you-can-hear-a2-video.mp4'
     note: 'MP4 · 1:26 · with sound · 24 MB'
 map: '/data/30dmc-2026-day-25-spectro.json'
 mapComponent: 'sheet-player'
 mapCaption: 'Click the sheet to read it up close. Press play, and your browser empties the picture and draws it again from the sound.'
-links:
-  - label: 'Open the interactive map full screen'
-    href: '/a-map-you-can-hear'
 ---
 
-Press play under the sheet and wait a minute, or
-**[open the map full screen](/a-map-you-can-hear)**.
+Press play under the sheet and wait a minute.
 
 It sounds like a recording of *Cantabile et Presto*, which George Enescu wrote in
 1904 for flute and piano, and it is one. But in its first minute, in pitches too
@@ -60,15 +53,14 @@ The first version was an A4 sheet for
 [Day 25 of the 30 Day Map Challenge](/projects/30dmc-2026-day-25-is-this-a-map),
 whose prompt was "Is this a map?".
 
-## Two ways to see it
+## Ways to see it
 
-- **On the sheet**, the whole minute is printed at 1:2,400,000, with the notes of
-  the flute and the piano left in place around the land. Play it and the picture
-  empties, then fills again as the music goes.
-- **Full screen**, the map starts black and its key speaks only of sound: time,
-  pitch, loudness. When the last island has played, the same key gains the terms
-  of a map. Point anywhere to read a moment and a pitch as a latitude and a
-  longitude.
+- **Finished**, the sheet holds the whole minute at 1:2,400,000, with the notes
+  of the flute and the piano left in place around the land.
+- **Played**, the picture empties, then fills again as the music goes. The place
+  names come back when the last island has played.
+- **Without names**, or **at every pitch**, from the boxes under the sheet. The
+  second shows the flute and the piano in full, with the map far above them.
 
 ## How it was made
 

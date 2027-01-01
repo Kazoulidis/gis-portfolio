@@ -10,6 +10,9 @@
  * swapped for the full one once it arrives; both have the same aspect, so the
  * swap does not move anything.
  *
+ * A component around it may swap the picture: it sets both images and data-full
+ * (see SheetPlayer.astro), and the next opening loads the new full copy.
+ *
  * The figure sits in an open <details>, so a reader who has seen the print
  * can fold it away and reach the interactive map and the text sooner.
  *
@@ -57,7 +60,6 @@ const { src, full, alt, label = 'Printed map' } = Astro.props;
     const viewport = figure.querySelector<HTMLElement>('.zoomable__viewport')!;
     const img = figure.querySelector<HTMLImageElement>('.zoomable__img')!;
     const status = figure.querySelector<HTMLElement>('.zoomable__status')!;
-    const fullSrc = figure.dataset.full!;
 
     // The image is laid out at its "fit" size (base width/height) and scaled
     // with a transform about its top-left corner; x/y is that corner's offset
@@ -114,22 +116,21 @@ const { src, full, alt, label = 'Printed map' } = Astro.props;
       return [e.clientX - r.left, e.clientY - r.top] as const;
     };
 
-    let loaded = fullSrc === img.getAttribute('src');
     const open = () => {
       dialog.showModal();
       layout();
       fit();
       viewport.focus();
-      if (!loaded) {
-        loaded = true;
+      const fullSrc = figure.dataset.full!;
+      if (img.getAttribute('src') !== fullSrc) {
         status.textContent = 'Loading full resolution…';
         const hi = new Image();
         hi.onload = () => {
-          img.src = fullSrc;
+          if (figure.dataset.full === fullSrc) img.src = fullSrc;
           status.textContent = '';
         };
         hi.onerror = () => {
-          loaded = false; // the next opening tries again
+          // the next opening tries again
           status.textContent = 'The full resolution could not be loaded.';
         };
         hi.src = fullSrc;

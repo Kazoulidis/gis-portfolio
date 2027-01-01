@@ -24,6 +24,8 @@ export default defineConfig({
     '/projects': '/projects/other',
     // The tab's address before it was renamed.
     '/projects/misc': '/projects/other',
+    // the map's full-screen page, now the A2 sheet on its project page
+    '/a-map-you-can-hear': '/projects/a-map-you-can-hear',
     '/polygons': '/projects/30dmc-2026-day-03-polygons',
   },
 
