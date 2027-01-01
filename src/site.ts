@@ -72,7 +72,7 @@ export const projectCategories = [
   {
     slug: 'competitions',
     label: 'Competitions',
-    blurb: 'Maps prepared for map design competitions, as printed sheets and interactive pages.',
+    blurb: 'Maps entered for the CaGIS Map Design Competition and the Atlas of Design, as printed sheets and interactive pages.',
     link: null,
     order: 'desc',
     homepage: true,

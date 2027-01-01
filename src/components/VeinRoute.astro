@@ -3,6 +3,7 @@
  * Day 9: every settlement in Greece with the next one on its way to Athens or Thessaloniki. Click the map, search or pick a
  * place, and the page walks that chain and draws it. The picture is the sheet's map frame, and positions are hundreds of
  * metres from its top left, so distances come straight from them. The settlements load when the map comes near.
+ * Day 9 opens with the longest chain drawn; the A2 sheet opens clean, and its None button takes a chain away again.
  *
  * Files (`src`, under public/):
  *   *-veins.json       { data, picture, alt, size, width, height, places: [{label, i}] }
@@ -34,7 +35,7 @@ const inset = meta.inset;
 ---
 
 <figure class="map-figure">
-  <div class:list={['veins', { 'veins--sheet': sheet }]} data-veins data-src={meta.data} data-view={view.join(' ')} data-foot={meta.foot ?? 0} data-inset={inset && [...inset.box, ...inset.shift].join(' ')} data-start={meta.places[0].i}>
+  <div class:list={['veins', { 'veins--sheet': sheet }]} data-veins data-src={meta.data} data-view={view.join(' ')} data-foot={meta.foot ?? 0} data-inset={inset && [...inset.box, ...inset.shift].join(' ')} data-start={sheet ? undefined : meta.places[0].i}>
     <div class="veins__map" data-veins-map>
       {sheet
         ? <ZoomableImage src={image!} full={imageFull} alt={imageAlt} label="A2 sheet" />
@@ -54,6 +55,7 @@ const inset = meta.inset;
     </div>
     <div class="veins__side">
     <div class="veins__places">
+      {sheet && <button type="button" data-veins-none>None</button>}
       {meta.places.map((p) => <button type="button" data-i={p.i}>{p.label}</button>)}
     </div>
     <label class="veins__search">
@@ -136,6 +138,15 @@ const inset = meta.inset;
       via.textContent = stops.length ? `Largest places on the way: ${stops.map((k) => d!.names[k]).join(', ')}.` : 'It joins the city directly.';
     };
 
+    const clear = () => {
+      if (!d) return;
+      for (const l of lines) l.removeAttribute('points');
+      for (const p of dots) p.setAttribute('visibility', 'hidden');
+      head.textContent = 'Pick a place or click the map to draw its chain.';
+      line.textContent = via.textContent = input.value = '';
+      results.replaceChildren();
+    };
+
     map.addEventListener('click', (event) => {
       if (!d || (event.target as Element).closest('dialog, button')) return;
       const r = map.getBoundingClientRect();
@@ -153,9 +164,11 @@ const inset = meta.inset;
       show(best);
     });
     box.querySelector('[data-veins-zoom]')?.addEventListener('click', () => box.querySelector<HTMLButtonElement>('.zoomable__open')!.click());
-    box.querySelectorAll<HTMLButtonElement>('.veins__places button').forEach((b) => {
+    box.querySelectorAll<HTMLButtonElement>('.veins__places [data-i]').forEach((b) => {
       b.addEventListener('click', () => show(Number(b.dataset.i)));
     });
+
+    box.querySelector('[data-veins-none]')?.addEventListener('click', clear);
 
     input.addEventListener('input', () => {
       results.replaceChildren();
@@ -187,7 +200,7 @@ const inset = meta.inset;
         .then((data: Data) => {
           d = data;
           input.disabled = false;
-          show(Number(box.dataset.start));
+          if (box.dataset.start) show(Number(box.dataset.start)); else clear();
         })
         .catch(() => { head.textContent = 'The settlements could not be loaded.'; });
     }, { rootMargin: '400px' }).observe(box);

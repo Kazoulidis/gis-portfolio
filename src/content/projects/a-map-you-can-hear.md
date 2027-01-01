@@ -4,8 +4,8 @@ summary: 'A 1904 piece for flute and piano with a map of Greece hidden in its fi
 date: 2026-12-31
 category: 'competitions'
 fields: ['cartography']
-context: 'Made for the 54th CaGIS Map Design Competition'
-cardText: 'CaGIS map competition · A map of Greece hidden in a flute and piano recording, drawn again as it plays'
+context: 'Entry for the 54th CaGIS Map Design Competition and the Atlas of Design, Volume 8'
+cardText: 'CaGIS and Atlas of Design entry · A map of Greece hidden in a flute and piano recording, drawn again as it plays'
 tags: ['ArcGIS Pro', 'Python', 'Signal processing', 'Web Audio', 'Copernicus', 'EMODnet']
 image: '/images/a-map-you-can-hear-a2-wide.webp'
 imageFull: '/images/a-map-you-can-hear-a2-full.webp'
@@ -63,7 +63,10 @@ whose prompt was "Is this a map?".
 - **Finished**, the map holds the whole minute, with the notes of the flute and
   the piano left in place around the land.
 - **Played**, the picture empties, then fills again as the music goes. The place
-  names come back when the last island has played.
+  names come back when the last island has played. It can play at up to twice
+  the speed.
+- **With all pitches**, from the box beside the map, the picture runs from 0 to
+  22 kHz: the map squeezed into the top half, the flute and the piano below it.
 - **On the A2 sheet**, from the switch above the map, at 1:2,400,000. It can draw
   itself too, and a small panel shows where the map hides among all the pitches.
 

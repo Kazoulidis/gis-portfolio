@@ -4,8 +4,8 @@ summary: 'An A2 sheet of all 13,584 settlements in Greece, each joined to a neig
 date: 2026-12-31
 category: 'competitions'
 fields: ['transport', 'society', 'cartography']
-context: 'Made for the 54th CaGIS Map Design Competition'
-cardText: 'CaGIS map competition · All 13,584 settlements, joined by lines that thicken toward Athens or Thessaloniki'
+context: 'Entry for the 54th CaGIS Map Design Competition and the Atlas of Design, Volume 8'
+cardText: 'CaGIS and Atlas of Design entry · All 13,584 settlements, joined by lines that thicken toward Athens or Thessaloniki'
 tags: ['ArcGIS Pro', 'Python', 'Network analysis', 'Census', 'Cartography']
 image: '/images/veins-of-greece-a2-wide.webp'
 imageFull: '/images/veins-of-greece-a2-full.webp'
@@ -43,7 +43,7 @@ as they gather villages and towns.
 
 The first version was an A4 sheet for
 [Day 9 of the 30 Day Map Challenge](/projects/30dmc-2026-day-09-urban-rural).
-I redrew it at A2 in December 2026 for the competition.
+I redrew it at A2 in December 2026 for the CaGIS competition.
 
 ## What changed at A2
 
@@ -100,5 +100,3 @@ Ioannina, Volos, Mytilene and Patras stayed on the same side each time.
   three times as thick as the one for 100,000, not ten. In true proportion, the
   last links into Athens would swallow Attica. The palest lines carry nobody:
   1,033 settlements list no residents in 2021.
-- **The total is 224 short.** ELSTAT's figures by settlement add up to that many
-  fewer residents than its national total of 10,482,487.
