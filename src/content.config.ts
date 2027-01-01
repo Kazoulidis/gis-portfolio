@@ -63,6 +63,9 @@ const projects = defineCollection({
     // interactive one supports it.
     image: z.string().optional(),
     imageAlt: z.string().optional(),
+    // A picture made for link previews, 1200 x 630. Without it the preview is
+    // `image`, whole, which for a tall sheet is a narrow strip (see og.ts).
+    card: z.string().optional(),
     // A larger copy of `image` for the zoom viewer, fetched only when someone
     // opens it - the page itself loads the light `image`. Without it the
     // viewer zooms into `image`.

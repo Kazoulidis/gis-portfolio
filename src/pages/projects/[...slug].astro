@@ -173,7 +173,7 @@ const formattedDate = date.toLocaleDateString('en-GB', {
   title={plainTitle(title)}
   description={summary}
   image={cardSource(project.data) ? `/og/${project.id}.jpg` : undefined}
-  imageAlt={imageAlt ?? project.data.thumbnailAlt}
+  imageAlt={project.data.card ? project.data.thumbnailAlt : (imageAlt ?? project.data.thumbnailAlt)}
   type="article"
   noindex={!isPublic(project)}
 >

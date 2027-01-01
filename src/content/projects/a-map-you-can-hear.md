@@ -10,6 +10,7 @@ image: '/images/a-map-you-can-hear-a2-wide.webp'
 imageFull: '/images/a-map-you-can-hear-a2-full.webp'
 imageAlt: 'Printed A2 portrait sheet on a near-black ground: a spectrogram in purple, orange and pale yellow, in which a shaded map of Greece with its islands and seabed stands out among short bright dashes of flute and piano notes, with place names, seconds along the bottom and kilohertz up the side. Below, an explanation, a picture of where the map hides among all the pitches, and a key.'
 imageLabel: 'A2 sheet'
+card: '/images/a-map-you-can-hear-card.jpg'
 thumbnail: '/images/a-map-you-can-hear-a2-square.webp'
 thumbnailAlt: 'A spectrogram in which a map of Greece glows orange among the dashes of musical notes'
 dataSource:

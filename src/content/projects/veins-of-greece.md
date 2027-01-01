@@ -10,6 +10,7 @@ image: '/images/veins-of-greece-a2-wide.webp'
 imageFull: '/images/veins-of-greece-a2-full.webp'
 imageAlt: 'Printed A2 portrait sheet on cream paper: every settlement of Greece joined by lines that thicken toward two cities, red for Athens and blue for Thessaloniki, like two trees of veins over a faint relief of land and sea. Below, an explanation, a table of the two cities and a small map of the longest chain, from Crete to Athens.'
 imageLabel: 'A2 sheet'
+card: '/images/veins-of-greece-card.jpg'
 thumbnail: '/images/veins-of-greece-a2-square.webp'
 thumbnailAlt: 'Red and blue branching lines on cream paper, thickening toward Athens and Thessaloniki'
 downloads:
@@ -97,3 +98,5 @@ Ioannina, Volos, Mytilene and Patras stayed on the same side each time.
 - **Thickness is not in proportion.** It grows more slowly than the number of
   residents, or the last links into Athens would swallow Attica. The palest lines
   carry nobody: 1,033 settlements list no residents in 2021.
+- **The total is 224 short.** ELSTAT's figures by settlement add up to that many
+  fewer residents than its national total of 10,482,487.

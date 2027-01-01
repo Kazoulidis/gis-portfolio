@@ -19,14 +19,14 @@ const publicPath = (path: string) => join(process.cwd(), 'public', path);
 const publicFile = (path: string) => readFile(publicPath(path));
 
 /**
- * The image a project's card is cut from: the wide print image, else the
- * square thumbnail, whichever is actually on disk. A draft is built before
+ * The image a project's card is cut from: its own card if it has one, the
+ * wide print image, else the square thumbnail, whichever is actually on disk. A draft is built before
  * its map is exported, so its frontmatter can name images that don't exist
  * yet; such a page gets no card of its own (and falls back to the site's)
  * rather than failing the whole build.
  */
-export function cardSource(data: { image?: string; thumbnail?: string }) {
-  return [data.image, data.thumbnail].find((p): p is string => Boolean(p) && existsSync(publicPath(p!)));
+export function cardSource(data: { card?: string; image?: string; thumbnail?: string }) {
+  return [data.card, data.image, data.thumbnail].find((p): p is string => Boolean(p) && existsSync(publicPath(p!)));
 }
 
 /**
