@@ -42,7 +42,8 @@ dataSource:
 Every settlement in Greece is joined to a neighbor, that neighbor to the next,
 and so on until the chain reaches Athens or Thessaloniki. Each line then carries
 everyone living upstream of it. A hamlet is a hair-thin line, and the lines grow
-as they gather villages and towns.
+as they gather villages and towns. At first glance you see two hearts, or a
+respiratory system with its two lungs.
 
 The first version was an A4 sheet for
 [Day 9 of the 30 Day Map Challenge](/projects/30dmc-2026-day-09-urban-rural).

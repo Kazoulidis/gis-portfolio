@@ -42,7 +42,8 @@ Maps of this theme usually sort places into two colors, urban or rural. This one
 draws the two as a single body instead. Every settlement in Greece is joined to
 a neighbor, that neighbor to the next, and so on until the chain reaches Athens
 or Thessaloniki. Each line then carries everyone living upstream of it. A hamlet
-is a hair-thin line, and the lines grow as they gather villages and towns.
+is a hair-thin line, and the lines grow as they gather villages and towns. At
+first glance you see two hearts, or a respiratory system with its two lungs.
 
 A larger version, redrawn as an A2 sheet, is
 [The Veins of Greece](/projects/veins-of-greece).
