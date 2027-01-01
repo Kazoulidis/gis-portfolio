@@ -12,7 +12,7 @@ imageFull: '/images/thesis-emissions-map-full.webp'
 imageLabel: 'Result map from the thesis'
 imageAlt: 'Map of Greater Thessaloniki with every road colored by its yearly emissions per kilometer, from pale yellow under 100 tonnes of CO2 equivalent to red between 4,000 and 8,000; the city streets are mostly yellow, and the main roads into and out of the city are orange and red'
 thumbnail: '/images/thesis-emissions-square.webp'
-thumbnailAlt: 'The roads of central Thessaloniki colored by yearly emissions per kilometer, from pale yellow for side streets to orange and red for the main roads'
+thumbnailAlt: 'The roads of Thessaloniki and its surroundings colored by yearly emissions per kilometer, from pale yellow for side streets to orange and red for the main roads'
 dataSource:
   - label: 'Copernicus Atmosphere Monitoring Service - CAMS-GLOB-ANT global anthropogenic emissions, road transport, 2025'
     href: 'https://eccad.sedoo.fr/'
