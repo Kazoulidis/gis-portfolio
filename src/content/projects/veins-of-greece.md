@@ -15,7 +15,7 @@ thumbnailAlt: 'Red and blue branching lines on cream paper, thickening toward At
 downloads:
   - label: 'A2 sheet'
     href: '/downloads/veins-of-greece-a2.pdf'
-    note: 'PDF · 420 × 594 mm · 3.6 MB'
+    note: 'PDF · 420 × 594 mm · December 2026 · 3.6 MB'
 map: '/data/veins-of-greece.json'
 mapComponent: 'vein-sheet'
 mapCaption: 'Click anywhere on the map to draw the chain from the nearest settlement. Kastellorizo lies east of the sheet, so its chain starts in the small box. Names are spelled as in the ELSTAT file.'
@@ -41,7 +41,7 @@ as they gather villages and towns.
 
 The first version was an A4 sheet for
 [Day 9 of the 30 Day Map Challenge](/projects/30dmc-2026-day-09-urban-rural).
-This one was drawn again for a wall.
+I drew it again for a wall in December 2026.
 
 ## What changed at A2
 
