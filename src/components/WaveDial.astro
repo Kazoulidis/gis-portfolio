@@ -108,10 +108,11 @@ const TICKS = Array.from({ length: 16 }, (_, i) => i * 22.5);
 <script>
   import * as L from 'leaflet';
   import { whenNear } from '../lazy';
+  import { wheelAfterPress } from '../wheel';
   import 'leaflet/dist/leaflet.css';
 
   const BASEMAP = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
-  const ATTRIBUTION = 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ';
+  const ATTRIBUTION = 'Tiles &copy; <a href="https://www.esri.com/">Esri</a> - Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
   const box = document.querySelector<HTMLElement>('[data-wave]');
   if (box) whenNear(box, () => start(box));
 
@@ -187,7 +188,8 @@ const TICKS = Array.from({ length: 16 }, (_, i) => i * 22.5);
 
     // ---- the map ----
     const mapEl = $<HTMLElement>('map');
-    const map = L.map(mapEl, { scrollWheelZoom: true, zoomSnap: 0.25 });
+    const map = L.map(mapEl, { scrollWheelZoom: false, zoomSnap: 0.25 });
+    wheelAfterPress(map.getContainer(), map.scrollWheelZoom);
     L.tileLayer(BASEMAP, { attribution: ATTRIBUTION, maxZoom: 16, maxNativeZoom: 16 }).addTo(map);
     L.control.scale({ imperial: false }).addTo(map);
     const bounds = L.latLngBounds(meta.bounds), fine = L.latLngBounds(meta.area);
@@ -277,7 +279,9 @@ const TICKS = Array.from({ length: 16 }, (_, i) => i * 22.5);
     let dragging = false;
     compass.addEventListener('pointerdown', (e) => { dragging = true; compass.setPointerCapture(e.pointerId); theta = angleAt(e); update(); });
     compass.addEventListener('pointermove', (e) => { if (dragging) { theta = angleAt(e); update(); } });
-    compass.addEventListener('pointerup', () => { dragging = false; theta = Math.round(theta / 5) * 5 % 360; update(); });
+    const release = () => { dragging = false; theta = Math.round(theta / 5) * 5 % 360; update(); };
+    compass.addEventListener('pointerup', release);
+    compass.addEventListener('pointercancel', release);   // a touch the browser takes over, to scroll for instance
     compass.addEventListener('keydown', (e) => {
       const step = e.shiftKey ? 5 : 22.5;
       if (e.key === 'ArrowRight' || e.key === 'ArrowUp') theta = (theta + step) % 360;

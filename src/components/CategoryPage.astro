@@ -20,12 +20,15 @@ interface Props {
 
 const { category, projects, years = [], year } = Astro.props;
 const withYears = year !== undefined && years.length > 1;
+// The newest year has two addresses, its own and the category's. Search engines
+// are given the category's, as the sitemap does, until a newer year takes it over.
 const heading = withYears ? `${category.label} ${year}` : category.label;
 ---
 
 <BaseLayout
   title={`${heading} - Projects`}
   description={category.blurb}
+  canonical={year !== undefined && year === years[0] ? `/projects/${category.slug}` : undefined}
 >
   <h1>Projects</h1>
   <p class="muted">

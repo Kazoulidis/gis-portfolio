@@ -33,7 +33,7 @@ downloads:
 map: '/data/30dmc-2026-day-17-eclipses.json'
 mapComponent: 'eclipse-paths'
 mapCaption: 'Pick an eclipse from the list, or step with the arrows, to see how much of the Sun it covered; the map moves to its path, and can be dragged and zoomed. Press Play, or drag the time slider, to move its shadow across Greece minute by minute; Whole eclipse goes back to the overall coverage. Dates before 1582 are in the Julian calendar.'
-draft: true
+draft: false
 ---
 
 **Prompt:** Light & dark.

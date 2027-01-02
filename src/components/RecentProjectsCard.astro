@@ -5,7 +5,7 @@
  * under it switch between the featured projects and the most recent ones.
  *
  * Cycles every few seconds (a project can ask for longer with `cardSeconds`), pauses while the pointer or keyboard focus is on
- * it or the tab is hidden, and never moves on its own for readers who ask for
+ * it, the tab is hidden or the pause button is pressed (the only way to stop it on a touch screen), and never moves on its own for readers who ask for
  * reduced motion; the dots switch slides by hand either way. Without
  * JavaScript the first featured project shows and still links.
  */
@@ -97,6 +97,9 @@ const sets = [
               {set.label}
             </button>
           ))}
+          <button type="button" class="recent-card__mode recent-card__pause" data-pause aria-label="Pause the slideshow">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path class="recent-card__bars" d="M4.5 3h2.5v10H4.5zM9 3h2.5v10H9z" /><path class="recent-card__play" d="M5 3l8 5-8 5z" /></svg>
+          </button>
         </div>
       )}
     </section>
@@ -122,12 +125,13 @@ const sets = [
     let timer: number | undefined;
     let hovered = false;
     let focused = false;
+    let paused = false;
     let active: Set;
 
     const stop = () => window.clearTimeout(timer);
     const start = () => {
       stop();
-      if (active?.moves && !reduced && !hovered && !focused && !document.hidden)
+      if (active?.moves && !reduced && !paused && !hovered && !focused && !document.hidden)
         timer = window.setTimeout(() => {
           active.show(active.current + 1);
           start();
@@ -187,12 +191,21 @@ const sets = [
     if (sets.length === 0) continue;
 
     // A set that lost all its projects takes its button with it.
-    const modes = [...card.querySelectorAll<HTMLButtonElement>('.recent-card__mode')].filter((mode) => {
+    const modes = [...card.querySelectorAll<HTMLButtonElement>('[data-mode]')].filter((mode) => {
       if (sets.some((set) => set.key === mode.dataset.mode)) return true;
       mode.remove();
       return false;
     });
-    if (modes.length < 2) card.querySelector('.recent-card__modes')?.remove();
+    if (modes.length < 2) modes.forEach((mode) => mode.remove());
+
+    const pause = card.querySelector<HTMLButtonElement>('[data-pause]');
+    if (reduced || !sets.some((set) => set.moves)) pause?.remove();   // nothing moves, so nothing to pause
+    pause?.addEventListener('click', () => {
+      paused = !paused;
+      pause.classList.toggle('is-paused', paused);
+      pause.setAttribute('aria-label', paused ? 'Play the slideshow' : 'Pause the slideshow');
+      start();
+    });
 
     const choose = (key: string | undefined) => {
       active = sets.find((set) => set.key === key) ?? sets[0];
@@ -333,6 +346,7 @@ const sets = [
   }
 
   .recent-card__dot {
+    position: relative;
     width: 0.5rem;
     height: 0.5rem;
     padding: 0;
@@ -340,6 +354,13 @@ const sets = [
     border-radius: 50%;
     background: transparent;
     cursor: pointer;
+  }
+
+  /* A taller, wider target than the dot itself, up to halfway to the next one. */
+  .recent-card__dot::before {
+    content: '';
+    position: absolute;
+    inset: -0.6rem -0.25rem;
   }
 
   .recent-card__dot[aria-current='true'] {
@@ -422,6 +443,23 @@ const sets = [
     background: var(--accent);
     border-color: var(--accent);
     color: var(--bg-surface);
+  }
+
+  .recent-card__pause {
+    display: grid;
+    place-items: center;
+    padding: 0.2rem 0.5rem;
+  }
+
+  .recent-card__pause svg {
+    width: 0.85rem;
+    height: 0.85rem;
+    fill: currentColor;
+  }
+
+  .recent-card__pause:not(.is-paused) .recent-card__play,
+  .recent-card__pause.is-paused .recent-card__bars {
+    display: none;
   }
 
   @media (prefers-reduced-motion: reduce) {

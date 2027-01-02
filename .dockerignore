@@ -5,7 +5,6 @@ dist
 .astro
 .git
 .github
-deploy
 *.log
 .env
 .env.production

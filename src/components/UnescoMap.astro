@@ -44,6 +44,7 @@ const components = layers.find((l) => /component/i.test(l.name))?.src ?? layers[
 <script>
   import * as L from 'leaflet';
   import { whenNear } from '../lazy';
+  import { wheelAfterPress } from '../wheel';
   import 'leaflet/dist/leaflet.css';
 
   const BASEMAP = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
@@ -143,7 +144,8 @@ const components = layers.find((l) => /component/i.test(l.name))?.src ?? layers[
     const compsSrc = el.dataset.components;
     if (!sitesSrc || !compsSrc) return;
 
-    const map = L.map(el, { scrollWheelZoom: true });
+    const map = L.map(el, { scrollWheelZoom: false });
+    wheelAfterPress(map.getContainer(), map.scrollWheelZoom);
     // Esri's canvas basemaps have real tiles only to z16 over Greece; past that
     // they answer with a "Map data not yet available" placeholder. maxNativeZoom
     // makes Leaflet stretch the z16 tiles instead, so the data can still be
@@ -173,6 +175,10 @@ const components = layers.find((l) => /component/i.test(l.name))?.src ?? layers[
     // Sized against the map, not a fixed number: at 340px a popup spills off a
     // 375px phone screen.
     const popupWidth = Math.max(220, Math.min(360, el.clientWidth - 56));
+    // Leaflet keeps one element for the popup, so it is listened to once, and
+    // each opening only changes what its arrows do.
+    let wired = false;
+    let onStep: (step: number) => void = () => {};
     const popup = L.popup({
       maxWidth: popupWidth,
       minWidth: Math.min(280, popupWidth),
@@ -293,14 +299,18 @@ const components = layers.find((l) => /component/i.test(l.name))?.src ?? layers[
       // One delegated listener rather than re-binding per render. Propagation
       // must stop here: a click that reaches the map closes the popup, so the
       // arrows would otherwise dismiss the gallery they are paging through.
+      onStep = (step) => {
+        current = (current + step + imgs.length) % imgs.length;
+        renderGallery();
+      };
       const root = popup.getElement();
-      if (root && imgs.length > 1) {
+      if (root && !wired) {
+        wired = true;
         L.DomEvent.on(root, 'click', (ev: Event) => {
           const btn = (ev.target as HTMLElement).closest<HTMLButtonElement>('.unesco-popup__arrow');
           if (!btn) return;
           L.DomEvent.stop(ev);
-          current = (current + Number(btn.dataset.step) + imgs.length) % imgs.length;
-          renderGallery();
+          onStep(Number(btn.dataset.step));
         });
       }
     };

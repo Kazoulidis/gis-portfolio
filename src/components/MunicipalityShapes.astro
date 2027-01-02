@@ -48,6 +48,7 @@ const shapes = '/data/30dmc-2026-day-03-shapes.json';
   import * as L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
   import { whenNear } from '../lazy';
+  import { wheelAfterPress } from '../wheel';
   import { CLASSES, colourFor, shapePath, type Shape } from '../day03';
 
   const BASEMAP = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
@@ -84,7 +85,8 @@ const shapes = '/data/30dmc-2026-day-03-shapes.json';
     const total = shapes.length;
 
     // --- Map ---------------------------------------------------------------
-    const map = L.map(mapEl, { preferCanvas: true, scrollWheelZoom: true });
+    const map = L.map(mapEl, { preferCanvas: true, scrollWheelZoom: false });
+    wheelAfterPress(map.getContainer(), map.scrollWheelZoom);
     L.tileLayer(BASEMAP, { attribution: ATTRIBUTION, maxZoom: 16, maxNativeZoom: 16 }).addTo(map);
     L.control.scale({ imperial: false }).addTo(map);
 
@@ -172,12 +174,16 @@ const shapes = '/data/30dmc-2026-day-03-shapes.json';
         `<dt>Pieces</dt><dd>${s.parts}</dd></dl></div>`;
     }
 
+    /** Whether a municipality answers the search, and how it looks when not highlighted: faded if it does not. */
+    const found = (s: Shape, q = search.value.trim().toLowerCase()) => !q || s.name.toLowerCase().includes(q) || s.unit.toLowerCase().includes(q);
+    const rest = (s: Shape): L.PathOptions => (found(s) ? base(s.pp) : { ...base(s.pp), fillOpacity: 0.12, weight: 0.3 });
+
     function highlight(code: string | null, on: boolean) {
       if (!code) return;
       const layer = layers.get(code);
       const s = byCode.get(code);
       if (layer && s) {
-        layer.setStyle(on ? { color: '#23282d', weight: 2.2, fillOpacity: 1 } : base(s.pp));
+        layer.setStyle(on ? { color: '#23282d', weight: 2.2, fillOpacity: 1 } : rest(s));
         if (on) layer.bringToFront();
       }
       tiles.get(code)?.classList.toggle('is-active', on);
@@ -206,10 +212,10 @@ const shapes = '/data/30dmc-2026-day-03-shapes.json';
       const q = search.value.trim().toLowerCase();
       let shown = 0;
       for (const s of shapes) {
-        const ok = !q || s.name.toLowerCase().includes(q) || s.unit.toLowerCase().includes(q);
+        const ok = found(s, q);
         tiles.get(s.code)!.hidden = !ok;
         const layer = layers.get(s.code)!;
-        layer.setStyle(ok ? base(s.pp) : { fillOpacity: 0.12, weight: 0.3 });
+        layer.setStyle(rest(s));
         if (ok) shown++;
       }
       count.textContent = shown === total ? `${total} municipalities` : `${shown} of ${total}`;

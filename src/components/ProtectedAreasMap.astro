@@ -44,6 +44,7 @@ const { src, caption } = Astro.props;
 <script>
   import * as L from 'leaflet';
   import { whenNear } from '../lazy';
+  import { wheelAfterPress } from '../wheel';
   import 'leaflet/dist/leaflet.css';
 
   const BASEMAP = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
@@ -133,7 +134,8 @@ const { src, caption } = Astro.props;
 
     // preferCanvas: one canvas beats 803 SVG paths, and all interaction here
     // goes through the custom hit-test below rather than per-path events.
-    const map = L.map(el, { scrollWheelZoom: true, preferCanvas: true });
+    const map = L.map(el, { scrollWheelZoom: false, preferCanvas: true });
+    wheelAfterPress(map.getContainer(), map.scrollWheelZoom);
     // Esri's canvas basemaps have real tiles only to z16 over Greece; past that
     // they answer with a "Map data not yet available" placeholder. maxNativeZoom
     // makes Leaflet stretch the z16 tiles instead, so the data can still be

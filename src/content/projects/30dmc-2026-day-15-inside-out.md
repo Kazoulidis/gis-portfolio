@@ -31,7 +31,7 @@ downloads:
 map: '/data/30dmc-2026-day-15-swap.json'
 mapComponent: 'relief-swap'
 mapCaption: 'Drag the slider to move the height between the real relief (0%) and the swapped one (100%), and on to 200%, where the swap is pushed twice as far. The labels show each place''s height at the slider''s mix.'
-draft: true
+draft: false
 ---
 
 **Prompt:** Inside out. Something on this map is not quite right.

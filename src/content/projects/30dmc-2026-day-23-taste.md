@@ -35,7 +35,7 @@ downloads:
 map: '/data/30dmc-2026-day-23-wines.json'
 mapComponent: 'wine-pdos'
 mapCaption: 'Pick a grape to see the PDOs that allow it. Click anywhere on an area for every PDO there, with its grapes, wine types and maximum yield.'
-draft: true
+draft: false
 ---
 
 **Prompt:** Senses: Taste.

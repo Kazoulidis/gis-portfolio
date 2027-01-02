@@ -54,6 +54,7 @@ const { src, caption } = Astro.props;
   import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
   import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js';
   import { drawWhileVisible, whenNear } from '../lazy';
+  import { orbitZoom, wheelAfterPress } from '../wheel';
 
   type Meta = { size_km: number; t0: number; t1: number; n: number; path: string; floor: string; heights: string; trips: number; wide?: { size_km: number; floor: string; heights: string };
     labels: { name: string; x: number; y: number; t: number; when: string; km: number; days: number; far?: boolean }[] };
@@ -83,6 +84,7 @@ const { src, caption } = Astro.props;
     const camera = new THREE.PerspectiveCamera(32, 1, 10, 20000);
     camera.position.set(S * 1.7, HEIGHT * 0.8, S * 2.1);
     const controls = new OrbitControls(camera, renderer.domElement);
+    wheelAfterPress(renderer.domElement, orbitZoom(controls));
     controls.target.set(0, HEIGHT * 0.47, 0); controls.enableDamping = true; controls.minDistance = S * 0.6; controls.maxDistance = S * 3.2;   // no further out than the fog hides the floor's edges
     controls.maxPolarAngle = Math.PI * 0.49; controls.autoRotate = true; controls.autoRotateSpeed = 0.35; controls.enablePan = false;
 
@@ -215,7 +217,6 @@ const { src, caption } = Astro.props;
       }
     }
     let lastPlace = 0;
-    (window as any).__tower = { upTo, controls, camera, render: () => { controls.update(); renderer.render(scene, camera); labelR.render(scene, camera); declutter(); labelR.render(scene, camera); }, HEIGHT, S, trunk: [hx, hz], Y, meta: { t0: meta.t0, t1: meta.t1 }, scene };
 
     function frame(now: number) {
       if (playing) {

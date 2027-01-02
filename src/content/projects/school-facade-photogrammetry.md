@@ -19,7 +19,7 @@ downloads:
     note: 'glTF binary · meters · 6.0 MB'
 map: '/data/photogrammetry-facade-models.json'
 mapComponent: 'photo-models'
-mapCaption: 'Drag to turn, scroll or pinch to zoom. The red labels are the errors of the eight taped distances that set the scale; click one for its numbers. Measure gives the distance between two clicks, in meters. The house number is blurred.'
+mapCaption: 'Drag to turn, pinch or click and then scroll to zoom. The red labels are the errors of the eight taped distances that set the scale; click one for its numbers. Measure gives the distance between two clicks, in meters. The house number is blurred.'
 links:
   - label: 'Philippi, 1994: aerial triangulation to orthophoto'
     href: '/projects/school-philippi-aerial-triangulation'

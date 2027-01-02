@@ -59,6 +59,7 @@ const { src, caption } = Astro.props;
   import * as L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
   import { whenNear } from '../lazy';
+  import { wheelAfterPress } from '../wheel';
 
   type Meta = { bounds: [[number, number], [number, number]]; size: [number, number]; origin: [number, number]; res: number; a: string; b: string;
     labels: { name: string; km2: number; lat: number; lon: number }[]; stats: { ops_none: Record<string, number>; dead_km2: number; dead_pct: number } };
@@ -93,7 +94,8 @@ const { src, caption } = Astro.props;
 
     // the map
     const bounds = L.latLngBounds(meta.bounds);
-    const map = L.map($<HTMLElement>('map'), { scrollWheelZoom: true, zoomSnap: 0.25, maxBounds: bounds.pad(0.05), maxBoundsViscosity: 0.8 });
+    const map = L.map($<HTMLElement>('map'), { scrollWheelZoom: false, zoomSnap: 0.25, maxBounds: bounds.pad(0.05), maxBoundsViscosity: 0.8 });
+    wheelAfterPress(map.getContainer(), map.scrollWheelZoom);
     L.tileLayer(BASEMAP, { attribution: ATTRIBUTION, maxZoom: 13, maxNativeZoom: 16 }).addTo(map);
     L.control.scale({ imperial: false }).addTo(map);
     const fit = () => map.getBoundsZoom(L.latLngBounds([[34.8, 19.4], [41.75, 28.3]]));
@@ -168,6 +170,5 @@ const { src, caption } = Astro.props;
     const radios = [...$<HTMLElement>('layers').querySelectorAll<HTMLInputElement>('input')];
     for (const r of radios) r.addEventListener('change', () => { if (r.checked) paint(r.value); });
     paint('reach');
-    (window as any).__sig = { map, paint };
   }
 </script>

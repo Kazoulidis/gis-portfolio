@@ -58,6 +58,7 @@ const { src, caption } = Astro.props;
   import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
   import { CSS2DRenderer, CSS2DObject } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
   import { drawWhileVisible, whenNear } from '../lazy';
+  import { orbitZoom, wheelAfterPress } from '../wheel';
 
   type Bar = { label: string; tape: number; model: number; a: [number, number, number]; b: [number, number, number] };
   type Model = { id: string; label: string; src: string; mb: number; metric: boolean; note: string; bars?: Bar[] };
@@ -80,6 +81,7 @@ const { src, caption } = Astro.props;
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 200);
     const controls = new OrbitControls(camera, renderer.domElement);
+    wheelAfterPress(renderer.domElement, orbitZoom(controls));
     controls.enableDamping = true;
 
     const loader = new GLTFLoader();

@@ -64,6 +64,7 @@ const { src, caption } = Astro.props;
   import * as L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
   import { whenNear } from '../lazy';
+  import { wheelAfterPress } from '../wheel';
 
   type Frame = { kind: 'summer' | 'month' | 'day'; label: string; m?: number; date?: string; front?: number; wind_from?: number; wind_ms?: number };
   type Plant = { name: string; load_pe: number; plant: [number, number]; outfall: [number, number] };
@@ -100,7 +101,8 @@ const { src, caption } = Astro.props;
     for (let v = 1; v < 256; v++) { const c = decode(v); cls[v] = BOUNDS.findIndex((b) => c < b); }
 
     const bounds = L.latLngBounds(meta.bounds);
-    const map = L.map($<HTMLElement>('map'), { scrollWheelZoom: true, zoomSnap: 0.25, maxBounds: bounds.pad(0.1), maxBoundsViscosity: 0.8 });
+    const map = L.map($<HTMLElement>('map'), { scrollWheelZoom: false, zoomSnap: 0.25, maxBounds: bounds.pad(0.1), maxBoundsViscosity: 0.8 });
+    wheelAfterPress(map.getContainer(), map.scrollWheelZoom);
     L.tileLayer(BASEMAP, { attribution: ATTRIBUTION, maxZoom: 14, maxNativeZoom: 16 }).addTo(map);
     L.control.scale({ imperial: false }).addTo(map);
     map.fitBounds(L.latLngBounds([[40.22, 22.55], [40.66, 23.12]]), { animate: false });
@@ -206,6 +208,5 @@ const { src, caption } = Astro.props;
     });
     for (const r of $<HTMLElement>('modes').querySelectorAll<HTMLInputElement>('input')) r.addEventListener('change', () => { if (r.checked) setMode(r.value as any); });
     setMode('summer');
-    (window as any).__sml = { map, paint, meta };
   }
 </script>

@@ -69,6 +69,7 @@ const { src, caption } = Astro.props;
   import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
   import { LineGeometry } from 'three/examples/jsm/lines/LineGeometry.js';
   import { drawWhileVisible, whenNear } from '../lazy';
+  import { orbitZoom, wheelAfterPress } from '../wheel';
 
   type Mode = 'survey' | 'emodnet' | 'diff';
   type Meta = { x0: number; y1: number; cell: number; nx: number; ny: number; grid: string; drape: Record<Mode, string>; cable: [number, number, number][];
@@ -100,6 +101,7 @@ const { src, caption } = Astro.props;
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(32, 1, 50, 90000);
     const controls = new OrbitControls(camera, renderer.domElement);
+    wheelAfterPress(renderer.domElement, orbitZoom(controls));
     controls.enableDamping = true; controls.minDistance = 600; controls.maxDistance = 32000; controls.maxPolarAngle = Math.PI * 0.485; controls.autoRotateSpeed = 0.5;
 
     // the surface: one vertex per 15 m cell, the triangles only where all three corners were surveyed
@@ -235,7 +237,6 @@ const { src, caption } = Astro.props;
       labelR.setSize(w, hh); camera.aspect = w / hh; camera.updateProjectionMatrix(); cmat.resolution.set(w, hh);
     }
     new ResizeObserver(resize).observe(stage); resize(); home(); key(); lift(1);
-    (window as any).__seabed = { show, pick, at, ll, S, E, camera, controls, draw: () => { controls.update(); renderer.render(scene, camera); labelR.render(scene, camera); } };
 
     function frame(now: number) {
       if (from) { const f = Math.min(1, (now - t0) / 900); lift(f * f * (3 - 2 * f)); if (f >= 1) from = null; }

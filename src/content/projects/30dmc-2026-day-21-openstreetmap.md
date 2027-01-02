@@ -33,7 +33,7 @@ downloads:
 map: '/data/30dmc-2026-day-21-saints.json'
 mapComponent: 'saints-map'
 mapCaption: 'Pick a saint to see its chapels, with those on a hilltop and on the shore marked, and its figures against all chapels. Click a chapel for its name and height, and open it in OpenStreetMap.'
-draft: true
+draft: false
 ---
 
 **Prompt:** OpenStreetMap.

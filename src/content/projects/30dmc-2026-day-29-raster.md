@@ -40,7 +40,7 @@ downloads:
 map: '/data/30dmc-2026-day-29-burns.json'
 mapComponent: 'what-burns'
 mapCaption: 'Pick a land cover, a slope direction or a slope band: the land it covers is tinted blue and the wildfire on it shows in orange, the rest in gray. Click anywhere for its cover, slope and fire record.'
-draft: true
+draft: false
 ---
 
 **Prompt:** Raster.

@@ -35,6 +35,10 @@ export const GET: APIRoute = async ({ site }) => {
           .slice(1)
           .map((year) => ({ path: `/projects/${c.slug}/${year}` })),
       ),
+    // Day 3's drawing game, a page of its own beside the project.
+    ...projects
+      .filter((p) => p.id === '30dmc-2026-day-03-polygons')
+      .map((p) => ({ path: `/projects/${p.id}/match`, lastmod: day(p.data.created ?? p.data.date) })),
     ...projects.map((p) => ({
       path: `/projects/${p.id}`,
       lastmod: day(p.data.created ?? p.data.date),

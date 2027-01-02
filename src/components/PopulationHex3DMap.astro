@@ -36,6 +36,7 @@ const { src, caption } = Astro.props;
 <script>
   import type * as MapLibre from 'maplibre-gl';
   import { whenNear } from '../lazy';
+  import { wheelAfterPress } from '../wheel';
   import 'maplibre-gl/dist/maplibre-gl.css';
   import { cellToBoundary } from 'h3-js';
 
@@ -140,6 +141,7 @@ const { src, caption } = Astro.props;
       attributionControl: { compact: true },
     });
 
+    wheelAfterPress(el, map.scrollZoom);
     map.on('error', (e: unknown) => console.error('[maplibre]', e));
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
     map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-right');
@@ -255,7 +257,7 @@ const { src, caption } = Astro.props;
             `<span class="map-legend__name">${c.label}</span></div>`,
         ).join('') +
         `<p class="map-legend__status">Height is population &times; ${HEIGHT_SCALE}. ` +
-        `Drag to pan, right-click or ctrl-drag to turn and tilt, scroll to zoom.</p>`;
+        `Drag to pan, right-click or ctrl-drag to turn and tilt, click and then scroll to zoom.</p>`;
       // Keep map gestures from firing when the reader interacts with the legend.
       box.addEventListener('mousedown', (e) => e.stopPropagation());
       box.addEventListener('dblclick', (e) => e.stopPropagation());

@@ -12,7 +12,7 @@ imageFull: '/images/30dmc-2025-day-06-full.webp'
 imageAlt: 'Printed A4 map: a 3D view of population hexagons around Thessaloniki, with low yellow hexagons across the countryside rising into a dense column of tall red hexagons over the city center'
 map: '/data/30dmc-2025-day-06-population-h3.json'
 mapComponent: 'population-hex-3d'
-mapCaption: 'The interactive version covers all of Greece: 108,125 populated hexagons, in the printed map''s five color classes. Drag to pan, right-click or ctrl-drag to rotate and tilt, and scroll to zoom. Height is population × 0.5 m, so a hexagon of 25,236 people stands 12.6 km tall. Click a hexagon for its population.'
+mapCaption: 'The interactive version covers all of Greece: 108,125 populated hexagons, in the printed map''s five color classes. Drag to pan, right-click or ctrl-drag to rotate and tilt, and click and then scroll to zoom. Height is population × 0.5 m, so a hexagon of 25,236 people stands 12.6 km tall. Click a hexagon for its population.'
 thumbnail: '/images/30dmc-2025-day-06-square.webp'
 thumbnailAlt: '3D extruded hexagon map of population density around Thessaloniki'
 downloads:

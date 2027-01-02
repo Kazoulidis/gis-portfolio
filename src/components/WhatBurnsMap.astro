@@ -64,6 +64,7 @@ const { src, caption } = Astro.props;
   import * as L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
   import { whenNear } from '../lazy';
+  import { wheelAfterPress } from '../wheel';
 
   type Cls = { code: number; name: string; pick: boolean; land_pct: number | null; wild_pct: number | null; times: number | null; natural: boolean };
   type Meta = { bounds: [[number, number], [number, number]]; size: [number, number]; origin: [number, number]; res: number; png: string;
@@ -100,7 +101,8 @@ const { src, caption } = Astro.props;
 
     // the map
     const bounds = L.latLngBounds(meta.bounds);
-    const map = L.map($<HTMLElement>('map'), { scrollWheelZoom: true, zoomSnap: 0.25, maxBounds: bounds.pad(0.05), maxBoundsViscosity: 0.8 });
+    const map = L.map($<HTMLElement>('map'), { scrollWheelZoom: false, zoomSnap: 0.25, maxBounds: bounds.pad(0.05), maxBoundsViscosity: 0.8 });
+    wheelAfterPress(map.getContainer(), map.scrollWheelZoom);
     L.tileLayer(BASEMAP, { attribution: ATTRIBUTION, maxZoom: 13, maxNativeZoom: 13 }).addTo(map);
     L.control.scale({ imperial: false }).addTo(map);
     const fit = () => map.getBoundsZoom(L.latLngBounds([[34.8, 19.4], [41.75, 28.3]]));
@@ -249,6 +251,5 @@ const { src, caption } = Astro.props;
     $<HTMLInputElement>('farm').addEventListener('change', paint);
     $<HTMLInputElement>('y26').addEventListener('change', paint);
     paint();
-    (window as any).__wb = { map, paint };
   }
 </script>

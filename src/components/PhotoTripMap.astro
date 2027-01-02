@@ -41,6 +41,7 @@ const { src, caption } = Astro.props;
 <script>
   import * as L from 'leaflet';
   import { whenNear } from '../lazy';
+  import { wheelAfterPress } from '../wheel';
   import 'leaflet/dist/leaflet.css';
 
   const BASEMAP = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
@@ -133,7 +134,8 @@ const { src, caption } = Astro.props;
     const src = el.dataset.src;
     if (!src) return;
 
-    const map = L.map(el, { scrollWheelZoom: true });
+    const map = L.map(el, { scrollWheelZoom: false });
+    wheelAfterPress(map.getContainer(), map.scrollWheelZoom);
     // Esri's canvas basemaps have real tiles only to z16 over Greece; past that
     // they answer with a "Map data not yet available" placeholder. maxNativeZoom
     // makes Leaflet stretch the z16 tiles instead, so the data can still be
@@ -188,6 +190,10 @@ const { src, caption } = Astro.props;
     // off a 375px phone screen. Leave room for Leaflet's own padding and the
     // close button.
     const popupWidth = Math.max(200, Math.min(340, el.clientWidth - 56));
+    // Leaflet keeps one element for the popup, so it is listened to once, and
+    // each opening only changes what a click on it does.
+    let wired = false;
+    let onThumb: (i: number) => void = () => {};
     const popup = L.popup({
       maxWidth: popupWidth,
       minWidth: Math.min(260, popupWidth),
@@ -245,14 +251,18 @@ const { src, caption } = Astro.props;
       // per thumbnail on every render. Propagation has to stop here: a click
       // that reaches the map closes the popup, so without this the strip would
       // dismiss the very popup it is meant to page through.
+      onThumb = (i) => {
+        current = i;
+        render();
+      };
       const root = popup.getElement();
-      if (root) {
+      if (root && !wired) {
+        wired = true;
         L.DomEvent.on(root, 'click', (ev: Event) => {
           const btn = (ev.target as HTMLElement).closest<HTMLButtonElement>('.photo-popup__thumb');
           if (!btn) return;
           L.DomEvent.stop(ev);
-          current = Number(btn.dataset.i);
-          render();
+          onThumb(Number(btn.dataset.i));
         });
       }
     };

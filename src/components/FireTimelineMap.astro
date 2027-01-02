@@ -41,10 +41,10 @@ const { src, caption } = Astro.props;
 
     <div class="fire-ui" data-fire-ui hidden>
       <div class="fire-ui__modes" role="group" aria-label="View">
-        <button type="button" class="fire-ui__mode is-active" data-fire-mode="total">Total</button>
-        <button type="button" class="fire-ui__mode" data-fire-mode="day">By day</button>
-        <button type="button" class="fire-ui__mode" data-fire-mode="month">By month</button>
-        <button type="button" class="fire-ui__mode" data-fire-mode="year">By year</button>
+        <button type="button" class="fire-ui__mode is-active" data-fire-mode="total" aria-pressed="true">Total</button>
+        <button type="button" class="fire-ui__mode" data-fire-mode="day" aria-pressed="false">By day</button>
+        <button type="button" class="fire-ui__mode" data-fire-mode="month" aria-pressed="false">By month</button>
+        <button type="button" class="fire-ui__mode" data-fire-mode="year" aria-pressed="false">By year</button>
       </div>
 
       <div class="fire-ui__row">
@@ -104,6 +104,7 @@ const { src, caption } = Astro.props;
 <script>
   import * as L from 'leaflet';
   import { whenNear } from '../lazy';
+  import { wheelAfterPress } from '../wheel';
   import 'leaflet/dist/leaflet.css';
 
   // A dark basemap, because the subject is fire: warm polygons need somewhere
@@ -119,8 +120,9 @@ const { src, caption } = Astro.props;
   const FADE_DAYS = 120;
 
   // Frames per second at 1x for the discrete modes. By day runs on
-  // requestAnimationFrame instead, one calendar day per frame at 1x, so no day
-  // is skipped - see start() below.
+  // requestAnimationFrame instead, at 60 calendar days a second whatever the
+  // screen's own rate - see start() below.
+  const FRAME_MS = 1000 / 60;
   const FPS = { month: 8, year: 1.6 };
   // Everything is drawn additively, so a lower alpha in Total mode keeps the
   // 26-year composite from saturating to a solid sheet.
@@ -171,7 +173,8 @@ const { src, caption } = Astro.props;
     const root = el.closest('.fire-map') as HTMLElement;
     const ui = root.querySelector('[data-fire-ui]') as HTMLElement;
 
-    const map = L.map(el, { scrollWheelZoom: true, zoomControl: true });
+    const map = L.map(el, { scrollWheelZoom: false, zoomControl: true });
+    wheelAfterPress(map.getContainer(), map.scrollWheelZoom);
     // Esri's canvas basemaps have real tiles only to z16 over Greece; past that
     // they answer with a "Map data not yet available" placeholder. maxNativeZoom
     // makes Leaflet stretch the z16 tiles instead, so the data can still be
@@ -467,7 +470,10 @@ const { src, caption } = Astro.props;
 
     function setMode(next: Mode, { resetIndex = true } = {}) {
       mode = next;
-      for (const b of modeBtns) b.classList.toggle('is-active', b.dataset.fireMode === next);
+      for (const b of modeBtns) {
+        b.classList.toggle('is-active', b.dataset.fireMode === next);
+        b.setAttribute('aria-pressed', String(b.dataset.fireMode === next));
+      }
       const n = groupCount();
       slider.min = '0';
       slider.max = String(Math.max(0, n - 1));
@@ -526,14 +532,18 @@ const { src, caption } = Astro.props;
       const speed = Number(speedSel.value) || 1;
 
       if (mode === 'day') {
-        // One calendar day per frame at 1x, so every day in the record is
+        // 60 calendar days a second at 1x, so every day in the record is
         // drawn - including the many with nothing burning, which is what makes
         // the winters read as genuinely empty rather than skipped over. The
         // accumulator lets 0.5x hold each day for two frames, and the higher
         // speeds advance several days per frame at the cost of skipping some.
         let acc = 0;
-        const tick = () => {
-          acc += speed;
+        let before = 0;
+        const tick = (now: number) => {
+          const ms = before ? Math.min(now - before, 100) : FRAME_MS;
+          before = now;
+          // A 60 Hz screen gets exactly one step a frame, so no day is skipped or held.
+          acc += speed * (Math.abs(ms - FRAME_MS) < 2 ? 1 : ms / FRAME_MS);
           const whole = Math.floor(acc);
           if (whole >= 1) {
             acc -= whole;

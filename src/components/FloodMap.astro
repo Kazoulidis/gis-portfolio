@@ -75,6 +75,7 @@ const { src, caption } = Astro.props;
   import * as L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
   import { whenNear } from '../lazy';
+  import { wheelAfterPress } from '../wheel';
 
   type Meta = { bounds: [[number, number], [number, number]]; origin: [number, number]; res: number; size: [number, number]; flags: string;
     dates: { id: string; label: string; image: string }[]; area: GeoJSON.FeatureCollection; classes: string[]; area_km2: number; new_km2: Record<string, number>; left: Record<string, number>;
@@ -89,7 +90,8 @@ const { src, caption } = Astro.props;
     const $ = <T extends Element>(n: string) => root.querySelector<T>(`[data-fm-${n}]`)!;
     const meta: Meta = await (await fetch(root.dataset.src!)).json();
     const bounds = L.latLngBounds(meta.bounds);
-    const map = L.map($<HTMLElement>('map'), { scrollWheelZoom: true, zoomSnap: 0.25, maxBounds: bounds.pad(0.15), maxBoundsViscosity: 0.8, minZoom: 8 });
+    const map = L.map($<HTMLElement>('map'), { scrollWheelZoom: false, zoomSnap: 0.25, maxBounds: bounds.pad(0.15), maxBoundsViscosity: 0.8, minZoom: 8 });
+    wheelAfterPress(map.getContainer(), map.scrollWheelZoom);
     L.tileLayer(BASEMAP, { attribution: ATTRIBUTION, maxZoom: 15, maxNativeZoom: 13 }).addTo(map);
     L.control.scale({ imperial: false }).addTo(map);
     map.fitBounds(bounds.pad(-0.02));
@@ -166,6 +168,5 @@ const { src, caption } = Astro.props;
       const rows = meta.dates.map((d, n) => `<tr><td>${esc(d.label.replace(' 2023', ''))}</td><td>${(f >> n) & 1 ? (n > 0 && f & 1 ? 'water, as before' : n === 0 ? 'water' : '<b style="display:inline">water</b>') : 'dry'}</td></tr>`).join('');
       L.popup({ maxWidth: 300 }).setLatLng(ev.latlng).setContent(`<div class="fm__pop"><b>${esc(cls)}</b><table>${rows}<tr><td>EMS, 10 Sep</td><td>${f & 16 ? 'standing water' : 'no water drawn'}</td></tr></table>${f & 64 ? '<i>Cloud on 10 Sep</i>' : ''}</div>`).openOn(map);
     });
-    (window as any).__fm = { map, draw, set: (d: number, s = swipe, e = emsOn) => { date = d; swipe = s; emsOn = e; draw(); } };
   }
 </script>

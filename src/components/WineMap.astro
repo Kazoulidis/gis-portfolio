@@ -57,6 +57,7 @@ const { src, caption } = Astro.props;
   import * as L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
   import { whenNear } from '../lazy';
+  import { wheelAfterPress } from '../wheel';
 
   type Ring = [number, number][];
   type Geom = { type: 'Polygon'; coordinates: Ring[] } | { type: 'MultiPolygon'; coordinates: Ring[][] };
@@ -92,8 +93,9 @@ const { src, caption } = Astro.props;
     const $ = <T extends Element>(n: string) => root.querySelector<T>(`[data-wn-${n}]`)!;
     const meta: Meta = await (await fetch(root.dataset.src!)).json();
 
-    const map = L.map($<HTMLElement>('map'), { scrollWheelZoom: true, zoomSnap: 0.25,
+    const map = L.map($<HTMLElement>('map'), { scrollWheelZoom: false, zoomSnap: 0.25,
       maxBounds: L.latLngBounds([[33.5, 18], [42.6, 30.5]]), maxBoundsViscosity: 0.8 });
+    wheelAfterPress(map.getContainer(), map.scrollWheelZoom);
     L.tileLayer(BASEMAP, { attribution: ATTRIBUTION, maxZoom: 13, maxNativeZoom: 13 }).addTo(map);
     L.control.scale({ imperial: false }).addTo(map);
     const fit = () => map.getBoundsZoom(L.latLngBounds([[34.8, 19.4], [41.75, 28.3]]));
@@ -152,6 +154,5 @@ const { src, caption } = Astro.props;
 
     sel.addEventListener('change', () => show(sel.value));
     show('');
-    (window as any).__wn = { map, show };
   }
 </script>

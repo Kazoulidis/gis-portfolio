@@ -131,7 +131,7 @@ const list = Object.keys(years);
       return { rank, picture: canvas.toDataURL(), fires };
     })().catch((err) => { delete loaded[year]; throw err; }));
 
-    let year = all.at(-1)!, now = await load(year), spot: L.LatLng | null = null, open: Fire | null = null;
+    let year = all.at(-1)!, wanted = year, now = await load(year), spot: L.LatLng | null = null, open: Fire | null = null;
     const layer = L.imageOverlay(now.picture, bounds, { className: 'wf__cells', opacity: 0.88, alt: 'Risk class of each square' }).addTo(map);
     L.tileLayer(`${TILES}World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 14, pane: 'overlayPane', zIndex: 2 }).addTo(map);
     const outlines = L.geoJSON<Fire, MultiPolygon>(now.fires, { interactive: false, style: { color: INK, weight: thickness(), fill: false } }).addTo(map);
@@ -188,14 +188,18 @@ const list = Object.keys(years);
 
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-wf-year]')];
     buttons.forEach((b) => b.addEventListener('click', async () => {
-      const want = b.dataset.wfYear!; year = want;
+      // `year` stays with the data on the map until the new data is here, so a click in between is never labeled with the wrong year
+      const want = wanted = b.dataset.wfYear!;
       buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
       try {
         const next = await load(want);
-        if (year !== want) return;                                    // another year was picked while this one was loading
-        now = next; open = null; layer.setUrl(now.picture); outlines.clearLayers(); outlines.addData(now.fires); outlines.setStyle({ weight: thickness() }); show();
+        if (wanted !== want) return;                                   // another year was picked while this one was loading
+        year = want; now = next; open = null; layer.setUrl(now.picture); outlines.clearLayers(); outlines.addData(now.fires); outlines.setStyle({ weight: thickness() }); show();
       } catch (err) {
-        console.error(err); if (year === want) card.innerHTML = '<p role="status">This year’s map could not be loaded.</p>';
+        console.error(err);
+        if (wanted !== want) return;
+        wanted = year; buttons.forEach((o) => o.setAttribute('aria-pressed', String(o.dataset.wfYear === year))); show();
+        card.insertAdjacentHTML('afterbegin', `<p role="status">The map of ${want} could not be loaded. This is still ${year}.</p>`);
       }
     }));
     root.querySelector<HTMLInputElement>('[data-wf-fires]')!.addEventListener('change', (e) => { if ((e.target as HTMLInputElement).checked) outlines.addTo(map); else outlines.remove(); });

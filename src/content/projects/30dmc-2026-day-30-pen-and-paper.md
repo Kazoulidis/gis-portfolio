@@ -51,7 +51,7 @@ layers:
     src: '/data/30dmc-2026-day-30-stations.geojson'
     color: '#2b2b2b'
 mapCaption: 'The network as traced for the drawing. Click a line or a station for its name and status; switch lines on and off in the legend. The planned stations are placed by their labels on the plan map, so they are approximate.'
-draft: true
+draft: false
 ---
 
 **Prompt:** Pen & paper.

@@ -37,7 +37,7 @@ dataSource:
     href: 'https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM'
   - label: 'Eurostat GISCO - NUTS, for the neighboring countries'
     href: 'https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/territorial-units-statistics'
-draft: true
+draft: false
 ---
 
 **Prompt:** Senses: Sound.

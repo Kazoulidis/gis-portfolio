@@ -253,6 +253,5 @@ const { src, caption } = Astro.props;
     });
     new ResizeObserver(size).observe(root.querySelector('.hmp__stage')!);
     size();
-    (window as any).__hmp = { audio, render, strips, meta };
   }
 </script>

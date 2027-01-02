@@ -39,7 +39,7 @@ dataSource:
     href: 'https://www.statistics.gr/en/digital-cartographical-data'
   - label: '© OpenStreetMap contributors - lights and their characters (ODbL)'
     href: 'https://www.openstreetmap.org/copyright'
-draft: true
+draft: false
 ---
 
 **Prompt:** Vintage.

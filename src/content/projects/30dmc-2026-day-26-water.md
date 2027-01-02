@@ -43,8 +43,8 @@ downloads:
     note: 'GeoTIFF · UTM 35N · 4.3 MB · CC BY 4.0, raw data Bühring et al. (2024) · not for navigation'
 map: '/data/30dmc-2026-day-26-seabed.json'
 mapComponent: 'seabed-model'
-mapCaption: 'The survey on a 15 m grid. Drag to turn it, scroll to zoom, click for the depth. Swap to EMODnet to see what the coarser grid holds in the same place, or color the survey by the difference. Heights start 4 times exaggerated; the slider changes that.'
-draft: true
+mapCaption: 'The survey on a 15 m grid. Drag to turn it, click and then scroll to zoom, click for the depth. Swap to EMODnet to see what the coarser grid holds in the same place, or color the survey by the difference. Heights start 4 times exaggerated; the slider changes that.'
+draft: false
 ---
 
 **Prompt:** Water.

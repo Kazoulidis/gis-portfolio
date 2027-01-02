@@ -33,7 +33,7 @@ dataSource:
     href: 'https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1'
   - label: 'Eurostat GISCO - NUTS, for the neighboring countries'
     href: 'https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/territorial-units-statistics'
-draft: true
+draft: false
 ---
 
 **Prompt:** Urban-rural.

@@ -115,6 +115,7 @@ const { src, caption } = Astro.props;
   import * as L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
   import { whenNear } from '../lazy';
+  import { wheelAfterPress } from '../wheel';
 
   type El = { t0: number; tmin: number; tmax: number; dt: number; x: number[]; y: number[]; d: number[]; mu: number[]; l1: number[]; l2: number[]; f1: number; f2: number };
   type LL = [number, number];
@@ -123,7 +124,7 @@ const { src, caption } = Astro.props;
   type Data = { area: [LL, LL]; cities: { name: string; lat: number; lon: number }[]; eclipses: Ecl[] };
 
   const BASEMAP = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
-  const ATTRIBUTION = 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ · Eclipse Predictions by Fred Espenak, NASA’s GSFC';
+  const ATTRIBUTION = 'Tiles &copy; <a href="https://www.esri.com/">Esri</a> - Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &middot; Eclipse Predictions by Fred Espenak, NASA’s GSFC';
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const TYPES = { T: 'Total', A: 'Annular', H: 'Hybrid' } as const;
   // the eclipses writers recorded (astronomical years: -462 is 463 BC)
@@ -221,7 +222,8 @@ const { src, caption } = Astro.props;
 
     // the map
     const area = L.latLngBounds(data.area);
-    const map = L.map($<HTMLElement>('map'), { scrollWheelZoom: true, zoomSnap: 0.25, maxBounds: area, maxBoundsViscosity: 1 });
+    const map = L.map($<HTMLElement>('map'), { scrollWheelZoom: false, zoomSnap: 0.25, maxBounds: area, maxBoundsViscosity: 1 });
+    wheelAfterPress(map.getContainer(), map.scrollWheelZoom);
     L.tileLayer(BASEMAP, { attribution: ATTRIBUTION, maxZoom: 12, maxNativeZoom: 16 }).addTo(map);
     L.control.scale({ imperial: false }).addTo(map);
     const fit = () => map.getBoundsZoom(L.latLngBounds([[34.6, 19.3], [41.8, 28.4]]));      // Greece
@@ -511,6 +513,5 @@ const { src, caption } = Astro.props;
     // open on the last total over Greek land
     const last = list.findIndex((e) => e.year === 2006); if (last >= 0) show(last, false);
     // for the demo recorder: set any eclipse or moment of its pass directly, frame by frame
-    (window as any).__ecl = { show, passAt, map, count: () => list.length, index: (year: number) => list.findIndex((e) => e.year === year) };
   }
 </script>

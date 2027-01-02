@@ -111,6 +111,7 @@ const PLACES: [string, number, number, number][] = [
 </style>
 
 <script>
+  import { SEA_TILES } from '../day14-sea';
   import * as L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
 
@@ -146,17 +147,21 @@ const PLACES: [string, number, number, number][] = [
     const rnd = (i: number) => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
 
     // ---- imagery, fetched as it is seen ----
-    const GOOGLE = { url: (z: number, x: number, y: number) => `https://mt${(x + y) % 4}.google.com/vt/lyrs=s&x=${x}&y=${y}&z=${z}`, maxZ: 22, credit: 'Imagery © Google' };
+    // Esri's World Imagery. Over Greece it ends at zoom 18, or 19 in the cities, and far out at sea at about 13; blankTile=false
+    // makes it answer 404 past that, instead of a picture saying there is no data.
+    const IMAGERY = { url: (z: number | string, x: number | string, y: number | string) => `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}?blankTile=false`, maxZ: 19, credit: 'Imagery © Esri, Vantor, Earthstar Geographics, and the GIS User Community' };
+    const SEA_Z = 18;                                                // the zoom of the stand-ins for the open sea
     let dirty = true;
-    type Tile = { img: HTMLImageElement; ok: boolean };
+    type Tile = { img: HTMLImageElement; ok: boolean; missing: boolean };
     const tiles = new Map<string, Tile>();
     function tile(z: number, x: number, y: number): Tile {
       const key = `${z}/${x}/${y}`;
       let t = tiles.get(key);
       if (!t) {
-        const made: Tile = { img: new Image(), ok: false };
+        const made: Tile = { img: new Image(), ok: false, missing: false };
         made.img.onload = () => { made.ok = true; dirty = true; };
-        made.img.src = GOOGLE.url(z, x, y);
+        made.img.onerror = () => { made.missing = true; dirty = true; };
+        made.img.src = IMAGERY.url(z, x, y);
         tiles.set(key, made);
         if (tiles.size > 300) tiles.delete(tiles.keys().next().value as string);
         t = made;
@@ -368,14 +373,17 @@ const PLACES: [string, number, number, number][] = [
     let hoverPlace: { name: string; x: number; y: number; side: number } | undefined;
     /** Draws the imagery of a Web Mercator box, across as many tiles as it falls on, into the card's picture. */
     function drawBox(x0: number, x1: number, y0: number, y1: number, dx: number, dy: number, dw: number, dh: number) {
-      const maxZ = GOOGLE.maxZ, z = Math.min(maxZ, Math.floor(Math.log2((2 * R0) / (x1 - x0)))), ts = (2 * R0) / 2 ** z;
+      const z = Math.min(IMAGERY.maxZ, Math.floor(Math.log2((2 * R0) / (x1 - x0)))), ts = (2 * R0) / 2 ** z;
       ctx.save(); ctx.beginPath(); ctx.rect(dx, dy, dw, dh); ctx.clip();
       ctx.imageSmoothingEnabled = true;
       for (let ty = Math.floor((R0 - y1) / ts); ty <= Math.floor((R0 - y0) / ts); ty++) for (let tx = Math.floor((x0 + R0) / ts); tx <= Math.floor((x1 + R0) / ts); tx++) {
-        const t_ = tile(z, tx, ty);
-        if (!t_.ok) continue;
         const px = dx + ((tx * ts - R0 - x0) / (x1 - x0)) * dw, py = dy + ((y1 - (R0 - ty * ts)) / (y1 - y0)) * dh, sz = (ts / (x1 - x0)) * dw;
-        ctx.drawImage(t_.img, px, py, sz + 0.5, sz + 0.5);
+        // where there is no tile this sharp, the part of a wider one that covers it
+        for (let up = 0; up < 9; up++) {
+          const t_ = tile(z - up, tx >> up, ty >> up), part = 256 / 2 ** up, within = 2 ** up - 1;
+          if (t_.ok) ctx.drawImage(t_.img, (tx & within) * part, (ty & within) * part, part, part, px, py, sz + 0.5, sz + 0.5);
+          if (!t_.missing) break;
+        }
       }
       ctx.restore();
     }
@@ -442,8 +450,6 @@ const PLACES: [string, number, number, number][] = [
     type Places = { names: string[]; lon: number[]; lat: number[] };
     let placesP: Promise<Places> | undefined, loadedPlaces: Places | undefined;
     const loadPlaces = () => (placesP ??= fetch('/data/30dmc-2026-day-14-places.json').then((r) => r.json()).then((p: Places) => { loadedPlaces = p; dirty = true; return p; }).catch((err) => { placesP = undefined; throw err; }));
-    let seaP: Promise<[number, number][]> | undefined;
-    const loadSea = () => (seaP ??= fetch('/data/30dmc-2026-day-14-sea.json').then((r) => r.json()).catch((err) => { seaP = undefined; throw err; }));
     const nearest = (p: Places, lat: number, lon: number) => {
       let best = 0, bd = Infinity;
       const c_ = Math.cos((lat * Math.PI) / 180);
@@ -658,9 +664,9 @@ const PLACES: [string, number, number, number][] = [
         [single ? 'Sheet' : 'Bundle', single ? `one of ${fmtN(SHEETS)}, 20 × 20 cm` : `${fmtN(bundle)} sheets of 20 cm, together about ${shown} × ${shown}`],
       ];
       elFacts.replaceChildren(...rows.flatMap(([a, b]) => { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = a; dd.textContent = b; return [dt, dd]; }));
-      const px = Math.max(1, Math.round((0.2 * K) / o.pixelM));
+      const pixelCm = Math.round((o.pixelM / K) * 100);
       const text = single
-        ? `This is what one sheet of the map shows: about ${px} × ${px} pixels of the sharpest imagery there is, stretched over 20 cm of paper.`
+        ? `This is what one sheet of the map shows: less than one pixel of the satellite imagery, whose pixels cover about ${pixelCm} cm here, stretched over 20 cm of paper.`
         : `Click a square to open it, down to a single sheet. Each white square is ${perCell === 1 ? 'one sheet' : `${fmtN(perCell)} sheets`}.`;
       elNote.textContent = o.sampleText ? `${text} ${o.sampleText}` : text;
       badgeEl.textContent = single ? 'One sheet · 20 × 20 cm' : `Bundle of ${fmtN(bundle)} sheets · ${shown} × ${shown}`;
@@ -708,7 +714,6 @@ const PLACES: [string, number, number, number][] = [
       const cell = Math.min(LEVELS, level + 8), per = 2 ** ((cell - level) / 2), cw = SIDE * 2 ** (-cell / 2);
       const gx0 = S.x0 + Math.floor((cx - (per * cw) / 2 - S.x0) / cw) * cw, gy0 = S.y0 + Math.floor((cy - (per * cw) / 2 - S.y0) / cw) * cw;
       const g = { x0: gx0, x1: gx0 + per * cw, y0: gy0, y1: gy0 + per * cw };
-      const perCell = 2 ** (LEVELS - cell);
       const col = Math.min(grid.w - 1, Math.floor(((cx - S.x0) / SIDE) * grid.w)), row = Math.min(grid.h - 1, Math.floor(((S.y1 - cy) / SIDE) * grid.h));
       const o = (row * grid.w + col) * 4, isLand = opts.name ? opts.name !== 'Calypso Deep' : km < LAND_KM, elev = grid.d[o + 1] * 256 + grid.d[o + 2] - 12000;
       elResult.hidden = false;
@@ -740,30 +745,28 @@ const PLACES: [string, number, number, number][] = [
       if (!start) { const c = canvas.getBoundingClientRect(), [px_, py_] = geom().at(Math.max(0, km)); start = { x: c.left + px_, y: c.top + py_ }; }
       openBundle(start);
       // the title and facts now; the imagery as soon as it is known what there is
-      opened = { name: opts.name, isLand, elev, km, places, sampleText: '', pixelM: (2 * R0) / (256 * 2 ** 21) };
+      opened = { name: opts.name, isLand, elev, km, places, sampleText: '', pixelM: (2 * R0) / (256 * 2 ** SEA_Z) };
       trail = [{ g, side: 2 ** ((LEVELS - level) / 2) }];
       showLevel(false);
 
       // the sharpest imagery there is here; if none reaches this far out, a real image of sea from elsewhere, and the page says so
       let native = 0, sampleText = '';
-      const src = GOOGLE;
+      const src = IMAGERY;
       const byShore = isLand || [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, 1], [-1, 1], [1, -1]].some(([a, b]) => { const r_ = row + b, c_ = col + a; return r_ >= 0 && c_ >= 0 && r_ < grid.h && c_ < grid.w && grid.d[(r_ * grid.w + c_) * 4] === 1; });
       if (byShore) {
         const zooms: number[] = [];
-        for (let z = src.maxZ; z >= Math.min(isLand ? 15 : 19, src.maxZ); z--) zooms.push(z);
+        for (let z = src.maxZ; z >= (isLand ? 15 : 17); z--) zooms.push(z);
         const found = await Promise.all(zooms.map((z) => { const [tx, ty] = tileAt(cx, cy, z); return probe(src.url(z, tx, ty)); }));
         if (token !== pickToken) return;
         native = zooms[found.indexOf(true)] ?? 0;
       }
       if (native) {
-        const url = 'https://mt{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}';
-        add(L.tileLayer(url, { subdomains: '0123', maxZoom: 32, maxNativeZoom: native, attribution: src.credit }));
+        add(L.tileLayer(src.url('{z}', '{x}', '{y}'), { maxZoom: 32, maxNativeZoom: native, attribution: src.credit }));
       } else {
-        const sea = await loadSea();
-        if (token !== pickToken) return;
-        const ts = (2 * R0) / 2 ** 19;
+        const sea = SEA_TILES;
+        const ts = (2 * R0) / 2 ** SEA_Z;
         for (let tries = 0; tries < 6; tries++) {
-          const [tx, ty] = sea[(Math.floor(n / 4096) + tries * 37) % sea.length], url = src.url(19, tx, ty);
+          const [tx, ty] = sea[(Math.floor(n / 4096) + tries * 37) % sea.length], url = src.url(SEA_Z, tx, ty);
           if (await probe(url)) {
             if (token !== pickToken) return;
             const mx_ = (g.x0 + g.x1) / 2, my_ = (g.y0 + g.y1) / 2, half = Math.max(ts / 2, ((g.x1 - g.x0) / 2) * 1.2);
@@ -775,7 +778,7 @@ const PLACES: [string, number, number, number][] = [
         }
         if (token !== pickToken) return;
       }
-      opened = { name: opts.name, isLand, elev, km, places, sampleText, pixelM: (2 * R0) / (256 * 2 ** (native || 19)) };
+      opened = { name: opts.name, isLand, elev, km, places, sampleText, pixelM: (2 * R0) / (256 * 2 ** (native || SEA_Z)) };
       showLevel(false);
     }
     $('any').addEventListener('click', async () => {

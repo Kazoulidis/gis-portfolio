@@ -19,8 +19,10 @@ dataSource:
     href: 'https://svs.gsfc.nasa.gov/4720'
   - label: 'Hellenic Statistical Authority (ELSTAT) - coast, and with the EEZ the area counted'
     href: 'https://www.statistics.gr/en/digital-cartographical-data'
-  - label: 'Google - satellite imagery on the sheet and in the bundles'
+  - label: 'Google - satellite imagery on the printed sheet'
     href: 'https://www.google.com/maps'
+  - label: 'Esri, Vantor, Earthstar Geographics and the GIS User Community - World Imagery, in the bundles'
+    href: 'https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9'
   - label: 'Hellenic Statistical Authority (ELSTAT) - 2021 census, for sheets per resident'
     href: 'https://www.statistics.gr/en/2021-census-pop-hous'
   - label: 'Marine Regions (VLIZ) - Greek Exclusive Economic Zone, indicative and not a legal delimitation'
@@ -35,7 +37,7 @@ downloads:
 map: '/images/30dmc-2026-day-14-square.webp'
 mapComponent: 'exact-map'
 mapCaption: 'Everything here is drawn to one scale, except the thickness of the stack. Hover over the Earth, the Moon or the stack, and click the stack to open a bundle. Paper is taken as 0.1 mm a sheet, and the limits of the EEZ are indicative, not a legal delimitation.'
-draft: true
+draft: false
 ---
 
 **Prompt:** Borgesian map. A map so detailed it becomes the territory.
@@ -46,7 +48,7 @@ So what would that map take for Greece? Print its land and its Exclusive Economi
 
 The chart draws that stack with the Earth and the Moon, all to one scale. Only the stack's thickness is enlarged, because a true 20 cm would be far thinner than a pixel. The land alone, 3.3 trillion sheets, stops 54,326 km short of the Moon. Add the sea, and the stack ends just 813 km short of exactly four times the distance.
 
-Each bundle you open is a real piece of that stack. Land comes first, then sea, so a height on the stack is a place on the ground. Click anywhere on the stack and a bundle of 4,096 sheets comes out, just under 13 m across, on satellite imagery. Click a square of it, and again, until a single sheet is left: about 7 × 7 pixels of the sharpest imagery there is. That is Borges's point: past a certain scale, a map has nothing left to add.
+Each bundle you open is a real piece of that stack. Land comes first, then sea, so a height on the stack is a place on the ground. Click anywhere on the stack and a bundle of 4,096 sheets comes out, just under 13 m across, on satellite imagery. Click a square of it, and again, until a single sheet is left, smaller than one pixel of the imagery under it. That is Borges's point: past a certain scale, a map has nothing left to add.
 
 The Earth and the Moon were rendered in ArcGIS Pro in orthographic projections, at one map scale, so their sizes are true to each other. The night shading and thin atmosphere were calculated separately and added as a raster layer. Area was measured in an equal-area projection.
 

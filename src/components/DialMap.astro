@@ -80,6 +80,7 @@ const GRIP = Array.from({ length: 28 }, (_, i) => (i * 360) / 28);
 <script>
   import * as L from 'leaflet';
   import { whenNear } from '../lazy';
+  import { wheelAfterPress } from '../wheel';
   import 'leaflet/dist/leaflet.css';
 
   const BASEMAP = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
@@ -412,7 +413,8 @@ const GRIP = Array.from({ length: 28 }, (_, i) => (i * 360) / 28);
     });
 
     const load = async () => {
-      map = L.map(mapEl, { scrollWheelZoom: true });
+      map = L.map(mapEl, { scrollWheelZoom: false });
+      wheelAfterPress(map.getContainer(), map.scrollWheelZoom);
       L.tileLayer(BASEMAP, { attribution: ATTRIBUTION, maxZoom: 19, maxNativeZoom: 16 }).addTo(map);
       L.control.scale({ imperial: false }).addTo(map);
       try {

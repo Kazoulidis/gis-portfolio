@@ -26,7 +26,7 @@ dataSource:
     href: 'https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM'
   - label: 'EMODnet Bathymetry - depths in panel A (2024)'
     href: 'https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1'
-draft: true
+draft: false
 ---
 
 **Prompt:** Prompting only.

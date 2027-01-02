@@ -45,7 +45,7 @@ dataSource:
 map: '/data/30dmc-2026-day-22-coords.json'
 mapComponent: 'greek-coordinates'
 mapCaption: 'The main map of the sheet, what 1 km on the ground becomes on the Greek Grid. Click anywhere for that spot: the grid''s stretch and the height''s shrink, how far the default GPS conversion lands from the official HEPOS position and in which direction, and how far a GPS height sits from the height above sea level.'
-draft: true
+draft: false
 ---
 
 **Prompt:** Projections.

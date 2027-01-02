@@ -215,6 +215,5 @@ const frame = { t0: sec(S.map[0]), t1: sec(S.map[2]), f0: hz(S.map[1]), f1: hz(S
     });
     document.addEventListener('view-change', () => audio.pause());              // the switch above it (HearMap.astro)
     scrub.max = String(meta.duration); play.disabled = scrub.disabled = names.disabled = speed.disabled = false; names.checked = true; speed.value = '1'; show();
-    ((window as any).__sp ??= {})[root.dataset.sp!] = { audio, heard, frame: [T0, T1, F0, F1] };
   }
 </script>

@@ -45,6 +45,7 @@ const { src, caption } = Astro.props;
   import * as L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
   import { whenNear } from '../lazy';
+  import { wheelAfterPress } from '../wheel';
 
   type Meta = { size: [number, number]; origin: [number, number]; res: number; bounds: [[number, number], [number, number]];
     a: string; b: string; R: number; classes: [number, string, [number, number, number]][] };
@@ -75,7 +76,8 @@ const { src, caption } = Astro.props;
     const nw = crs.unproject(L.point(meta.origin[0], meta.origin[1]));
     const se = crs.unproject(L.point(meta.origin[0] + W * meta.res, meta.origin[1] - H * meta.res));
     const bounds = L.latLngBounds(se, nw);
-    const map = L.map($<HTMLElement>('map'), { scrollWheelZoom: true, zoomSnap: 0.25, maxBounds: bounds.pad(0.05), maxBoundsViscosity: 0.8 });
+    const map = L.map($<HTMLElement>('map'), { scrollWheelZoom: false, zoomSnap: 0.25, maxBounds: bounds.pad(0.05), maxBoundsViscosity: 0.8 });
+    wheelAfterPress(map.getContainer(), map.scrollWheelZoom);
     L.tileLayer(BASEMAP, { attribution: ATTRIBUTION, maxZoom: 13, maxNativeZoom: 16 }).addTo(map);
     L.control.scale({ imperial: false }).addTo(map);
     const fit = () => map.getBoundsZoom(L.latLngBounds([[34.8, 19.4], [41.75, 28.3]]));
@@ -118,6 +120,5 @@ const { src, caption } = Astro.props;
         + `<span class="muted">Values for a cell of about 800 m.</span></div>`;
       L.popup({ maxWidth: 320 }).setLatLng(ev.latlng).setContent(html).openOn(map);
     });
-    (window as any).__crd = { map };
   }
 </script>

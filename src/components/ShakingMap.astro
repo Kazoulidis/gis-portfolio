@@ -63,6 +63,7 @@ const { src, caption } = Astro.props;
   import * as L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
   import { whenNear } from '../lazy';
+  import { wheelAfterPress } from '../wheel';
 
   type Grid = { bounds: [[number, number], [number, number]]; origin: [number, number]; res: number; size: [number, number]; image: string };
   type Meta = { expected: Grid; samos: Grid; epicentre: { lat: number; lon: number; mag: number };
@@ -105,7 +106,8 @@ const { src, caption } = Astro.props;
     const $ = <T extends Element>(n: string) => root.querySelector<T>(`[data-sm-${n}]`)!;
     const meta: Meta = await (await fetch(root.dataset.src!)).json();
     const bounds = L.latLngBounds(meta.expected.bounds);
-    const map = L.map($<HTMLElement>('map'), { scrollWheelZoom: true, zoomSnap: 0.25, maxBounds: bounds.pad(0.2), maxBoundsViscosity: 0.8, minZoom: 6 });
+    const map = L.map($<HTMLElement>('map'), { scrollWheelZoom: false, zoomSnap: 0.25, maxBounds: bounds.pad(0.2), maxBoundsViscosity: 0.8, minZoom: 6 });
+    wheelAfterPress(map.getContainer(), map.scrollWheelZoom);
     L.tileLayer(BASEMAP, { attribution: ATTRIBUTION, maxZoom: 12, maxNativeZoom: 13 }).addTo(map);
     L.control.scale({ imperial: false }).addTo(map);
     map.fitBounds(bounds.pad(-0.03));
@@ -164,6 +166,5 @@ const { src, caption } = Astro.props;
       if (s) { const c = cls(s.mmi); h += `<p><b style="display:inline">Samos 2020 here:</b> <span class="sw" style="background:${css(s.mmi)}"></span>${ROMAN[c - 1]}, ${WORD[c].toLowerCase()} (${s.mmi.toFixed(1)}, ShakeMap).</p>`; }
       L.popup({ maxWidth: 290 }).setLatLng(ev.latlng).setContent(`<div class="sm__pop">${h}</div>`).openOn(map);
     });
-    (window as any).__sm = { map };
   }
 </script>

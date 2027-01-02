@@ -59,6 +59,7 @@ const {
 <script>
   import * as L from 'leaflet';
   import { whenNear } from '../lazy';
+  import { wheelAfterPress } from '../wheel';
   import 'leaflet/dist/leaflet.css';
   import { hexbin as d3hexbin } from 'd3-hexbin';
 
@@ -148,7 +149,8 @@ const {
     const pointZoom = Number(el.dataset.pointZoom || 9);
     const radius = Number(el.dataset.radius || 20);
 
-    const map = L.map(el, { scrollWheelZoom: true });
+    const map = L.map(el, { scrollWheelZoom: false });
+    wheelAfterPress(map.getContainer(), map.scrollWheelZoom);
 
     // Esri's canvas basemaps have real tiles only to z16 over Greece; past that
     // they answer with a "Map data not yet available" placeholder. maxNativeZoom

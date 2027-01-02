@@ -39,7 +39,7 @@ downloads:
 map: '/data/30dmc-2026-day-13-waves.json'
 mapComponent: 'wave-dial'
 mapCaption: 'Drag the compass or pick a preset, and set the speed. Click the sea for the waves at a spot. This is a wave model, not a forecast or a guide to safe swimming.'
-draft: true
+draft: false
 ---
 
 **Prompt:** Interactions.

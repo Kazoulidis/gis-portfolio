@@ -79,9 +79,8 @@ const { layers, center = [37.98, 23.73], zoom = 6, caption, fit = true } = Astro
     bounds?: [[number, number], [number, number]];
   }
 
-  // CARTO Positron: muted enough that your data stays the loudest thing on the
-  // map. Free for low volume; both attributions below are required by their
-  // terms. To go fully self-hosted later, swap the URL for your own tile server
+  // Esri's light gray canvas: muted enough that your data stays the loudest
+  // thing on the map. Both attributions below are required. To go fully self-hosted later, swap the URL for your own tile server
   // and keep the OpenStreetMap attribution.
   const BASEMAP = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
   const ATTRIBUTION =

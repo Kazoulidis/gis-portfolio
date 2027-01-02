@@ -69,13 +69,11 @@ const newest = candidates.filter((entry) => newestAll.has(entry) || !isListed(en
 // build machine's own zone, a build anywhere west of Greenwich would show every
 // date a day early.
 // schema.org Person, so search engines can tie searches for the name to this
-// site. alternateName links "Antonis", the name the printed maps are credited
-// to; it is metadata only and shows nowhere on the page.
+// site. It is metadata only and shows nowhere on the page.
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: site.name,
-  alternateName: 'Antonis Kazoulidis',
   jobTitle: site.jobTitle,
   description: summary,
   url: new URL('/', Astro.site).href,

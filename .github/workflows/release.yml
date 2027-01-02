@@ -32,6 +32,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # A type error stops the release here, before anything is published.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+
       - uses: docker/setup-buildx-action@v3
 
       # The workflow's own token can publish to this repository's packages, so

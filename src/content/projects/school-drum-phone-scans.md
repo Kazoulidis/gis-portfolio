@@ -12,7 +12,7 @@ dataSource:
   - label: 'The scans: my own, October 2023'
 map: '/data/photogrammetry-drum-models.json'
 mapComponent: 'photo-models'
-mapCaption: 'Drag to turn, scroll or pinch to zoom. Measure gives the distance between two clicks: in meters on the LiDAR scan, in arbitrary units on the two photo-only scans.'
+mapCaption: 'Drag to turn, pinch or click and then scroll to zoom. Measure gives the distance between two clicks: in meters on the LiDAR scan, in arbitrary units on the two photo-only scans.'
 links:
   - label: 'A house front from six phone photos'
     href: '/projects/school-facade-photogrammetry'

@@ -187,6 +187,5 @@ const { src, caption } = Astro.props;
     new ResizeObserver(size).observe(root.querySelector('.slm__stage')!);
     size();
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(true);
-    (window as any).__slm = { get pos() { return pos; }, set pos(v: number) { pos = v; draw(); }, F, E, setPlaying };
   }
 </script>

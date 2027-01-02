@@ -12,6 +12,8 @@ interface Props {
   type?: 'website' | 'article';
   /** Keep the page out of search results: an unlisted draft, shared by link. */
   noindex?: boolean;
+  /** The address search engines should list instead, when another page shows the same. */
+  canonical?: string;
 }
 
 const {
@@ -21,6 +23,7 @@ const {
   imageAlt = `${site.name}, ${site.role}`,
   type = 'website',
   noindex = false,
+  canonical,
 } = Astro.props;
 
 // Search results cut titles at about 60 characters, so if the role ever grows a
@@ -98,7 +101,7 @@ const isHome = path === '/';
         </>
       )
     }
-    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="canonical" href={new URL(canonical ?? path, Astro.site)} />
     <link rel="sitemap" href="/sitemap.xml" />
     {/* Link previews (LinkedIn, X, chat apps). Absolute URLs: crawlers don't
         resolve relative ones. The images are rendered at build time by

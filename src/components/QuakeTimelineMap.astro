@@ -47,10 +47,10 @@ const { src, caption } = Astro.props;
     <div class="quake-ui" data-quake-ui hidden>
       <div class="quake-ui__top">
         <div class="quake-ui__modes" role="group" aria-label="View">
-          <button type="button" class="quake-ui__mode is-active" data-quake-mode="total">Total</button>
-          <button type="button" class="quake-ui__mode" data-quake-mode="day">By day</button>
-          <button type="button" class="quake-ui__mode" data-quake-mode="month">By month</button>
-          <button type="button" class="quake-ui__mode" data-quake-mode="year">By year</button>
+          <button type="button" class="quake-ui__mode is-active" data-quake-mode="total" aria-pressed="true">Total</button>
+          <button type="button" class="quake-ui__mode" data-quake-mode="day" aria-pressed="false">By day</button>
+          <button type="button" class="quake-ui__mode" data-quake-mode="month" aria-pressed="false">By month</button>
+          <button type="button" class="quake-ui__mode" data-quake-mode="year" aria-pressed="false">By year</button>
         </div>
         <select class="quake-ui__seq" data-quake-seq aria-label="Jump to a sequence">
           <option value="">Jump to a sequence...</option>
@@ -124,6 +124,7 @@ const { src, caption } = Astro.props;
 <script>
   import * as L from 'leaflet';
   import { whenNear } from '../lazy';
+  import { wheelAfterPress } from '../wheel';
   import 'leaflet/dist/leaflet.css';
 
   const BASEMAP = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
@@ -137,7 +138,8 @@ const { src, caption } = Astro.props;
   const FADE_DAYS = 30;
 
   // Frames per second at 1x for the discrete modes. By day runs on
-  // requestAnimationFrame, one calendar day per frame at 1x.
+  // requestAnimationFrame at 60 calendar days a second, whatever the screen's own rate.
+  const FRAME_MS = 1000 / 60;
   const FPS = { month: 6, year: 1.2 };
 
   // The printed map's class colours. `run` is the opacity in the day, month and
@@ -213,7 +215,8 @@ const { src, caption } = Astro.props;
     const root = el.closest('.quake-map') as HTMLElement;
     const ui = root.querySelector('[data-quake-ui]') as HTMLElement;
 
-    const map = L.map(el, { scrollWheelZoom: true, zoomControl: true });
+    const map = L.map(el, { scrollWheelZoom: false, zoomControl: true });
+    wheelAfterPress(map.getContainer(), map.scrollWheelZoom);
     // Real tiles only to z16 over Greece; past that, stretch them (see the fire map).
     // crossOrigin so a saved video may copy the tiles.
     const tiles = L.tileLayer(BASEMAP, { attribution: ATTRIBUTION, maxZoom: 19, maxNativeZoom: 16, crossOrigin: true }).addTo(map);
@@ -487,7 +490,10 @@ const { src, caption } = Astro.props;
 
     function setMode(next: Mode, { resetIndex = true } = {}) {
       mode = next;
-      for (const b of modeBtns) b.classList.toggle('is-active', b.dataset.quakeMode === next);
+      for (const b of modeBtns) {
+        b.classList.toggle('is-active', b.dataset.quakeMode === next);
+        b.setAttribute('aria-pressed', String(b.dataset.quakeMode === next));
+      }
       const n = count();
       slider.max = String(Math.max(0, n - 1));
       slider.disabled = next === 'total';
@@ -544,11 +550,15 @@ const { src, caption } = Astro.props;
       const speed = Number(speedSel.value) || 1;
 
       if (mode === 'day') {
-        // One calendar day per frame at 1x; the accumulator lets 0.5x hold a
-        // day for two frames and the higher speeds advance several per frame.
+        // 60 calendar days a second at 1x; the accumulator lets 0.5x hold a day
+        // for two frames and the higher speeds advance several per frame.
         let acc = 0;
-        const tick = () => {
-          acc += speed;
+        let before = 0;
+        const tick = (now: number) => {
+          const ms = before ? Math.min(now - before, 100) : FRAME_MS;
+          before = now;
+          // A 60 Hz screen gets exactly one step a frame, so no day is skipped or held.
+          acc += speed * (Math.abs(ms - FRAME_MS) < 2 ? 1 : ms / FRAME_MS);
           const whole = Math.floor(acc);
           if (whole >= 1) {
             acc -= whole;

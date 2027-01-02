@@ -2,7 +2,7 @@
 
 The source of my portfolio at **[portfolio.kazoulidis.com](https://portfolio.kazoulidis.com)**.
 
-I am a GIS specialist and spatial planning engineer in Thessaloniki. The site
+I am a spatial planning and development engineer in Thessaloniki, working in GIS. The site
 collects my cartographic and analysis work: printed map sheets made in ArcGIS
 Pro, with interactive web maps of the same data, my entries to the
 [30 Day Map Challenge](https://30daymapchallenge.com/) (2025 and 2026), and my

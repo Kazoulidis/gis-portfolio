@@ -75,6 +75,7 @@ const { src, caption } = Astro.props;
 <script>
   import * as L from 'leaflet';
   import { whenNear } from '../lazy';
+  import { wheelAfterPress } from '../wheel';
   import 'leaflet/dist/leaflet.css';
 
   const BASEMAP = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
@@ -126,7 +127,8 @@ const { src, caption } = Astro.props;
     const root = el.closest('.sight') as HTMLElement;
     const ui = root.querySelector('[data-sight-ui]') as HTMLElement;
 
-    const map = L.map(el, { scrollWheelZoom: true, zoomControl: true });
+    const map = L.map(el, { scrollWheelZoom: false, zoomControl: true });
+    wheelAfterPress(map.getContainer(), map.scrollWheelZoom);
     L.tileLayer(BASEMAP, { attribution: ATTRIBUTION, maxZoom: 19, maxNativeZoom: 16 }).addTo(map);
     L.control.scale({ imperial: false }).addTo(map);
 
@@ -413,7 +415,7 @@ const { src, caption } = Astro.props;
     }
 
     // --- Panorama -------------------------------------------------------------
-    function drawPano(s: Sight, eye: number, quick: boolean) {
+    function drawPano(s: Sight, quick: boolean) {
       const dpr = window.devicePixelRatio || 1;
       const cssW = pano.clientWidth, cssH = pano.clientHeight;
       const scale = dpr;
@@ -650,7 +652,7 @@ const { src, caption } = Astro.props;
             ? `You would need to stand about ${fmt(s.needed)} m higher to see the summit.`
             : 'No realistic height would bring the summit into view.');
         }
-        drawPano(s, eye, quick);
+        drawPano(s, quick);
         drawProfile(s);
       });
     }

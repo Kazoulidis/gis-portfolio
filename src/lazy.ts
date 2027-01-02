@@ -41,7 +41,7 @@ export function whenNear(el: Element, start: () => unknown, margin = '200px 0px'
 
 /** Say on the page that `el` could not start, and take away its "Loading" note. */
 function showLoadError(el: Element, err: unknown) {
-  el.querySelectorAll('[data-loading]').forEach((note) => note.remove());
+  el.querySelectorAll('[data-loading], [data-status]').forEach((note) => note.remove());
   if (el.querySelector('.map-error')) return;
   const p = document.createElement('p');
   p.className = 'map-error';

@@ -5,7 +5,7 @@ import { site } from '../site';
 
 <BaseLayout title="Privacy" description={`How ${site.name}'s portfolio site handles visitor data.`}>
   <h1>Privacy</h1>
-  <p class="muted">Last updated 16 October 2026.</p>
+  <p class="muted">Last updated 2 January 2027.</p>
 
   <p>
     This site sets no cookies and shows no ads. It is run by {site.name}; questions
@@ -40,10 +40,12 @@ import { site } from '../site';
 
   <h2>Map backgrounds</h2>
   <p>
-    The interactive maps load their background tiles from Esri (ArcGIS Online). Your
-    browser requests those tiles from Esri's servers directly, so Esri receives your IP
-    address, as any website you load would. See
-    <a href="https://www.esri.com/en-us/privacy/overview">Esri's privacy statement</a>.
+    The interactive maps load their background tiles and satellite imagery from Esri
+    (ArcGIS Online), and the map of cities on the GRAVEL page loads its background from
+    OpenStreetMap. Your browser requests them from those servers directly, so Esri or the
+    OpenStreetMap Foundation receives your IP address, as any website you load would. See
+    <a href="https://www.esri.com/en-us/privacy/overview">Esri's privacy statement</a> and
+    the <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation's privacy policy</a>.
     Everything else on this site, including the map data and images, is served from my
     own server.
   </p>

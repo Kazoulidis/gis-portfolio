@@ -62,6 +62,7 @@ const { src, caption } = Astro.props;
   import * as L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
   import { whenNear } from '../lazy';
+  import { wheelAfterPress } from '../wheel';
 
   type Hex = { id: number; k: number | null; ring: [number, number][]; y: [number, number, number][] };
   type Meta = { hexes: Hex[]; years: [number, number]; full_mw: number;
@@ -86,8 +87,9 @@ const { src, caption } = Astro.props;
     const meta: Meta = await (await fetch(src)).json();
     const [Y0, Y1] = meta.years;
 
-    const map = L.map($<HTMLElement>('map'), { scrollWheelZoom: true, zoomSnap: 0.25, preferCanvas: true,
+    const map = L.map($<HTMLElement>('map'), { scrollWheelZoom: false, zoomSnap: 0.25, preferCanvas: true,
       maxBounds: L.latLngBounds([[33.5, 18], [42.6, 30.5]]), maxBoundsViscosity: 0.8 });
+    wheelAfterPress(map.getContainer(), map.scrollWheelZoom);
     L.tileLayer(BASEMAP, { attribution: ATTRIBUTION, maxZoom: 15, maxNativeZoom: 16 }).addTo(map);
     L.control.scale({ imperial: false }).addTo(map);
     const fit = () => map.getBoundsZoom(L.latLngBounds([[34.8, 19.4], [41.75, 28.3]]));
@@ -194,6 +196,5 @@ const { src, caption } = Astro.props;
       step(); timer = window.setInterval(step, 700);
     });
     draw(Y1);
-    (window as any).__sun = { map, draw };
   }
 </script>

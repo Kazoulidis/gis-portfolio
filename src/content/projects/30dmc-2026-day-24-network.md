@@ -35,7 +35,7 @@ downloads:
 map: '/data/30dmc-2026-day-24-slime.json'
 mapComponent: 'slime-timelapse'
 mapCaption: 'The slime mold model growing over 3,000 steps. Every tube starts the same; the ones that carry flow between the cities thicken and glow, the rest fade. The real motorways are drawn in blue; untick them to see the mold alone.'
-draft: true
+draft: false
 ---
 
 **Prompt:** Network.

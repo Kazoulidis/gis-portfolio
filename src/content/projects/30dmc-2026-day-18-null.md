@@ -39,7 +39,7 @@ downloads:
 map: '/data/30dmc-2026-day-18-signal.json'
 mapComponent: 'signal-map'
 mapCaption: 'Choose a layer: what reaches the land, as on the printed map, the best mobile speed on the national map, or each network on its own. Click anywhere on the land for every value at that spot. Coverage is what the operators declare, on a grid of about 300 m, not a measurement.'
-draft: true
+draft: false
 ---
 
 **Prompt:** NULL.

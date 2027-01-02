@@ -63,6 +63,7 @@ const label = (km: number) => (km >= 1 ? `${km} km` : `${km * 1000} m`);
 <script>
   import * as L from 'leaflet';
   import { whenNear } from '../lazy';
+  import { wheelAfterPress } from '../wheel';
   import 'leaflet/dist/leaflet.css';
 
   const BASEMAP = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
@@ -176,7 +177,8 @@ const label = (km: number) => (km >= 1 ? `${km} km` : `${km * 1000} m`);
     const root = el.closest('.ruler') as HTMLElement;
     const ui = root.querySelector('[data-ruler-ui]') as HTMLElement;
 
-    const map = L.map(el, { scrollWheelZoom: true, preferCanvas: true });
+    const map = L.map(el, { scrollWheelZoom: false, preferCanvas: true });
+    wheelAfterPress(map.getContainer(), map.scrollWheelZoom);
     L.tileLayer(BASEMAP, { attribution: ATTRIBUTION, maxZoom: 19, maxNativeZoom: 16 }).addTo(map);
     L.control.scale({ imperial: false }).addTo(map);
     // Greece's coast, one level closer than fitting its bounds would allow on a

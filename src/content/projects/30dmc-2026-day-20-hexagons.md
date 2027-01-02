@@ -35,7 +35,7 @@ downloads:
 map: '/data/30dmc-2026-day-20-sun.json'
 mapComponent: 'solar-hexagons'
 mapCaption: 'Move the slider, or press play, to see the register grow year by year: the outline is everything asked for by then, the solid hexagon what is still alive today. Click a hexagon for its sun and its parks; zoom in to see the parks themselves.'
-draft: true
+draft: false
 ---
 
 **Prompt:** Hexagons.

@@ -36,7 +36,7 @@ downloads:
 map: '/data/30dmc-2026-day-25-spectro.json'
 mapComponent: 'hidden-map-player'
 mapCaption: 'The spectrogram is drawn by your browser as it plays the recording: it splits the sound into pitches about thirty times a second and paints how loud each one is. Nothing is drawn in advance unless you ask for it.'
-draft: true
+draft: false
 ---
 
 **Prompt:** Is this a map?

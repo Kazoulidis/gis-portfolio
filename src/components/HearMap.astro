@@ -265,7 +265,7 @@ const at = (p: { t: number; f: number }) => `left:${(p.t / 75 * 100).toFixed(2)}
     // the score follows when it has arrived; without it the map still plays
     let score: Awaited<ReturnType<typeof scoreStrip>> | null = null;
     const sheet = $<HTMLCanvasElement>('score');
-    scoreStrip(sheet).then((s) => { score = s; s.draw(audio.currentTime); (window as any).__score = s; }).catch((err) => { console.error(err); sheet.hidden = true; });
+    scoreStrip(sheet).then((s) => { score = s; s.draw(audio.currentTime); }).catch((err) => { console.error(err); sheet.hidden = true; });
     sheet.addEventListener('click', (e) => { if (!score) return; seek(Math.max(0.1, score.moment(e.clientX))); if (audio.paused) void toggle(); });
 
     const font = getComputedStyle(root).fontFamily;
@@ -342,6 +342,5 @@ const at = (p: { t: number; f: number }) => `left:${(p.t / 75 * 100).toFixed(2)}
 
     scrub.max = String(meta.duration); play.disabled = scrub.disabled = names.disabled = allBox.disabled = speed.disabled = false; names.checked = true; allBox.checked = false; speed.value = '1';
     new ResizeObserver(size).observe(canvas); size();
-    (window as any).__hm = { audio, heard, degrees, pictures, sampled: () => Boolean(pcm) };
   }
 </script>
