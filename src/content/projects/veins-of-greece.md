@@ -26,7 +26,7 @@ downloads:
     note: 'PDF · 420 × 594 mm · December 2026 · 3.6 MB'
   - label: 'Book page'
     href: '/downloads/veins-of-greece-book-page.pdf'
-    note: 'PDF · 12 × 9 in · 2.4 MB'
+    note: 'PDF · 12 × 9 in. · 2.4 MB'
 map: '/data/veins-of-greece.json'
 mapComponent: 'vein-sheet'
 mapCaption: 'Click anywhere on the map to draw the chain from the nearest settlement. Kastellorizo lies east of the sheet, so its chain starts in the small box. Names are spelled as in the ELSTAT file.'
@@ -54,18 +54,7 @@ respiratory system with its two lungs.
 The first version was an A4 sheet for
 [Day 9 of the 30 Day Map Challenge](/projects/30dmc-2026-day-09-urban-rural).
 I redrew it at A2 in December 2026 for the CaGIS competition, and then as a
-12 × 9 in page for the Atlas of Design competition.
-
-## What changed at A2
-
-- **One map, not a page of panels.** The map fills the sheet at 1:2,000,000,
-  twice the scale of the first, and three short panels sit at its foot.
-- **Paper colors.** The sheet is cream and Greece is barely darker, without an
-  outline, so that the lines alone draw the country.
-- **Old type.** The title is set in a revival of the Fell types, which the
-  Oxford press has owned since the 17th century.
-- **A faint sea.** The depth of the water and the relief of the neighbors are
-  just strong enough to place the islands.
+12 × 9 in. page for the Atlas of Design competition.
 
 ## How the lines are chosen
 

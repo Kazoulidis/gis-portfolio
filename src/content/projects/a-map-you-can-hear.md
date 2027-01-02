@@ -36,7 +36,7 @@ downloads:
     note: 'PDF · 420 × 594 mm · 14.4 MB'
   - label: 'Book page'
     href: '/downloads/a-map-you-can-hear-book-page.pdf'
-    note: 'PDF · 12 × 9 in · 10.2 MB'
+    note: 'PDF · 12 × 9 in. · 10.2 MB'
   - label: 'The recording with the hidden map'
     href: '/downloads/30dmc-2026-day-25-recording.flac'
     note: 'FLAC · 5:42 · 14.8 MB · open it in any spectrogram viewer'
@@ -84,7 +84,7 @@ whose prompt was "Is this a map?".
   map. It can draw itself too. The score runs under the map, each beat below the
   second it is played in, and a small panel shows where the map hides among all
   the pitches.
-- **On the book page**, a 12 × 9 in version for the Atlas of Design competition,
+- **On the book page**, a 12 × 9 in. version for the Atlas of Design competition,
   from the same switch. It plays like the A2 sheet.
 
 ## How it was made
