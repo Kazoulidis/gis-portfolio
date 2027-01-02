@@ -6,6 +6,7 @@
  * finished sheet fades back in, with its place names.
  *
  * The box under it, "Names", takes the place names off the finished sheet: another version of the sheet, loaded when first asked for.
+ * "Speed" plays it faster; the map is then read from the recording itself (src/sound.ts).
  *
  * Layers, bottom to top: the live picture (canvases), the sheet without its picture (blended with `lighten`: its ground is
  * near black, so only its type and lines show), a cover over the part of the score still to come, the finished sheet, which is hidden
@@ -15,6 +16,7 @@
  * bottom left: poster_data.py and poster_layout.py (CaGIS_2026_Hear/prep), hear_data.py and book_layout.py (Atlas_of_Design_2027/prep).
  */
 import ZoomableImage from './ZoomableImage.astro';
+import { speeds } from '../sound';
 
 interface Props { src: string; image: string; imageFull?: string; imageAlt?: string; caption?: string; sheet?: 'a2' | 'book' }
 const { src, image, imageFull, imageAlt = '', caption, sheet = 'a2' } = Astro.props;
@@ -48,6 +50,7 @@ const frame = { t0: sec(S.map[0]), t1: sec(S.map[2]), f0: hz(S.map[1]), f1: hz(S
     <button type="button" class="sp__reveal" data-sp-reveal hidden>Show the finished {S.noun}</button>
     <div class="sp__options">
       <label><input type="checkbox" data-sp-names checked disabled /> Names</label>
+      <label>Speed <select data-sp-speed disabled>{speeds.map((v) => <option value={v}>{v}×</option>)}</select></label>
     </div>
   </div>
   <p class="sp__error" data-sp-error role="status" hidden></p>
@@ -77,6 +80,7 @@ const frame = { t0: sec(S.map[0]), t1: sec(S.map[2]), f0: hz(S.map[1]), f1: hz(S
   .sp__options { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; font-size: 0.9rem; }
   .sp__options label { display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; }
   .sp__options label:has(:disabled) { opacity: 0.5; cursor: default; }
+  .sp__options select { font: inherit; padding: 0.1rem 0.3rem; border: 1px solid var(--rule, #d9d4c8); border-radius: 3px; background: var(--bg-surface); color: inherit; }
   .sp__options input { margin: 0; accent-color: #c8452c; }
   .sp__scrub { flex: 1; min-width: 6rem; accent-color: #f8765c; }
   .sp__time { font-size: 0.85rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -86,6 +90,7 @@ const frame = { t0: sec(S.map[0]), t1: sec(S.map[2]), f0: hz(S.map[1]), f1: hz(S
 
 <script>
   import { whenNear } from '../lazy';
+  import { opening, spectrum } from '../sound';
 
   type Meta = { audio: string; duration: number; fft: number; dbMin: number; dbMax: number; dbMinFull: number; dbMaxFull: number; map: { start: number; end: number }; magma: string };
   type Frame = { t0: number; t1: number; f0: number; f1: number; fade: 0 | [number, number] };
@@ -96,7 +101,7 @@ const frame = { t0: sec(S.map[0]), t1: sec(S.map[2]), f0: hz(S.map[1]), f1: hz(S
   async function start(root: HTMLElement) {
     const $ = <T extends HTMLElement>(n: string) => root.querySelector<T>(`[data-sp-${n}]`)!;
     const play = $<HTMLButtonElement>('play'), scrub = $<HTMLInputElement>('scrub'), time = $('time'), reveal = $<HTMLButtonElement>('reveal'), error = $('error'), icon = $('icon'), label = $('label');
-    const names = $<HTMLInputElement>('names'), done = $('done'), cover = $('cover');
+    const names = $<HTMLInputElement>('names'), speed = $<HTMLSelectElement>('speed'), done = $('done'), cover = $('cover');
     const { t0: T0, t1: T1, f0: F0, f1: F1, fade }: Frame = JSON.parse(root.dataset.frame!), noun = root.dataset.noun!;
     const blank = $<HTMLImageElement>('blank'); blank.src = blank.dataset.src!;
     let live = false;                                                       // drawing from the sound, not showing the finished sheet
@@ -162,6 +167,12 @@ const frame = { t0: sec(S.map[0]), t1: sec(S.map[2]), f0: hz(S.map[1]), f1: hz(S
       db = new Float32Array(analyser.frequencyBinCount);
       for (const p of pictures) p.tune(ac.sampleRate / 2, db.length);
     }
+    let pcm: Float32Array | null = null;                                     // the recording's samples, once a faster speed has asked for them
+    const analyse = spectrum(meta.fft);
+    speed.addEventListener('change', () => {
+      audio.playbackRate = audio.defaultPlaybackRate = Number(speed.value);
+      if (speed.value !== '1') opening(meta.audio, 81).then((x) => { pcm = x; }, (err) => console.error(err));
+    });
     const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
     const show = () => { time.textContent = `${mmss(audio.currentTime)} / ${mmss(Math.round(meta.duration))}`; scrub.value = String(audio.currentTime);
       reached = Math.max(reached, audio.currentTime); cover.style.left = `${Math.max(0, Math.min(100, (reached - T0) / (T1 - T0) * 100))}%`; };
@@ -169,11 +180,13 @@ const frame = { t0: sec(S.map[0]), t1: sec(S.map[2]), f0: hz(S.map[1]), f1: hz(S
       show();
       const x = Math.floor(audio.currentTime * PPS);
       if (x >= heard.length || x === last) return;
-      analyser.getFloatFrequencyData(db);
-      if (db[db.length >> 1] > -Infinity) {
-        const from = last >= 0 && x > last && x - last <= 2 * PPS ? last + 1 : x;   // fills the gap a slow moment leaves
-        for (const p of pictures) p.paint(db, from / PPS, x / PPS);
+      const from = last >= 0 && x > last && x - last <= 2 * PPS ? last + 1 : x;     // fills the gap a slow moment leaves
+      if (pcm && audio.playbackRate !== 1) {
+        for (let c = from; c <= x; c++) { analyse(pcm, Math.round(c / PPS * 44100), db); for (const p of pictures) p.paint(db, c / PPS, c / PPS); }
         heard.fill(1, from, x + 1);
+      } else {
+        analyser.getFloatFrequencyData(db);
+        if (db[db.length >> 1] > -Infinity) { for (const p of pictures) p.paint(db, from / PPS, x / PPS); heard.fill(1, from, x + 1); }
       }
       last = x;
       if (live && audio.currentTime >= meta.map.end) {
@@ -201,7 +214,7 @@ const frame = { t0: sec(S.map[0]), t1: sec(S.map[2]), f0: hz(S.map[1]), f1: hz(S
       draw(); seek(0); if (audio.paused) void toggle();
     });
     document.addEventListener('view-change', () => audio.pause());              // the switch above it (HearMap.astro)
-    scrub.max = String(meta.duration); play.disabled = scrub.disabled = names.disabled = false; names.checked = true; show();
+    scrub.max = String(meta.duration); play.disabled = scrub.disabled = names.disabled = speed.disabled = false; names.checked = true; speed.value = '1'; show();
     ((window as any).__sp ??= {})[root.dataset.sp!] = { audio, heard, frame: [T0, T1, F0, F1] };
   }
 </script>

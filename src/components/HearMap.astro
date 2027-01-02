@@ -16,6 +16,7 @@
  */
 import SheetPlayer from './SheetPlayer.astro';
 import ViewSwitch from './ViewSwitch.astro';
+import { speeds } from '../sound';
 
 interface Props { src: string; image: string; imageFull?: string; imageAlt?: string; caption?: string; book: { image: string; imageFull?: string; imageAlt: string; mapCaption?: string } }
 const { src, image, imageFull, imageAlt, caption, book } = Astro.props;
@@ -36,7 +37,6 @@ const places = [
 ];
 // the view: 75 seconds across, 9 to 20 kHz up; one second is 14.3077 km
 const at = (p: { t: number; f: number }) => `left:${(p.t / 75 * 100).toFixed(2)}%;--y:${((20000 - p.f) / 110).toFixed(2)}%;--y-all:${((22050 - p.f) / 220.5).toFixed(2)}%`;
-const speeds = [1, 1.25, 1.5, 1.75, 2];
 ---
 
 <div class="hv" data-views data-hear-views>
@@ -155,30 +155,13 @@ const speeds = [1, 1.25, 1.5, 1.75, 2];
 <script>
   import { whenNear } from '../lazy';
   import { scoreStrip } from '../score';
+  import { opening, spectrum } from '../sound';
 
   type Meta = { audio: string; duration: number; fft: number; window: number; dbMin: number; dbMax: number; dbMinFull: number; dbMaxFull: number; band: [number, number]; map: { start: number; end: number; fLo: number; fHi: number }; magma: string };
   // the exact scale of the hidden map (Day_25/work/hide_meta.json): Greek Grid meters at its south-west corner, km per second and per kHz
   const X0 = 97800, Y0 = 3772000, KM_S = 14.307692307692308, KM_KHZ = 99.44444444444444;
   const PPS = 24, ROWS = 1000;                                              // columns a second and rows, as in the finished picture
 
-  /** The decibels an AnalyserNode would give for the `n` samples of `x` that end at `end` (Blackman window, no smoothing). */
-  function spectrum(n: number) {
-    const win = Float64Array.from({ length: n }, (_, i) => 0.42 - 0.5 * Math.cos(2 * Math.PI * i / n) + 0.08 * Math.cos(4 * Math.PI * i / n));
-    const cos = Float64Array.from({ length: n / 2 }, (_, i) => Math.cos(2 * Math.PI * i / n)), sin = Float64Array.from({ length: n / 2 }, (_, i) => -Math.sin(2 * Math.PI * i / n));
-    const re = new Float64Array(n), im = new Float64Array(n), rev = new Uint32Array(n);
-    for (let i = 1; i < n; i++) rev[i] = (rev[i >> 1] >> 1) | (i & 1 ? n >> 1 : 0);
-    return (x: Float32Array, end: number, out: Float32Array) => {
-      for (let i = 0; i < n; i++) { re[rev[i]] = (x[end - n + i] ?? 0) * win[i]; im[i] = 0; }
-      for (let len = 2; len <= n; len <<= 1) {
-        const h = len >> 1, step = n / len;
-        for (let a = 0; a < n; a += len) for (let k = 0; k < h; k++) {
-          const c = cos[k * step], s = sin[k * step], p = a + k, q = p + h, u = re[q] * c - im[q] * s, v = re[q] * s + im[q] * c;
-          re[q] = re[p] - u; im[q] = im[p] - v; re[p] += u; im[p] += v;
-        }
-      }
-      for (let b = 0; b < n / 2; b++) out[b] = 20 * Math.log10(Math.hypot(re[b], im[b]) / n);
-    };
-  }
   const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
   /** Greek Grid (GGRS87 / EPSG:2100) to WGS84 degrees, good to well under the size of a pixel (1 km). */
@@ -251,17 +234,9 @@ const speeds = [1, 1.25, 1.5, 1.75, 2];
       db = new Float32Array(analyser.frequencyBinCount);
       for (const p of pictures) p.tune(ac.sampleRate / 2, db.length);
     }
-    // the samples of the map's minute, for the faster speeds: the start of the file is enough (256 kbit/s)
-    let pcm: Float32Array | null = null, wanted: Promise<void> | null = null;
-    const analyse = spectrum(meta.fft);
-    const samples = () => wanted ??= (async () => {
-      const bytes = (WIN + 6) * 32000, res = await fetch(meta.audio, { headers: { Range: `bytes=0-${bytes - 1}` } });
-      if (!res.ok) throw new Error(`recording: ${res.status}`);
-      const b = await new OfflineAudioContext(1, 1, 44100).decodeAudioData((await res.arrayBuffer()).slice(0, bytes));
-      const x = new Float32Array(b.length);
-      for (let c = 0; c < b.numberOfChannels; c++) { const d = b.getChannelData(c); for (let i = 0; i < x.length; i++) x[i] += d[i] / b.numberOfChannels; }
-      pcm = x;
-    })().catch((err) => { console.error(err); wanted = null; });            // without them the map is drawn from the sound, a little blurred
+    // the samples of the map's minute, for the faster speeds; without them the map is drawn from the sound, a little blurred
+    let pcm: Float32Array | null = null;
+    const analyse = spectrum(meta.fft), samples = () => opening(meta.audio, WIN + 6).then((x) => { pcm = x; }, (err) => console.error(err));
     function listen() {
       const x = Math.floor(audio.currentTime * PPS);
       if (!live || x >= heard.length || x === last) return;
