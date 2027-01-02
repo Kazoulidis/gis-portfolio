@@ -1,0 +1,22 @@
+---
+/** "Seeing Olympus" on its project page: the live map, the A2 sheet and the book page, each of them to click, with a switch above them. */
+import SightlineMap from './SightlineMap.astro';
+import SightSheet from './SightSheet.astro';
+import ViewSwitch from './ViewSwitch.astro';
+
+interface Book { image: string; imageFull?: string; imageAlt: string; map: string; mapCaption?: string }
+interface Props { src: string; caption?: string; image: string; imageFull?: string; imageAlt?: string; book: Book }
+const { src, caption, image, imageFull, imageAlt, book } = Astro.props;
+---
+
+<div class="sv" data-views>
+  <ViewSwitch views={[{ id: 'map', label: 'Interactive map' }, { id: 'sheet', label: 'A2 sheet' }, { id: 'book', label: 'Book page' }]} />
+  <div data-panel="map"><SightlineMap src={src} caption={caption} /></div>
+  <div data-panel="sheet" hidden><SightSheet src="/data/seeing-olympus-a2.json" image={image} imageFull={imageFull} imageAlt={imageAlt} caption={book.mapCaption} label="A2 sheet" /></div>
+  <div data-panel="book" hidden><SightSheet src={book.map} image={book.image} imageFull={book.imageFull} imageAlt={book.imageAlt} caption={book.mapCaption} label="Book page" /></div>
+</div>
+
+<style>
+  .sv { margin: 2rem 0; max-width: none; }
+  .sv :global(.map-figure) { margin-block: 0; }
+</style>

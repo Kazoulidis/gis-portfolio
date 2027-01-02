@@ -1,0 +1,151 @@
+---
+/**
+ * "Seeing Olympus" as a printed page one can click: the A2 sheet or the book page. A click stands a viewer there, draws the line to the
+ * summit on the page and shows the view and the line from the side, worked out in the browser (src/sight.ts) as on the live map.
+ * `src` is /data/seeing-olympus-*.json (CaGIS_2026_Olympus/prep/finish.py): the page in mm, where a click counts, and the
+ * polynomials between the page and the grid around the summit.
+ */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import ZoomableImage from './ZoomableImage.astro';
+
+interface Props { src: string; image: string; imageFull?: string; imageAlt?: string; caption?: string; label: string }
+const { src, image, imageFull, imageAlt = '', caption, label } = Astro.props;
+const { page } = JSON.parse(readFileSync(join(process.cwd(), 'public', src), 'utf-8')) as { page: number[] };
+const u = page[0] / 420;
+const places = [['Thessaloniki', 'Thessaloniki'], ['Kaimaktsalan', 'Kaimaktsalan'], ['Athos', 'Athos'], ['Vihren', 'Vihren'], ['Papikio', 'Papikio'], ['Farthest, 303 km', 'Farthest land']];
+---
+
+<figure class="map-figure">
+  <div class="ss" data-sight-sheet data-src={src}>
+    <div class="ss__page" data-ss-page style={`aspect-ratio: ${page[0]} / ${page[1]}`}>
+      <ZoomableImage src={image} full={imageFull} alt={imageAlt} label={label} loading="lazy" />
+      <svg viewBox={`0 0 ${page[0]} ${page[1]}`} aria-hidden="true">
+        <polyline data-ss-halo fill="none" stroke="#141c2b" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width: 5px" />
+        <polyline data-ss-line fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width: 2.2px" />
+        <circle data-ss-block r={2.2 * u} fill="#ff8a7a" stroke="#141c2b" stroke-width={0.8 * u} visibility="hidden" />
+        <circle data-ss-point r={3.4 * u} fill="#fff" stroke="#141c2b" stroke-width={1.1 * u} visibility="hidden" />
+      </svg>
+    </div>
+    <div class="ss__side">
+      <div class="ss__places" role="group" aria-label="Places worth trying">
+        <button type="button" data-ss-none>None</button>
+        {places.map(([name, text]) => <button type="button" data-ss-place={name}>{text}</button>)}
+      </div>
+      <div class="ss__answer" aria-live="polite">
+        <p class="ss__head" data-ss-head>Loading the terrain...</p>
+        <p data-ss-facts></p>
+      </div>
+      <div data-ss-views hidden>
+        <p class="ss__label">The view toward Olympus <span data-ss-scale></span></p>
+        <canvas class="ss__pano" data-ss-pano></canvas>
+        <p class="ss__label">The sightline, with the curve of the Earth</p>
+        <canvas class="ss__profile" data-ss-profile></canvas>
+      </div>
+      <button type="button" data-ss-zoom>Open the {label === 'Book page' ? 'page' : 'sheet'} to read it up close</button>
+    </div>
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<script>
+  import { whenNear } from '../lazy';
+  import { loadSight, type Place } from '../sight';
+
+  interface Sheet { data: string; page: number[]; area: number[]; skip: number[][]; powers: number[][]; toGrid: number[][]; toPage: number[][] }
+  const GRID = 3e5;                     // the polynomials' unit on the ground, metres; on the page it is the width
+
+  async function start(box: HTMLElement) {
+    const $ = <T extends Element>(name: string) => box.querySelector<T>(`[data-ss-${name}]`)!;
+    const res = await fetch(box.dataset.src!);
+    if (!res.ok) throw new Error(String(res.status));
+    const sheet: Sheet = await res.json();
+    const sight = await loadSight(sheet.data);
+    const page = $<HTMLElement>('page'), head = $<HTMLElement>('head'), facts = $<HTMLElement>('facts'), views = $<HTMLElement>('views');
+    const point = $<SVGCircleElement>('point'), block = $<SVGCircleElement>('block'), line = $<SVGPolylineElement>('line'), halo = $<SVGPolylineElement>('halo');
+    const [W, H] = sheet.page;
+    const poly = (c: number[], a: number, b: number) => sheet.powers.reduce((sum, [i, j], k) => sum + c[k] * a ** i * b ** j, 0);
+    const toPage = (x: number, y: number) => sheet.toPage.map((c) => poly(c, x / GRID, y / GRID) * W);
+    const inside = (b: number[], x: number, y: number) => x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3];
+    let at: { lat: number; lon: number; place: Place | null } | null = null;
+
+    const mark = (c: SVGCircleElement, x: number, y: number) => {
+      const [px, py] = toPage(x, y);
+      c.setAttribute('cx', String(px)); c.setAttribute('cy', String(py)); c.setAttribute('visibility', 'visible');
+    };
+    function draw() {
+      if (!at || !box.clientWidth) return;
+      const s = sight.sightline(at.lat, at.lon, 1.7, at.place, draw);
+      const points = Array.from({ length: 21 }, (_, k) => toPage(s.vx * (1 - k / 20), s.vy * (1 - k / 20)).map((v) => v.toFixed(2)).join()).join(' ');
+      for (const l of [line, halo]) l.setAttribute('points', points);
+      line.setAttribute('stroke', s.seen ? '#fff' : '#ff8a7a');
+      line.setAttribute('stroke-dasharray', s.seen ? 'none' : '6 6');
+      mark(point, s.vx, s.vy);
+      if (!s.seen && s.od > 0) mark(block, s.ox, s.oy); else block.setAttribute('visibility', 'hidden');
+      const { bold, rest, facts: more } = sight.describe(s);
+      head.textContent = bold + rest;
+      facts.textContent = s.D < 1500 ? 'Click somewhere farther away.' : more;
+      views.hidden = false;
+      $<HTMLElement>('scale').textContent = sight.drawPano($<HTMLCanvasElement>('pano'), s, false).scale;
+      sight.drawProfile($<HTMLCanvasElement>('profile'), s);
+    }
+    const clear = () => {
+      at = null;
+      for (const l of [line, halo]) l.removeAttribute('points');
+      for (const c of [point, block]) c.setAttribute('visibility', 'hidden');
+      head.textContent = 'Click the map, or pick a place, to look toward Olympus.';
+      facts.textContent = '';
+      views.hidden = true;
+    };
+
+    page.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('dialog, button')) return;
+      const r = page.getBoundingClientRect();
+      const x = ((event.clientX - r.left) / r.width) * W, y = ((event.clientY - r.top) / r.height) * H;
+      if (!inside(sheet.area, x, y) || sheet.skip.some((b) => inside(b, x, y))) return;      // the texts, not the map
+      const [gx, gy] = sheet.toGrid.map((c) => poly(c, x / W, y / W) * GRID);
+      const [lat, lon] = sight.toLatLng(...sight.onGrid(gx, gy));
+      at = { lat, lon, place: null };
+      draw();
+    });
+    for (const b of box.querySelectorAll<HTMLButtonElement>('[data-ss-place]')) b.addEventListener('click', () => {
+      const place = sight.meta.places.find((p) => p.name === b.dataset.ssPlace)!;
+      at = { lat: place.lat, lon: place.lon, place };
+      draw();
+    });
+    $('none').addEventListener('click', clear);
+    window.addEventListener('resize', draw);
+    document.addEventListener('view-change', draw);
+    clear();
+  }
+
+  for (const box of document.querySelectorAll<HTMLElement>('[data-sight-sheet]')) {
+    box.querySelector('[data-ss-zoom]')!.addEventListener('click', () => box.querySelector<HTMLButtonElement>('.zoomable__open')!.click());
+    whenNear(box, () => start(box).catch((err) => { box.querySelector('[data-ss-head]')!.textContent = 'The terrain could not be loaded.'; console.error(err); }));
+  }
+</script>
+
+<style>
+  .ss__page { position: relative; overflow: hidden; border: 1px solid var(--rule); background: #182132; cursor: crosshair; }
+  .ss__page > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .ss__page :global(details), .ss__page :global(figure) { margin: 0; max-width: none; }
+  .ss__page :global(summary) { display: none; }
+  .ss__page :global(.zoomable__open) { padding: 0; border: 0; border-radius: 0; }
+  .ss__page :global(.zoomable__open img) { position: static; border: 0; border-radius: 0; }
+  .ss__side { margin-top: 0.8rem; }
+  .ss__places { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .ss__side button { font: inherit; font-size: 0.85rem; padding: 0.2rem 0.6rem; color: var(--text, inherit); background: var(--bg-subtle); border: 1px solid var(--rule); border-radius: var(--radius); cursor: pointer; }
+  .ss__side button:hover { border-color: var(--accent); }
+  .ss__side button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ss__answer { margin-block: 0.8rem; font-size: 0.95rem; }
+  .ss__answer p { margin: 0 0 0.25rem; }
+  .ss__head { font-weight: 600; }
+  .ss__label { margin: 0 0 0.25rem; font-size: 0.78rem; color: var(--text-muted); }
+  .ss canvas { display: block; width: 100%; margin-bottom: 0.8rem; border: 1px solid var(--rule); border-radius: var(--radius); background: #fff; }
+  .ss__pano { height: 130px; }
+  .ss__profile { height: 110px; }
+  @media (min-width: 900px) {
+    .ss { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 1.5rem; align-items: start; }
+    .ss__side { position: sticky; top: 1rem; margin-top: 0; }
+  }
+</style>

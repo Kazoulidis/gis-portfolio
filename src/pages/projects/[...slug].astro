@@ -17,6 +17,7 @@ import WindResourceMap from '../../components/WindResourceMap.astro';
 import MunicipalityShapes from '../../components/MunicipalityShapes.astro';
 import QuakeTimelineMap from '../../components/QuakeTimelineMap.astro';
 import SightlineMap from '../../components/SightlineMap.astro';
+import SightViews from '../../components/SightViews.astro';
 import CoastRulerMap from '../../components/CoastRulerMap.astro';
 import ChartSwipe from '../../components/ChartSwipe.astro';
 import CountdownReveal from '../../components/CountdownReveal.astro';
@@ -73,6 +74,7 @@ const CUSTOM_MAPS: Record<string, (props: any) => any> = {
   'municipality-shapes': MunicipalityShapes,
   'quake-timeline': QuakeTimelineMap,
   'olympus-sightline': SightlineMap,
+  'olympus-views': SightViews,
   'coast-rulers': CoastRulerMap,
   'chart-swipe': ChartSwipe,
   'countdown-reveal': CountdownReveal,
@@ -204,7 +206,7 @@ const formattedDate = date.toLocaleDateString('en-GB', {
 
     {/* These maps already show the printed map, so it would only repeat here. */}
     {
-      image && !['chart-swipe', 'hear-map', 'vein-sheet'].includes(mapComponent ?? '') && (
+      image && !['chart-swipe', 'hear-map', 'vein-sheet', 'olympus-views'].includes(mapComponent ?? '') && (
         <ZoomableImage src={image} full={project.data.imageFull} alt={imageAlt ?? ''} label={project.data.imageLabel} />
       )
     }
