@@ -24,7 +24,7 @@ const version = (name: string) => image.replace('-wide.', `-${name}.`);
    10 kHz up it. fade: from this height the picture steps back behind a title, over 16 mm. room: how wide it may be for its window's height. */
 const SHEETS = {
   a2: { label: 'A2 sheet', noun: 'sheet', w: 420, h: 594, map: [0, 137, 420, 594], panel: [151, 41, 269, 97], score: [0, 112.3, 420, 136.9], mmPerS: 14.3076923 / 2.4, mmPerKHz: 99.4444444 / 2.4, zero: [-13.55, 146], fade: 526, room: '(100vh - 135px) * 0.87' },
-  book: { label: 'Book page', noun: 'page', w: 304.8, h: 228.6, map: [77.24, 18.8, 304.8, 228.6], panel: [12, 67.5, 72, 95.97], score: [77.24, 4.5, 304.8, 18.6], mmPerS: 14.3076923 / 4.5, mmPerKHz: 99.4444444 / 4.5, zero: [77.24, 25], fade: 0, room: '(100vh - 130px) * 1.33' },
+  book: { label: 'Book page', noun: 'page', w: 304.8, h: 228.6, map: [77.24, 18.8, 304.8, 228.6], panel: [12, 87.5, 72, 115.97], score: [77.24, 4.5, 304.8, 18.6], mmPerS: 14.3076923 / 4.5, mmPerKHz: 99.4444444 / 4.5, zero: [77.24, 25], fade: 0, room: '(100vh - 130px) * 1.33' },
 };
 const S = SHEETS[sheet];
 const place = ([l, b, r, t]: number[]) => `left:${(l / S.w * 100).toFixed(4)}%;top:${((1 - t / S.h) * 100).toFixed(4)}%;width:${((r - l) / S.w * 100).toFixed(4)}%;height:${((t - b) / S.h * 100).toFixed(4)}%`;
