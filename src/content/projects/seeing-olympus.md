@@ -1,7 +1,7 @@
 ---
 title: 'Seeing Olympus'
 summary: 'Everywhere the summit of Mount Olympus can be seen from, from the mountains of Albania to a hill in Thrace 303 km away. Put a figure anywhere on the map, and your browser works out what it sees.'
-date: 2027-01-02
+date: 2026-11-05
 category: 'competitions'
 fields: ['terrain', 'geodesy', 'cartography']
 context: 'Entry for the 54th CaGIS Map Design Competition · Interactive map published November 5, 2026'
@@ -16,7 +16,7 @@ book:
   imageFull: '/images/seeing-olympus-book-full.webp'
   imageAlt: 'The same map as a landscape book page: the title, a short text and the legend on the left, the gold and blue map on the right, and the five views with their lines of sight along the bottom.'
   map: '/data/seeing-olympus-book.json'
-  mapCaption: 'Click anywhere on the map to look toward Olympus from there. The answer is computed in your browser from a 300 m terrain model, so its heights differ a little from the printed ones, and near the edge of a gold patch it can disagree with the map, which comes from a much finer one.'
+  mapCaption: 'Click or drag anywhere on the map to look toward Olympus from there. The answer is computed in your browser from a 300 m terrain model, so its heights differ a little from the printed ones, and near the edge of a gold patch it can disagree with the map, which comes from a much finer one.'
 card: '/images/seeing-olympus-card.jpg'
 thumbnail: '/images/seeing-olympus-square.webp'
 thumbnailAlt: 'Dark blue relief of northern Greece with the land that can see Mount Olympus in gold'
@@ -55,8 +55,8 @@ shows, and what stands in the way if it does not.
 - **The interactive map** is the competition entry. I published it on
   November 5, 2026, for
   [Day 5 of the 30 Day Map Challenge](/projects/30dmc-2026-day-05-sight).
-- **The A2 sheet** and **the book page** were drawn from it in January 2027. They
-  can be clicked too.
+- **The A2 sheet** and **the book page** were drawn from it afterwards. The figure
+  can be dragged on them too.
 
 This map is entered only for the CaGIS competition. The Atlas of Design takes two
 maps from each person, and mine are

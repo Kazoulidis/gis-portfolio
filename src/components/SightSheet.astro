@@ -1,6 +1,6 @@
 ---
 /**
- * "Seeing Olympus" as a printed page one can click: the A2 sheet or the book page. A click stands a viewer there, draws the line to the
+ * "Seeing Olympus" as a printed page one can use: the A2 sheet or the book page. A click stands a viewer there, and the viewer can be dragged; it draws the line to the
  * summit on the page and shows the view and the line from the side, worked out in the browser (src/sight.ts) as on the live map.
  * `src` is /data/seeing-olympus-*.json (CaGIS_2026_Olympus/prep/finish.py): the page in mm, where a click counts, and the
  * polynomials between the page and the grid around the summit.
@@ -25,6 +25,7 @@ const places = [['Thessaloniki', 'Thessaloniki'], ['Kaimaktsalan', 'Kaimaktsalan
         <polyline data-ss-line fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width: 2.2px" />
         <circle data-ss-block r={2.2 * u} fill="#ff8a7a" stroke="#141c2b" stroke-width={0.8 * u} visibility="hidden" />
         <circle data-ss-point r={3.4 * u} fill="#fff" stroke="#141c2b" stroke-width={1.1 * u} visibility="hidden" />
+        <circle class="ss__grip" data-ss-grip r={10 * u} fill="transparent" visibility="hidden" />
       </svg>
     </div>
     <div class="ss__side">
@@ -62,7 +63,7 @@ const places = [['Thessaloniki', 'Thessaloniki'], ['Kaimaktsalan', 'Kaimaktsalan
     const sheet: Sheet = await res.json();
     const sight = await loadSight(sheet.data);
     const page = $<HTMLElement>('page'), head = $<HTMLElement>('head'), facts = $<HTMLElement>('facts'), views = $<HTMLElement>('views');
-    const point = $<SVGCircleElement>('point'), block = $<SVGCircleElement>('block'), line = $<SVGPolylineElement>('line'), halo = $<SVGPolylineElement>('halo');
+    const point = $<SVGCircleElement>('point'), grip = $<SVGCircleElement>('grip'), block = $<SVGCircleElement>('block'), line = $<SVGPolylineElement>('line'), halo = $<SVGPolylineElement>('halo');
     const [W, H] = sheet.page;
     const poly = (c: number[], a: number, b: number) => sheet.powers.reduce((sum, [i, j], k) => sum + c[k] * a ** i * b ** j, 0);
     const toPage = (x: number, y: number) => sheet.toPage.map((c) => poly(c, x / GRID, y / GRID) * W);
@@ -73,49 +74,88 @@ const places = [['Thessaloniki', 'Thessaloniki'], ['Kaimaktsalan', 'Kaimaktsalan
       const [px, py] = toPage(x, y);
       c.setAttribute('cx', String(px)); c.setAttribute('cy', String(py)); c.setAttribute('visibility', 'visible');
     };
-    function draw() {
+    const full = () => draw();
+    function draw(quick = false) {
       if (!at || !box.clientWidth) return;
-      const s = sight.sightline(at.lat, at.lon, 1.7, at.place, draw);
+      const s = sight.sightline(at.lat, at.lon, 1.7, at.place, full);
       const points = Array.from({ length: 21 }, (_, k) => toPage(s.vx * (1 - k / 20), s.vy * (1 - k / 20)).map((v) => v.toFixed(2)).join()).join(' ');
       for (const l of [line, halo]) l.setAttribute('points', points);
       line.setAttribute('stroke', s.seen ? '#fff' : '#ff8a7a');
       line.setAttribute('stroke-dasharray', s.seen ? 'none' : '6 6');
       mark(point, s.vx, s.vy);
+      mark(grip, s.vx, s.vy);
       if (!s.seen && s.od > 0) mark(block, s.ox, s.oy); else block.setAttribute('visibility', 'hidden');
       const { bold, rest, facts: more } = sight.describe(s);
       head.textContent = bold + rest;
-      facts.textContent = s.D < 1500 ? 'Click somewhere farther away.' : more;
+      facts.textContent = s.D < 1500 ? 'Try somewhere farther away.' : more;
       views.hidden = false;
-      $<HTMLElement>('scale').textContent = sight.drawPano($<HTMLCanvasElement>('pano'), s, false).scale;
+      $<HTMLElement>('scale').textContent = sight.drawPano($<HTMLCanvasElement>('pano'), s, quick).scale;
       sight.drawProfile($<HTMLCanvasElement>('profile'), s);
     }
     const clear = () => {
       at = null;
       for (const l of [line, halo]) l.removeAttribute('points');
-      for (const c of [point, block]) c.setAttribute('visibility', 'hidden');
-      head.textContent = 'Click the map, or pick a place, to look toward Olympus.';
+      for (const c of [point, grip, block]) c.setAttribute('visibility', 'hidden');
+      head.textContent = 'Click or drag on the map, or pick a place, to look toward Olympus.';
       facts.textContent = '';
       views.hidden = true;
     };
 
-    page.addEventListener('click', (event) => {
-      if ((event.target as Element).closest('dialog, button')) return;
+    let off = [0, 0];                                           // from the pointer to the viewer it holds, mm on the page
+    /** Stands the viewer under the pointer; false on the texts and off the map. */
+    function stand(event: MouseEvent, quick = false) {
       const r = page.getBoundingClientRect();
-      const x = ((event.clientX - r.left) / r.width) * W, y = ((event.clientY - r.top) / r.height) * H;
-      if (!inside(sheet.area, x, y) || sheet.skip.some((b) => inside(b, x, y))) return;      // the texts, not the map
+      const x = ((event.clientX - r.left) / r.width) * W + off[0], y = ((event.clientY - r.top) / r.height) * H + off[1];
+      if (!inside(sheet.area, x, y) || sheet.skip.some((b) => inside(b, x, y))) return false;
       const [gx, gy] = sheet.toGrid.map((c) => poly(c, x / W, y / W) * GRID);
       const [lat, lon] = sight.toLatLng(...sight.onGrid(gx, gy));
       at = { lat, lon, place: null };
-      draw();
+      draw(quick);
+      return true;
+    }
+    let pressed = false;                                        // the press has already placed the viewer: its click adds nothing
+    page.addEventListener('click', (event) => { if (!pressed && !(event.target as Element).closest('dialog, button')) stand(event); });
+
+    // Dragging: a mouse or pen may press anywhere on the map, a finger on the viewer, so that the page still scrolls under a finger.
+    // At most one quick sketch per frame, and the full drawing as soon as the hand rests, as on the live map.
+    let held: number | null = null, last: PointerEvent | null = null, frame = 0, rest = 0;
+    page.addEventListener('pointerdown', (event) => {
+      const target = event.target as Element;
+      if (held === null) { pressed = false; off = [0, 0]; }
+      if (event.button || held !== null || target.closest('dialog, button') || (event.pointerType === 'touch' && target !== grip)) return;
+      if (target === grip) {
+        const r = page.getBoundingClientRect();
+        off = [Number(grip.getAttribute('cx')) - ((event.clientX - r.left) / r.width) * W, Number(grip.getAttribute('cy')) - ((event.clientY - r.top) / r.height) * H];
+      } else if (!stand(event, true)) return;
+      pressed = true;
+      held = event.pointerId;
+      page.setPointerCapture(held);
+      page.classList.add('is-held');
+      event.preventDefault();                                   // no text or picture is picked up
     });
+    page.addEventListener('pointermove', (event) => {
+      if (event.pointerId !== held) return;
+      last = event;
+      frame ||= requestAnimationFrame(() => { frame = 0; if (last && stand(last, true)) { clearTimeout(rest); rest = window.setTimeout(full, 150); } });
+    });
+    const release = (event: PointerEvent) => {
+      if (event.pointerId !== held) return;
+      page.classList.remove('is-held');
+      clearTimeout(rest);
+      if (!last || !stand(event)) draw();
+      held = last = null;
+      off = [0, 0];
+    };
+    page.addEventListener('pointerup', release);
+    page.addEventListener('pointercancel', release);
     for (const b of box.querySelectorAll<HTMLButtonElement>('[data-ss-place]')) b.addEventListener('click', () => {
       const place = sight.meta.places.find((p) => p.name === b.dataset.ssPlace)!;
       at = { lat: place.lat, lon: place.lon, place };
       draw();
     });
     $('none').addEventListener('click', clear);
-    window.addEventListener('resize', draw);
-    document.addEventListener('view-change', draw);
+    window.addEventListener('resize', full);
+    document.addEventListener('view-change', full);
     clear();
   }
 
@@ -128,6 +168,8 @@ const places = [['Thessaloniki', 'Thessaloniki'], ['Kaimaktsalan', 'Kaimaktsalan
 <style>
   .ss__page { position: relative; overflow: hidden; border: 1px solid var(--rule); background: #182132; cursor: crosshair; }
   .ss__page > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .ss__grip { cursor: grab; touch-action: none; }
+  .ss__page.is-held, .ss__page.is-held .ss__grip { cursor: grabbing; }
   .ss__page :global(details), .ss__page :global(figure) { margin: 0; max-width: none; }
   .ss__page :global(summary) { display: none; }
   .ss__page :global(.zoomable__open) { padding: 0; border: 0; border-radius: 0; }

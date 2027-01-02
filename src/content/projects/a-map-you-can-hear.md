@@ -4,7 +4,7 @@ summary: 'A 1904 piece for flute and piano with a map of Greece hidden in its fi
 date: 2026-12-31
 category: 'competitions'
 fields: ['cartography']
-context: 'Entry for the 54th CaGIS Map Design Competition and the Atlas of Design, Volume 8'
+context: 'Entry for the 54th CaGIS Map Design Competition and the Atlas of Design, Volume 8 · First published November 25, 2026'
 cardText: 'CaGIS and Atlas of Design entry · A map of Greece hidden in a flute and piano recording, drawn again as it plays'
 tags: ['ArcGIS Pro', 'Python', 'Signal processing', 'Web Audio', 'Copernicus', 'EMODnet']
 image: '/images/a-map-you-can-hear-a2-wide.webp'

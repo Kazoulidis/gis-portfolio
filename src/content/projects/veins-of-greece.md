@@ -4,7 +4,7 @@ summary: 'An A2 sheet of all 13,584 settlements in Greece, each joined to a neig
 date: 2026-12-31
 category: 'competitions'
 fields: ['transport', 'society', 'cartography']
-context: 'Entry for the 54th CaGIS Map Design Competition and the Atlas of Design, Volume 8'
+context: 'Entry for the 54th CaGIS Map Design Competition and the Atlas of Design, Volume 8 · First published November 9, 2026'
 cardText: 'CaGIS and Atlas of Design entry · All 13,584 settlements, joined by lines that thicken toward Athens or Thessaloniki'
 tags: ['ArcGIS Pro', 'Python', 'Network analysis', 'Census', 'Cartography']
 image: '/images/veins-of-greece-a2-wide.webp'
