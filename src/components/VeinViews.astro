@@ -1,0 +1,20 @@
+---
+/** "The Veins of Greece" on its project page: the A2 sheet and the book page, each a map to click (VeinRoute.astro), with a switch above them. */
+import VeinRoute from './VeinRoute.astro';
+import ViewSwitch from './ViewSwitch.astro';
+
+interface Book { image: string; imageFull?: string; imageAlt: string; map: string; mapCaption?: string }
+interface Props { src: string; image: string; imageFull?: string; imageAlt?: string; caption?: string; book: Book }
+const { book, ...sheet } = Astro.props;
+---
+
+<div class="vv" data-views>
+  <ViewSwitch views={[{ id: 'sheet', label: 'A2 sheet' }, { id: 'book', label: 'Book page' }]} />
+  <div data-panel="sheet"><VeinRoute {...sheet} /></div>
+  <div data-panel="book" hidden><VeinRoute src={book.map} image={book.image} imageFull={book.imageFull} imageAlt={book.imageAlt} caption={book.mapCaption} label="Book page" loading="lazy" /></div>
+</div>
+
+<style>
+  .vv { margin: 2rem 0; max-width: none; }
+  .vv :global(.map-figure) { margin-block: 0; }
+</style>

@@ -19,15 +19,18 @@ interface Props {
   image?: string;
   imageFull?: string;
   imageAlt?: string;
+  /** What the printed version is called, and 'lazy' when it starts hidden. */
+  label?: string;
+  loading?: 'eager' | 'lazy';
 }
 interface Place { label: string; i: number }
 interface Meta {
   data: string; picture?: string; alt?: string; size?: number; width?: number; height?: number; places: Place[];
   /** Only when the map is a whole printed sheet: the sheet and its Kastellorizo box in the settlements' units, and the share of its height below the map. */
-  view?: number[]; foot?: number; inset?: { box: number[]; shift: number[] };
+  view?: number[]; foot?: number; /** How near a settlement a click must fall, in the same units. */ reach?: number; inset?: { box: number[]; shift: number[] };
 }
 
-const { src, caption, image, imageFull, imageAlt = '' } = Astro.props;
+const { src, caption, image, imageFull, imageAlt = '', label = 'A2 sheet', loading } = Astro.props;
 const meta: Meta = JSON.parse(readFileSync(join(process.cwd(), 'public', src), 'utf-8'));
 const sheet = Boolean(meta.view && image);
 const view = meta.view ?? [0, 0, meta.size!, meta.size!];
@@ -35,10 +38,10 @@ const inset = meta.inset;
 ---
 
 <figure class="map-figure">
-  <div class:list={['veins', { 'veins--sheet': sheet }]} data-veins data-src={meta.data} data-view={view.join(' ')} data-foot={meta.foot ?? 0} data-inset={inset && [...inset.box, ...inset.shift].join(' ')} data-start={sheet ? undefined : meta.places[0].i}>
-    <div class="veins__map" data-veins-map>
+  <div class:list={['veins', { 'veins--sheet': sheet }]} data-veins data-src={meta.data} data-view={view.join(' ')} data-foot={meta.foot ?? 0} data-reach={meta.reach} data-inset={inset && [...inset.box, ...inset.shift].join(' ')} data-start={sheet ? undefined : meta.places[0].i}>
+    <div class="veins__map" data-veins-map style={sheet ? `aspect-ratio: ${view[2]} / ${view[3]}` : undefined}>
       {sheet
-        ? <ZoomableImage src={image!} full={imageFull} alt={imageAlt} label="A2 sheet" />
+        ? <ZoomableImage src={image!} full={imageFull} alt={imageAlt} label={label} loading={loading} />
         : <img src={meta.picture} alt={meta.alt} width={meta.width} height={meta.height} loading="lazy" decoding="async" />}
       <svg viewBox={view.join(' ')} aria-hidden="true">
         {[null, ...(inset ? [inset] : [])].map((box) => (
@@ -68,7 +71,7 @@ const inset = meta.inset;
       <p data-veins-line></p>
       <p data-veins-via></p>
     </div>
-    {sheet && <button type="button" class="veins__zoom" data-veins-zoom>Open the sheet to read it up close</button>}
+    {sheet && <button type="button" class="veins__zoom" data-veins-zoom>Open the {label === 'Book page' ? 'page' : 'sheet'} to read it up close</button>}
     </div>
   </div>
   {caption && <figcaption>{caption}</figcaption>}
@@ -90,7 +93,7 @@ const inset = meta.inset;
     const input = box.querySelector<HTMLInputElement>('[data-veins-search]')!;
     const results = box.querySelector<HTMLElement>('[data-veins-results]')!;
     const [vx, vy, vw, vh] = box.dataset.view!.split(' ').map(Number);
-    const foot = Number(box.dataset.foot);
+    const foot = Number(box.dataset.foot), reach = Number(box.dataset.reach ?? Infinity);
     const inset = box.dataset.inset?.split(' ').map(Number);
     let d: Data | null = null;
 
@@ -161,7 +164,7 @@ const inset = meta.inset;
         const distance = (d.x[k] - x) ** 2 + (d.y[k] - y) ** 2;
         if (distance < bestDistance) { bestDistance = distance; best = k; }
       }
-      show(best);
+      if (bestDistance <= reach ** 2) show(best);                           // not from the legend, far out at sea
     });
     box.querySelector('[data-veins-zoom]')?.addEventListener('click', () => box.querySelector<HTMLButtonElement>('.zoomable__open')!.click());
     box.querySelectorAll<HTMLButtonElement>('.veins__places [data-i]').forEach((b) => {
@@ -273,7 +276,7 @@ const inset = meta.inset;
   .veins__head { font-weight: 600; }
 
   /* a whole printed sheet, with the controls beside it on a wide window */
-  .veins--sheet .veins__map { max-width: none; aspect-ratio: 420 / 594; border-radius: 0; background: rgb(241 234 220); }
+  .veins--sheet .veins__map { max-width: none; border-radius: 0; background: rgb(241 234 220); }
   .veins--sheet .veins__map :global(details), .veins--sheet .veins__map :global(figure) { margin: 0; max-width: none; }
   .veins--sheet .veins__map :global(summary) { display: none; }
   .veins--sheet .veins__map :global(.zoomable__open) { padding: 0; border: 0; border-radius: 0; }

@@ -1,0 +1,31 @@
+---
+/**
+ * The pills above a map that comes in several versions. It shows one `data-panel` at a time within the nearest `data-views`, and
+ * tells the page with a "view-change" event, on which the players stop.
+ */
+interface Props { views: { id: string; label: string }[] }
+const { views } = Astro.props;
+---
+
+<div class="switch" role="group" aria-label="Which version to show" data-view-switch>
+  {views.map((v, i) => <button type="button" data-view={v.id} aria-pressed={String(i === 0) as 'true' | 'false'}>{v.label}</button>)}
+</div>
+
+<style>
+  .switch { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.7rem; }
+  .switch button { padding: 0.25rem 0.95rem; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--text-muted); font: inherit; font-size: 0.9rem; cursor: pointer; }
+  .switch button:hover { color: var(--accent); border-color: var(--accent); }
+  .switch button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--bg-surface); }
+</style>
+
+<script>
+  for (const group of document.querySelectorAll<HTMLElement>('[data-view-switch]')) {
+    const panels = group.closest('[data-views]')!.querySelectorAll<HTMLElement>('[data-panel]');
+    const buttons = group.querySelectorAll<HTMLButtonElement>('[data-view]');
+    for (const b of buttons) b.addEventListener('click', () => {
+      for (const o of buttons) o.setAttribute('aria-pressed', String(o === b));
+      for (const p of panels) p.hidden = p.dataset.panel !== b.dataset.view;
+      document.dispatchEvent(new Event('view-change'));
+    });
+  }
+</script>

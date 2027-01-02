@@ -11,6 +11,12 @@ image: '/images/veins-of-greece-a2-wide.webp'
 imageFull: '/images/veins-of-greece-a2-full.webp'
 imageAlt: 'Printed A2 portrait sheet on cream paper: every settlement of Greece joined by lines that thicken toward two cities, red for Athens and blue for Thessaloniki, like two trees of veins over a faint relief of land and sea. Below, an explanation, a table of the two cities and a small map of the longest chain, from Crete to Athens.'
 imageLabel: 'A2 sheet'
+book:
+  image: '/images/veins-of-greece-book-wide.webp'
+  imageFull: '/images/veins-of-greece-book-full.webp'
+  imageAlt: 'The same map as a landscape book page: red and blue branching lines on cream paper, thickening toward Athens and Thessaloniki, with the title, the legend and a short explanation on the left.'
+  map: '/data/veins-of-greece-book.json'
+  mapCaption: 'Click near any settlement to draw its chain. Names are spelled as in the ELSTAT file.'
 card: '/images/veins-of-greece-card.jpg'
 thumbnail: '/images/veins-of-greece-a2-square.webp'
 thumbnailAlt: 'Red and blue branching lines on cream paper, thickening toward Athens and Thessaloniki'
@@ -47,7 +53,8 @@ respiratory system with its two lungs.
 
 The first version was an A4 sheet for
 [Day 9 of the 30 Day Map Challenge](/projects/30dmc-2026-day-09-urban-rural).
-I redrew it at A2 in December 2026 for the CaGIS competition.
+I redrew it at A2 in December 2026 for the CaGIS competition, and then as a
+12 × 9 in page for the Atlas of Design competition.
 
 ## What changed at A2
 

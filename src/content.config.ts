@@ -70,6 +70,8 @@ const projects = defineCollection({
     // opens it - the page itself loads the light `image`. Without it the
     // viewer zooms into `image`.
     imageFull: z.string().optional(),
+    // A second printed version, for the pages whose switch offers one: its images and, where it can be clicked, its map file.
+    book: z.object({ image: z.string(), imageFull: z.string().optional(), imageAlt: z.string(), map: z.string().optional(), mapCaption: z.string().optional() }).optional(),
     // The heading over `image`. Defaults to "Printed map"; set it when the
     // image is something else, such as a screenshot of an app.
     imageLabel: z.string().optional(),

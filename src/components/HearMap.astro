@@ -1,6 +1,6 @@
 ---
 /**
- * "A Map You Can Hear" on its project page: a player that fits the window, and a switch above it to the A2 sheet (SheetPlayer.astro).
+ * "A Map You Can Hear" on its project page: a player that fits the window, and a switch above it to the A2 sheet and the book page, which play too (SheetPlayer.astro).
  *
  * The browser analyses the recording as it plays and paints what it hears, on a view that keeps Greece in its true shape. It opens
  * with the map finished. Play from the start empties it, leaves the key in the terms of sound (time, pitch, loudness), and brings back
@@ -9,13 +9,16 @@
  * map. Faster than normal, the sound keeps its pitch because the browser cuts and joins it, which would blur the map; there the page
  * reads the same moments from the recording itself.
  *
+ * Beside the map the printed score glides past a fixed line in time with the music (src/score.ts); a click on it plays from there.
+ *
  * `src`: 30dmc-2026-day-25-spectro.json, as HiddenMapPlayer. Day_25/prep/entry_page_data.py writes the finished picture and works
  * out where the places fall in the sound.
  */
 import SheetPlayer from './SheetPlayer.astro';
+import ViewSwitch from './ViewSwitch.astro';
 
-interface Props { src: string; image: string; imageFull?: string; imageAlt?: string; caption?: string }
-const { src, image, imageFull, imageAlt, caption } = Astro.props;
+interface Props { src: string; image: string; imageFull?: string; imageAlt?: string; caption?: string; book: { image: string; imageFull?: string; imageAlt: string; mapCaption?: string } }
+const { src, image, imageFull, imageAlt, caption, book } = Astro.props;
 
 // t: seconds into the recording, f: pitch in hertz
 const places = [
@@ -36,11 +39,8 @@ const at = (p: { t: number; f: number }) => `left:${(p.t / 75 * 100).toFixed(2)}
 const speeds = [1, 1.25, 1.5, 1.75, 2];
 ---
 
-<div class="hv" data-hear-views>
-  <div class="hv__switch" role="group" aria-label="Which version to show">
-    <button type="button" data-view="map" aria-pressed="true">Interactive map</button>
-    <button type="button" data-view="sheet" aria-pressed="false">A2 sheet</button>
-  </div>
+<div class="hv" data-views data-hear-views>
+  <ViewSwitch views={[{ id: 'map', label: 'Interactive map' }, { id: 'sheet', label: 'A2 sheet' }, { id: 'book', label: 'Book page' }]} />
 
   <figure class="map-figure hm" data-panel="map">
     <div class="hm__box is-map has-names" data-hm data-src={src} data-finished="/data/a-map-you-can-hear-band.webp" data-finished-all="/data/a-map-you-can-hear-full.webp">
@@ -56,6 +56,7 @@ const speeds = [1, 1.25, 1.5, 1.75, 2];
           <label class="hm__speed">Speed <select data-hm-speed disabled>{speeds.map((s) => <option value={s}>{s}×</option>)}</select></label>
           <button type="button" data-hm-reveal hidden>Show the map</button>
         </div>
+        <canvas class="hm__score" data-hm-score role="img" aria-label="The printed score of the piece, moving past a fixed line in time with the music."></canvas>
         <dl class="hm__key">
           <div><dt>Across</dt><dd>time<span data-hm-term>, west to east: 1 second is 14.3 km</span></dd></div>
           <div><dt>Up</dt><dd>pitch<span data-hm-term>, south to north: 1 kHz is 99.4 km</span></dd></div>
@@ -75,20 +76,20 @@ const speeds = [1, 1.25, 1.5, 1.75, 2];
       </div>
       <p class="hm__error" data-hm-error role="status" hidden></p>
     </div>
-    <figcaption>Press play, and your browser empties the picture and draws it again from the sound. Point at the map to read a moment and a pitch as a latitude and a longitude; click to play from there.</figcaption>
+    <figcaption>Press play, and your browser empties the picture and draws it again from the sound. Point at the map to read a moment and a pitch as a latitude and a longitude; click to play from there. The score is the first edition (Enoch, 1904).</figcaption>
   </figure>
 
   <div data-panel="sheet" hidden>
     <SheetPlayer src={src} image={image} imageFull={imageFull} imageAlt={imageAlt} caption={caption} />
   </div>
+
+  <div data-panel="book" hidden>
+    <SheetPlayer sheet="book" src={src} image={book.image} imageFull={book.imageFull} imageAlt={book.imageAlt} caption={book.mapCaption} />
+  </div>
 </div>
 
 <style>
   .hv { margin: 2rem 0; }
-  .hv__switch { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.7rem; }
-  .hv__switch button { padding: 0.25rem 0.95rem; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--text-muted); font: inherit; font-size: 0.9rem; cursor: pointer; }
-  .hv__switch button:hover { color: var(--accent); border-color: var(--accent); }
-  .hv__switch button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--bg-surface); }
   .hv :global(.sp) { margin-block: 0; }
 
   .hm { max-width: none; margin: 0; container-type: inline-size; }
@@ -110,7 +111,8 @@ const speeds = [1, 1.25, 1.5, 1.75, 2];
   .hm__options input { margin: 0; accent-color: #f8765c; }
   .hm__options select { font: inherit; color: inherit; background: #08060f; border: 1px solid #6b5f7d; border-radius: 3px; padding: 0.2rem 0.3rem; cursor: pointer; font-variant-numeric: lining-nums; }
   .hm :focus-visible { outline: 2px solid #fcfdbf; outline-offset: 2px; }
-  .hm__key { margin: 1.2rem 0 0.7rem; padding-top: 1rem; border-top: 1px solid #3a3149; font-size: 0.95rem; font-variant-numeric: lining-nums; }
+  .hm__score { display: block; width: 100%; height: 12.5rem; margin-top: 0.9rem; cursor: pointer; }
+  .hm__key { margin: 0.9rem 0 0.7rem; padding-top: 1rem; border-top: 1px solid #3a3149; font-size: 0.95rem; font-variant-numeric: lining-nums; }
   .hm__key div { display: grid; grid-template-columns: 5.4rem 1fr; margin-bottom: 0.4rem; }
   .hm__key dt { color: #fdac7a; font-weight: 400; }
   .hm__key dd { margin: 0; }
@@ -138,13 +140,13 @@ const speeds = [1, 1.25, 1.5, 1.75, 2];
   .hm__scale span { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; bottom: 6px; text-shadow: 0 0 4px #000, 0 0 4px #000; }
   .hm__north { position: absolute; right: 3%; top: 3%; display: grid; justify-items: center; font-size: 0.9rem; line-height: 1.2; text-shadow: 0 0 4px #000; }
   .hm__readout { position: absolute; left: 0; right: 0; top: 0; max-width: none; margin: 0; padding: 0.3rem 0.6rem; font-size: 0.85rem; text-align: center; text-shadow: 0 0 4px #000, 0 0 4px #000, 0 0 4px #000; pointer-events: none; font-variant-numeric: lining-nums tabular-nums; }
+  .hm__score[hidden] { display: none; }
   .hm__error { position: absolute; inset: auto 0 0; max-width: none; margin: 0; padding: 0.4rem; text-align: center; background: #08060f; }
 
   /* a narrow page: the map on top, as wide as the page or as tall as the window, and the controls under it */
   @container (max-width: 44rem) {
     .hm__box { --pad: 0.6rem; --map: min(100vh * 0.8, 100cqw - 2 * var(--pad)); grid-template-columns: 1fr; gap: 0.8rem; }
     .hm__stage { order: -1; justify-self: center; }
-    .hm__key { margin-top: 0.9rem; }
   }
   @container (max-width: 30rem) { .pl--w, .pl--land { display: none; } .pl--n b { bottom: 5px; } .hm__scale { right: 6%; } }
   @media (prefers-reduced-motion: reduce) { .is-map .hm__names, .is-map [data-hm-term] { transition: none; } }
@@ -152,6 +154,7 @@ const speeds = [1, 1.25, 1.5, 1.75, 2];
 
 <script>
   import { whenNear } from '../lazy';
+  import { scoreStrip } from '../score';
 
   type Meta = { audio: string; duration: number; fft: number; window: number; dbMin: number; dbMax: number; dbMinFull: number; dbMaxFull: number; band: [number, number]; map: { start: number; end: number; fLo: number; fHi: number }; magma: string };
   // the exact scale of the hidden map (Day_25/work/hide_meta.json): Greek Grid meters at its south-west corner, km per second and per kHz
@@ -193,12 +196,6 @@ const speeds = [1, 1.25, 1.5, 1.75, 2];
 
   const views = document.querySelector<HTMLElement>('[data-hear-views]');
   if (views) {
-    const buttons = views.querySelectorAll<HTMLButtonElement>('[data-view]');
-    for (const b of buttons) b.addEventListener('click', () => {
-      for (const o of buttons) o.setAttribute('aria-pressed', String(o === b));
-      for (const p of views.querySelectorAll<HTMLElement>('[data-panel]')) p.hidden = p.dataset.panel !== b.dataset.view;
-      document.dispatchEvent(new Event('hear-view'));                       // both players stop: one recording at a time
-    });
     const root = views.querySelector<HTMLElement>('[data-hm]')!;
     whenNear(root, () => start(root));
   }
@@ -290,6 +287,12 @@ const speeds = [1, 1.25, 1.5, 1.75, 2];
       reveal.hidden = false; reveal.textContent = on ? 'Show the map' : 'Draw it again'; readout.textContent = ''; render();
     }
 
+    // the score follows when it has arrived; without it the map still plays
+    let score: Awaited<ReturnType<typeof scoreStrip>> | null = null;
+    const sheet = $<HTMLCanvasElement>('score');
+    scoreStrip(sheet).then((s) => { score = s; s.draw(audio.currentTime); (window as any).__score = s; }).catch((err) => { console.error(err); sheet.hidden = true; });
+    sheet.addEventListener('click', (e) => { if (!score) return; seek(Math.max(0.1, score.moment(e.clientX))); if (audio.paused) void toggle(); });
+
     const font = getComputedStyle(root).fontFamily;
     function render() {
       if (!cw) return;
@@ -303,7 +306,7 @@ const speeds = [1, 1.25, 1.5, 1.75, 2];
       ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
       for (let f = step * Math.ceil((f0 + 1) / step); f < f1; f += step) { const y = (1 - (f - f0) / (f1 - f0)) * ch; ctx.fillRect(0, Math.round(y), 5 * dpr, dpr); ctx.fillText(`${f / 1000} kHz`, 8 * dpr, y); }
       ctx.shadowBlur = 0;
-      time.textContent = `${mmss(t)} / ${mmss(Math.round(meta.duration))}`; scrub.value = String(t);
+      time.textContent = `${mmss(t)} / ${mmss(Math.round(meta.duration))}`; scrub.value = String(t); score?.draw(t);
     }
     function size() {
       const r = canvas.getBoundingClientRect(); if (!r.width) return;
@@ -346,7 +349,7 @@ const speeds = [1, 1.25, 1.5, 1.75, 2];
       if (live) { setLive(false); return; }
       setLive(true); seek(0); if (audio.paused) void toggle();
     });
-    document.addEventListener('hear-view', () => audio.pause());
+    document.addEventListener('view-change', () => audio.pause());                 // one recording at a time
 
     // pointing at the drawing reads it both ways: the moment and the pitch and, once there is a map, the place on the ground
     const at = (e: MouseEvent) => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * WIN, view.f0 + (1 - (e.clientY - r.top) / r.height) * (view.f1 - view.f0)]; };

@@ -22,6 +22,7 @@ import ChartSwipe from '../../components/ChartSwipe.astro';
 import CountdownReveal from '../../components/CountdownReveal.astro';
 import RuleMap from '../../components/RuleMap.astro';
 import VeinRoute from '../../components/VeinRoute.astro';
+import VeinViews from '../../components/VeinViews.astro';
 import DialMap from '../../components/DialMap.astro';
 import ExactMap from '../../components/ExactMap.astro';
 import WaveDial from '../../components/WaveDial.astro';
@@ -77,7 +78,7 @@ const CUSTOM_MAPS: Record<string, (props: any) => any> = {
   'countdown-reveal': CountdownReveal,
   'plato-rules': RuleMap,
   'vein-route': VeinRoute,
-  'vein-sheet': VeinRoute,
+  'vein-sheet': VeinViews,
   'fm-dial': DialMap,
   'exact-map': ExactMap,
   'wave-dial': WaveDial,
@@ -212,7 +213,7 @@ const formattedDate = date.toLocaleDateString('en-GB', {
 
     {
       CustomMap && (map || layers) ? (
-        <CustomMap src={map} layers={layers} caption={mapCaption} image={image} imageFull={project.data.imageFull} imageAlt={imageAlt} />
+        <CustomMap src={map} layers={layers} caption={mapCaption} image={image} imageFull={project.data.imageFull} imageAlt={imageAlt} book={project.data.book} />
       ) : (
         mapLayers && <ProjectMap layers={mapLayers} caption={mapCaption} />
       )
